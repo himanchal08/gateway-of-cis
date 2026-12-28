@@ -1,4 +1,4 @@
-/* Gateway of CIS — Canonical Shared Data Layer (All 8 Designs Driven From One Source of Truth) */
+/* Gateway of CIS | Canonical Shared Data Layer (All 8 Designs Driven From One Source of Truth) */
 (function () {
   'use strict';
 
@@ -72,9 +72,9 @@
     ],
     processSteps: [
       { step: '01', tag: 'FIRST MESSAGE', title: 'Immediate Triage', detail: '2-hr response during working hours & 5-point routing.' },
-      { step: '02', tag: 'QUICK SORTING', title: 'Tailored Checklist', detail: 'Tailored checklist (specs, reports, dates, or marks).' },
+      { step: '02', tag: 'QUICK SORTING', title: 'Scoped Checklist', detail: 'Document checklist (specs, clinical reports, dates, or NEET scores).' },
       { step: '03', tag: 'SAFE SHARING', title: 'NDA & Dossier Separation', detail: 'Public catalogs kept separate from dossiers, pricing & passports.' },
-      { step: '04', tag: 'WRITTEN TERMS', title: 'Confirmed Milestones', detail: 'Transparent service fees confirmed before high-value introductions.' }
+      { step: '04', tag: 'WRITTEN TERMS', title: 'Confirmed Milestones', detail: 'Written service fees confirmed before high-value introductions.' }
     ],
     fiziqSpotlight: {
       brand: 'FiziQ Nutrition & Wellness',

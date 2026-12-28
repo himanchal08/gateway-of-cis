@@ -1,4 +1,4 @@
-/* Gateway of CIS — Per-Design Lifecycle Micro-Interactions (mount & clean teardown) */
+/* Gateway of CIS | Per-Design Lifecycle Micro-Interactions (mount & clean teardown) */
 (function () {
   'use strict';
 

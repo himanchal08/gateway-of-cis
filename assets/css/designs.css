@@ -1,4 +1,4 @@
-/* Gateway of CIS — Multi-Design Token Architecture
+/* Gateway of CIS | Multi-Design Token Architecture
    Brand Anchors Sampled Directly from assets/images/brand/gateway-of-cis-logo.png:
    #0C3C3C Deep Logo Teal | #145252 Hover Teal | #072B2B Deep Frame | #3C6060 Mid Teal | #D8E4E4 Mist Teal
    #B4843C Brass Gold | #CCA860 Warm Gold | #A87830 Deep Brass
@@ -77,7 +77,7 @@ html.dark {
    SCOPED DESIGN BLOCKS (Each crafted individually in upcoming prompts)
    ========================================================================== */
 
-/* 1. Modern Bento (Default — Sampled Gateway Teal & Mineral Charcoal System) */
+/* 1. Modern Bento (Default | Sampled Gateway Teal & Mineral Charcoal System) */
 html[data-design="bento"] {
   --font-display: var(--font-schibsted);
   --font-body: var(--font-plex);
@@ -840,7 +840,7 @@ html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div {
   }
 }
 
-/* 4. Tactile UI / Industrial Light Skeuomorphism (Braun Hardware Precision — Zero Bubble Gloss) */
+/* 4. Tactile UI / Industrial Light Skeuomorphism (Braun Hardware Precision | Zero Bubble Gloss) */
 html[data-design="tactile"] {
   --font-display: var(--font-bricolage);
   --font-body: var(--font-plex);
@@ -1455,7 +1455,7 @@ html[data-design="kinetic"] .kinetic-scroll-heading {
   }
 }
 
-/* 6. Dark Tech Noir (Precision Cross-Border Trade Terminal — Zero Purple/Cyan Clichés) */
+/* 6. Dark Tech Noir (Precision Cross-Border Trade Terminal | Zero Purple/Cyan Clichés) */
 html[data-design="noir"] {
   --font-display: var(--font-archivo);
   --font-body: var(--font-plex);
@@ -1730,7 +1730,7 @@ html[data-design="noir"] .custom-dropdown-menu {
   }
 }
 
-/* 7. Neo-Brutalism (Refined Corporate Architectural Utility — Warm Chalk & Matte Carbon) */
+/* 7. Neo-Brutalism (Refined Corporate Architectural Utility | Warm Chalk & Matte Carbon) */
 html[data-design="brutal"] {
   --font-display: var(--font-archivo);
   --font-body: var(--font-schibsted);
@@ -1988,7 +1988,7 @@ html[data-design="brutal"] .product-card .grid.grid-cols-2 > div.border-r {
   }
 }
 
-/* 8. Organic Minimalism (Calm Hospitality Trust — Warm Oat, Moss & Forest Earth) */
+/* 8. Organic Minimalism (Calm Hospitality Trust | Warm Oat, Moss & Forest Earth) */
 html[data-design="organic"] {
   --font-display: var(--font-newsreader);
   --font-body: var(--font-plex);

@@ -1,4 +1,4 @@
-/* Gateway of CIS — Multi-Design Lifecycle Engine (mount / cleanup + URL/storage sync + zero leaks) */
+/* Gateway of CIS | Multi-Design Lifecycle Engine (mount / cleanup + URL/storage sync + zero leaks) */
 (function () {
   'use strict';
 

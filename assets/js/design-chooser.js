@@ -1,4 +1,4 @@
-/* Gateway of CIS — Self-Contained Client Design Chooser HUD */
+/* Gateway of CIS | Self-Contained Client Design Chooser HUD */
 (function () {
   'use strict';
 
@@ -112,7 +112,7 @@
     var footer = document.createElement('div');
     footer.className = 'gcis-hud-footer';
     footer.innerHTML =
-      '<span>Client Review Mode — removed before production launch.</span>' +
+      '<span>Client Review Mode: removed before production launch.</span>' +
       '<span style="opacity:0.75;white-space:nowrap;">[ ] \u00B7 D</span>';
     panel.appendChild(footer);
 
