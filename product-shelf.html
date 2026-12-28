@@ -51,7 +51,11 @@
           </a>
 
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+            <span class="hamburger-box" aria-hidden="true">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </span>
           </button>
         </div>
       </div>
@@ -107,8 +111,8 @@
             </form>
 
             <div class="pt-gutter-xs">
-              <span class="font-mono text-label-sm text-on-surface-muted uppercase tabular-nums">
-                VERIFIED LISTINGS &nbsp;·&nbsp; 48-HR LANDED-COST QUOTES (FOB / CIF)
+              <span id="catalog-listing-count" class="font-mono text-label-sm text-on-surface-muted uppercase tabular-nums">
+                9 OF 9 VERIFIED LISTINGS &nbsp;·&nbsp; 48-HR LANDED-COST QUOTES (FOB / CIF)
               </span>
             </div>
           </div>
@@ -176,28 +180,71 @@
               </button>
             </div>
 
-            <!-- Right: Dropdown Controls -->
+            <!-- Right: Custom Styled Dropdown Controls -->
             <div class="flex flex-wrap items-center justify-center md:justify-start xl:justify-end gap-gutter-sm shrink-0">
-              <label class="inline-flex items-center gap-gutter-xs bg-surface border border-outline rounded px-gutter-md py-2">
-                <span class="font-mono text-label-sm text-on-surface-muted uppercase">Certification</span>
-                <select id="filter-cert" aria-label="Filter by Certification" class="border-0 bg-transparent p-0 pr-6 font-body text-label-md text-on-surface focus:ring-0">
-                  <option value="all">All</option>
-                  <option value="WHO-GMP">WHO-GMP</option>
-                  <option value="CPP Ready">CPP Ready</option>
-                  <option value="FSSAI">FSSAI</option>
-                  <option value="ISO 9001">ISO 9001</option>
-                  <option value="Halal">Halal</option>
-                </select>
-              </label>
+              <!-- Certification Dropdown -->
+              <div class="custom-dropdown relative" data-dropdown="cert">
+                <input id="filter-cert" type="hidden" value="all">
+                <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by Certification" class="custom-dropdown-trigger inline-flex items-center gap-2.5 bg-surface hover:border-primary border border-outline rounded-md px-3.5 py-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="font-mono text-label-sm text-on-surface-muted uppercase">Certification</span>
+                  <span class="custom-dropdown-value font-body text-label-md text-on-surface font-semibold">All</span>
+                  <span class="custom-dropdown-chevron material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                </button>
+                <div hidden role="listbox" aria-label="Certification options" class="custom-dropdown-menu absolute right-0 mt-1.5 w-52 bg-surface border border-outline rounded-lg shadow-xl p-1.5 z-40">
+                  <button type="button" role="option" aria-selected="true" data-value="all" data-label="All" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm bg-primary-container text-primary font-semibold hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>All Certifications</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="WHO-GMP" data-label="WHO-GMP" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>WHO-GMP</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="CPP Ready" data-label="CPP Ready" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>CPP Ready</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="FSSAI" data-label="FSSAI" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>FSSAI</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="ISO 9001" data-label="ISO 9001" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>ISO 9001</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="Halal" data-label="Halal" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>Halal</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                </div>
+              </div>
 
-              <label class="inline-flex items-center gap-gutter-xs bg-surface border border-outline rounded px-gutter-md py-2">
-                <span class="font-mono text-label-sm text-on-surface-muted uppercase">Incoterm</span>
-                <select id="filter-incoterm" aria-label="Select Incoterm" class="border-0 bg-transparent p-0 pr-6 font-body text-label-md text-on-surface focus:ring-0">
-                  <option value="FOB India">FOB India</option>
-                  <option value="CIF Tashkent">CIF Tashkent</option>
-                  <option value="CIF Bishkek">CIF Bishkek</option>
-                </select>
-              </label>
+              <!-- Incoterm Dropdown -->
+              <div class="custom-dropdown relative" data-dropdown="incoterm">
+                <input id="filter-incoterm" type="hidden" value="all">
+                <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by Incoterm" class="custom-dropdown-trigger inline-flex items-center gap-2.5 bg-surface hover:border-primary border border-outline rounded-md px-3.5 py-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="font-mono text-label-sm text-on-surface-muted uppercase">Incoterm</span>
+                  <span class="custom-dropdown-value font-body text-label-md text-on-surface font-semibold">All</span>
+                  <span class="custom-dropdown-chevron material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                </button>
+                <div hidden role="listbox" aria-label="Incoterm options" class="custom-dropdown-menu absolute right-0 mt-1.5 w-48 bg-surface border border-outline rounded-lg shadow-xl p-1.5 z-40">
+                  <button type="button" role="option" aria-selected="true" data-value="all" data-label="All" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm bg-primary-container text-primary font-semibold hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>All Routes</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="FOB India" data-label="FOB India" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>FOB India</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="CIF Tashkent" data-label="CIF Tashkent" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>CIF Tashkent</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" role="option" aria-selected="false" data-value="CIF Bishkek" data-label="CIF Bishkek" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-left font-body text-body-sm text-on-surface hover:bg-primary-container hover:text-primary transition-colors">
+                    <span>CIF Bishkek</span>
+                    <span class="option-check material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -205,7 +252,7 @@
           <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md xl:gap-gutter-lg items-stretch">
 
             <!-- Card 1: Whole Malabar Black Pepper -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices" data-cert="FSSAI" data-search="Whole Malabar Black Pepper Export Grade Spices Agro 0904.11" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices" data-cert="FSSAI" data-incoterm="FOB India|CIF Tashkent" data-search="Whole Malabar Black Pepper Export Grade Spices Agro 0904.11" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/malabar-black-pepper.png" alt="Whole Malabar Black Pepper Export Grade" class="w-full h-full object-cover">
@@ -250,7 +297,7 @@
             </article>
 
             <!-- Card 2: Atorvastatin 20mg Film-Coated Tablets -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-search="Atorvastatin 20mg Film-Coated Tablets Pharmaceuticals WHO-GMP 3004.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-incoterm="FOB India|CIF Tashkent|CIF Bishkek" data-search="Atorvastatin 20mg Film-Coated Tablets Pharmaceuticals WHO-GMP 3004.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/atorvastatin-tablets.png" alt="Atorvastatin 20mg Film-Coated Tablets" class="w-full h-full object-cover">
@@ -295,7 +342,7 @@
             </article>
 
             <!-- Card 3: FiziQ Whey & Micronutrient Blend -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra" data-cert="ISO 9001" data-search="FiziQ Whey Micronutrient Blend Nutraceuticals ISO 9001 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra" data-cert="ISO 9001" data-incoterm="FOB India|CIF Tashkent|CIF Bishkek" data-search="FiziQ Whey Micronutrient Blend Nutraceuticals ISO 9001 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/fiziq-whey-blend.png" alt="FiziQ Whey and Micronutrient Blend" class="w-full h-full object-cover">
@@ -340,7 +387,7 @@
             </article>
 
             <!-- Card 4: Assam CTC Bulk Export Tea -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg industrial" data-cert="FSSAI" data-search="Assam CTC Bulk Export Tea FMCG Industrial 0902.40" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg industrial" data-cert="FSSAI" data-incoterm="FOB India|CIF Tashkent" data-search="Assam CTC Bulk Export Tea FMCG Industrial 0902.40" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/assam-ctc-tea.png" alt="Assam CTC Bulk Export Tea" class="w-full h-full object-cover">
@@ -385,7 +432,7 @@
             </article>
 
             <!-- Card 5: Cefixime 200mg Dispersible Tablets -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-search="Cefixime 200mg Dispersible Tablets Pharmaceuticals WHO-GMP 3004.20" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-incoterm="FOB India|CIF Tashkent|CIF Bishkek" data-search="Cefixime 200mg Dispersible Tablets Pharmaceuticals WHO-GMP 3004.20" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/cefixime-tablets.png" alt="Cefixime 200mg Dispersible Tablets" class="w-full h-full object-cover">
@@ -430,7 +477,7 @@
             </article>
 
             <!-- Card 6: Cold-Pressed Mustard Oil -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="FSSAI" data-search="Cold-Pressed Mustard Oil Export Pack FMCG Packaged Food 1514.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="FSSAI" data-incoterm="FOB India|CIF Bishkek" data-search="Cold-Pressed Mustard Oil Export Pack FMCG Packaged Food 1514.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/mustard-oil-export.png" alt="Cold-Pressed Mustard Oil Export Pack" class="w-full h-full object-cover">
@@ -475,7 +522,7 @@
             </article>
 
             <!-- Card 7: Premium Basmati 1121 Sella Rice -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices industrial" data-cert="ISO 9001" data-search="Premium Basmati 1121 Sella Rice Spices Agro Bulk 1006.30" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices industrial" data-cert="ISO 9001" data-incoterm="FOB India|CIF Tashkent" data-search="Premium Basmati 1121 Sella Rice Spices Agro Bulk 1006.30" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/basmati-1121-rice.png" alt="Premium Basmati 1121 Sella Rice" class="w-full h-full object-cover">
@@ -520,7 +567,7 @@
             </article>
 
             <!-- Card 8: Vitamin D3 + K2 Softgel Capsules -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra pharma" data-cert="CPP Ready" data-search="Vitamin D3 K2 Softgel Capsules Nutraceuticals CPP Ready 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra pharma" data-cert="CPP Ready" data-incoterm="FOB India|CIF Tashkent|CIF Bishkek" data-search="Vitamin D3 K2 Softgel Capsules Nutraceuticals CPP Ready 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/vitamin-d3-k2-softgels.png" alt="Vitamin D3 and K2 Softgel Capsules" class="w-full h-full object-cover">
@@ -565,7 +612,7 @@
             </article>
 
             <!-- Card 9: Roasted Fox Nuts (Makhana) -->
-            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="Halal" data-search="Roasted Fox Nuts Makhana Bulk Pack FMCG Halal 2008.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="Halal" data-incoterm="FOB India|CIF Bishkek" data-search="Roasted Fox Nuts Makhana Bulk Pack FMCG Halal 2008.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
               <div class="flex flex-col gap-gutter-md">
                 <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
                   <img src="assets/images/products/makhana-bulk-pack.png" alt="Roasted Fox Nuts Makhana Bulk Pack" class="w-full h-full object-cover">

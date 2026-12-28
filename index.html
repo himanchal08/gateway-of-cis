@@ -51,7 +51,11 @@
           </a>
 
           <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+            <span class="hamburger-box" aria-hidden="true">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </span>
           </button>
         </div>
       </div>
@@ -520,64 +524,76 @@
             </div>
 
             <div class="lg:col-span-7">
-              <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col border-t border-outline">
-                <details name="faq-cis" open class="group border-b border-outline">
+              <div id="faq-accordion" data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col border-t border-outline">
+                <details data-faq-item open class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Does Gateway of CIS hold unsold inventory or act as a broker?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">No. We maintain zero unsold stock. Every trade mandate is matched against verified Indian manufacturers and vetted CIS buyers under written FOB or CIF terms.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">No. We maintain zero unsold stock. Every trade mandate is matched against verified Indian manufacturers and vetted CIS buyers under written FOB or CIF terms.</p>
+                    </div>
                   </div>
                 </details>
 
-                <details name="faq-cis" class="group border-b border-outline">
+                <details data-faq-item class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">How fast do you deliver trade quotes and medical opinions?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">Initial desk acknowledgment arrives within 2 working hours, and structured commercial quotes or specialist Delhi/NCR hospital opinions are delivered within 48 hours.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">Initial desk acknowledgment arrives within 2 working hours, and structured commercial quotes or specialist Delhi/NCR hospital opinions are delivered within 48 hours.</p>
+                    </div>
                   </div>
                 </details>
 
-                <details name="faq-cis" class="group border-b border-outline">
+                <details data-faq-item class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Which CIS markets are supported on the ground?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">Our primary operational hubs sit in Tashkent (Uzbekistan) and Bishkek (Kyrgyzstan), extending coordinated corridor support across neighboring CIS markets.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">Our primary operational hubs sit in Tashkent (Uzbekistan) and Bishkek (Kyrgyzstan), extending coordinated corridor support across neighboring CIS markets.</p>
+                    </div>
                   </div>
                 </details>
 
-                <details name="faq-cis" class="group border-b border-outline">
+                <details data-faq-item class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Are MBBS admissions compliant with NMC and WDOMS guidelines?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">Yes. We exclusively place students into NMC and WDOMS-listed medical universities in Uzbekistan and Kyrgyzstan under a strict Zero Hidden Fees policy.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">Yes. We exclusively place students into NMC and WDOMS-listed medical universities in Uzbekistan and Kyrgyzstan under a strict Zero Hidden Fees policy.</p>
+                    </div>
                   </div>
                 </details>
 
-                <details name="faq-cis" class="group border-b border-outline">
+                <details data-faq-item class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">How is confidential business documentation protected?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">Public product catalogs are kept strictly separate from dossiers, pricing sheets, and passport records, which are exchanged only after mutual NDA execution.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">Public product catalogs are kept strictly separate from dossiers, pricing sheets, and passport records, which are exchanged only after mutual NDA execution.</p>
+                    </div>
                   </div>
                 </details>
 
-                <details name="faq-cis" class="group border-b border-outline">
+                <details data-faq-item class="group border-b border-outline">
                   <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
                     <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">What is included in corporate delegation and hospitality packages?</span>
                     <span class="faq-icon material-symbols-outlined text-primary text-[20px] group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
                   </summary>
-                  <div class="faq-content pb-gutter-md md:pr-gutter-xl text-center md:text-left">
-                    <p class="font-body text-body-md text-on-surface-muted">Standard and Executive packages cover business hotel bookings, private airport and city transfers, pre-scheduled B2B meetings, and dedicated bilingual coordinators.</p>
+                  <div class="faq-content">
+                    <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                      <p class="font-body text-body-md text-on-surface-muted">Standard and Executive packages cover business hotel bookings, private airport and city transfers, pre-scheduled B2B meetings, and dedicated bilingual coordinators.</p>
+                    </div>
                   </div>
                 </details>
               </div>

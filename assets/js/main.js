@@ -1,35 +1,91 @@
 (function () {
   'use strict';
 
-  /* 1. Mobile Navigation Drawer Toggle */
+  /* 1. Animated Mobile Navigation Drawer Toggle */
   function initMobileNav() {
     var toggle = document.getElementById('mobile-menu-toggle');
     var drawer = document.getElementById('mobile-nav-drawer');
     if (!toggle || !drawer) return;
 
-    var icon = toggle.querySelector('.material-symbols-outlined');
+    var innerNav = drawer.querySelector('nav');
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var closeTimer = null;
 
-    function setOpen(isOpen) {
-      drawer.hidden = !isOpen;
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      if (icon) {
-        icon.textContent = isOpen ? 'close' : 'menu';
+    function openDrawer() {
+      if (closeTimer) clearTimeout(closeTimer);
+      drawer.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+
+      if (reducedMotion) {
+        drawer.style.height = '';
+        drawer.style.opacity = '1';
+        if (innerNav) innerNav.style.transform = 'translateY(0)';
+        return;
       }
+
+      var targetHeight = drawer.scrollHeight;
+      drawer.style.height = '0px';
+      drawer.style.opacity = '0';
+      if (innerNav) innerNav.style.transform = 'translateY(-6px)';
+      drawer.getBoundingClientRect();
+
+      requestAnimationFrame(function () {
+        drawer.style.height = targetHeight + 'px';
+        drawer.style.opacity = '1';
+        if (innerNav) innerNav.style.transform = 'translateY(0)';
+      });
+
+      closeTimer = setTimeout(function () {
+        drawer.style.height = '';
+        drawer.style.opacity = '';
+        if (innerNav) innerNav.style.transform = '';
+      }, 270);
+    }
+
+    function closeDrawer() {
+      if (drawer.hidden) return;
+      if (closeTimer) clearTimeout(closeTimer);
+      toggle.setAttribute('aria-expanded', 'false');
+
+      if (reducedMotion) {
+        drawer.hidden = true;
+        return;
+      }
+
+      drawer.style.height = drawer.scrollHeight + 'px';
+      drawer.style.opacity = '1';
+      if (innerNav) innerNav.style.transform = 'translateY(0)';
+      drawer.getBoundingClientRect();
+
+      requestAnimationFrame(function () {
+        drawer.style.height = '0px';
+        drawer.style.opacity = '0';
+        if (innerNav) innerNav.style.transform = 'translateY(-6px)';
+      });
+
+      closeTimer = setTimeout(function () {
+        drawer.hidden = true;
+        drawer.style.height = '';
+        drawer.style.opacity = '';
+        if (innerNav) innerNav.style.transform = '';
+      }, 270);
     }
 
     toggle.addEventListener('click', function () {
-      setOpen(drawer.hidden);
+      if (drawer.hidden || toggle.getAttribute('aria-expanded') !== 'true') {
+        openDrawer();
+      } else {
+        closeDrawer();
+      }
     });
 
     drawer.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        setOpen(false);
-      });
+      link.addEventListener('click', closeDrawer);
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !drawer.hidden) {
-        setOpen(false);
+        closeDrawer();
       }
     });
   }
@@ -228,7 +284,7 @@
     }
   }
 
-  /* 4. Product Shelf Filtering, Search & Query-Param Category Activation */
+  /* 4. Product Shelf Filtering, Custom Styled Dropdowns, Search & Query-Param Routing */
   function initProductCatalog() {
     var grid = document.getElementById('product-grid');
     if (!grid) return;
@@ -237,10 +293,97 @@
     var cards = document.querySelectorAll('.product-card');
     var searchForm = document.getElementById('catalog-search-form');
     var searchInput = document.getElementById('catalog-search-input');
-    var certSelect = document.getElementById('filter-cert');
+    var certInput = document.getElementById('filter-cert');
+    var incotermInput = document.getElementById('filter-incoterm');
+    var listingCountEl = document.getElementById('catalog-listing-count');
     var emptyState = document.getElementById('catalog-empty');
     var resetBtn = document.getElementById('reset-filters-btn');
+    var dropdowns = Array.prototype.slice.call(document.querySelectorAll('.custom-dropdown'));
     var activeCat = 'all';
+
+    function closeAllDropdowns(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        var trigger = dd.querySelector('.custom-dropdown-trigger');
+        var menu = dd.querySelector('.custom-dropdown-menu');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (menu && !menu.hidden) {
+          menu.classList.remove('is-open');
+          setTimeout(function () {
+            if (!menu.classList.contains('is-open')) {
+              menu.hidden = true;
+            }
+          }, 160);
+        }
+      });
+    }
+
+    function setDropdownValue(dd, value, labelText) {
+      var hiddenInput = dd.querySelector('input[type="hidden"]');
+      var displayEl = dd.querySelector('.custom-dropdown-value');
+      var options = dd.querySelectorAll('[role="option"]');
+      if (hiddenInput) hiddenInput.value = value;
+      if (displayEl) displayEl.textContent = labelText || value;
+
+      options.forEach(function (opt) {
+        var selected = opt.getAttribute('data-value') === value;
+        opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+        var check = opt.querySelector('.option-check');
+        if (selected) {
+          opt.classList.add('bg-primary-container', 'text-primary', 'font-semibold');
+          opt.classList.remove('text-on-surface');
+          if (check) check.classList.remove('opacity-0');
+        } else {
+          opt.classList.remove('bg-primary-container', 'text-primary', 'font-semibold');
+          opt.classList.add('text-on-surface');
+          if (check) check.classList.add('opacity-0');
+        }
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var trigger = dd.querySelector('.custom-dropdown-trigger');
+      var menu = dd.querySelector('.custom-dropdown-menu');
+      var options = Array.prototype.slice.call(dd.querySelectorAll('[role="option"]'));
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpening = trigger.getAttribute('aria-expanded') !== 'true';
+        closeAllDropdowns(isOpening ? dd : null);
+        if (isOpening) {
+          menu.hidden = false;
+          trigger.setAttribute('aria-expanded', 'true');
+          requestAnimationFrame(function () {
+            menu.classList.add('is-open');
+          });
+        } else {
+          closeAllDropdowns(null);
+        }
+      });
+
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          var val = opt.getAttribute('data-value') || 'all';
+          var text = opt.getAttribute('data-label') || opt.textContent.trim();
+          setDropdownValue(dd, val, text);
+          closeAllDropdowns(null);
+          applyFilters();
+        });
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.custom-dropdown')) {
+        closeAllDropdowns(null);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAllDropdowns(null);
+      }
+    });
 
     function setActivePill(cat) {
       activeCat = cat || 'all';
@@ -258,25 +401,32 @@
 
     function applyFilters() {
       var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-      var cert = certSelect ? certSelect.value : 'all';
+      var cert = certInput ? certInput.value : 'all';
+      var incoterm = incotermInput ? incotermInput.value : 'all';
       var visibleCount = 0;
 
       cards.forEach(function (card) {
         var cats = card.getAttribute('data-cat') || '';
         var cardCert = card.getAttribute('data-cert') || '';
+        var cardIncoterms = card.getAttribute('data-incoterm') || '';
         var searchBlob = (card.getAttribute('data-search') || '').toLowerCase();
 
-        var matchCat = activeCat === 'all' || cats.indexOf(activeCat) !== -1;
+        var matchCat = activeCat === 'all' || cats.split(/\s+/).indexOf(activeCat) !== -1;
         var matchCert = cert === 'all' || cardCert === cert;
+        var matchIncoterm = incoterm === 'all' || cardIncoterms.indexOf(incoterm) !== -1;
         var matchSearch = !query || searchBlob.indexOf(query) !== -1;
 
-        if (matchCat && matchCert && matchSearch) {
+        if (matchCat && matchCert && matchIncoterm && matchSearch) {
           card.hidden = false;
           visibleCount++;
         } else {
           card.hidden = true;
         }
       });
+
+      if (listingCountEl) {
+        listingCountEl.textContent = visibleCount + ' OF ' + cards.length + ' VERIFIED LISTINGS \u00a0\u00b7\u00a0 48-HR LANDED-COST QUOTES (FOB / CIF)';
+      }
 
       if (emptyState) {
         emptyState.hidden = visibleCount > 0;
@@ -288,8 +438,8 @@
     var urlCat = params.get('category');
     if (urlCat) {
       setActivePill(urlCat);
-      applyFilters();
     }
+    applyFilters();
 
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
@@ -307,13 +457,12 @@
     if (searchInput) {
       searchInput.addEventListener('input', applyFilters);
     }
-    if (certSelect) {
-      certSelect.addEventListener('change', applyFilters);
-    }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
-        if (certSelect) certSelect.value = 'all';
+        dropdowns.forEach(function (dd) {
+          setDropdownValue(dd, 'all', 'All');
+        });
         setActivePill('all');
         applyFilters();
       });
@@ -401,13 +550,14 @@
 
   /* 6. Smooth FAQ Accordion Opening & Closing */
   function initSmoothAccordions() {
-    var items = Array.prototype.slice.call(document.querySelectorAll('details[name="faq-cis"]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('details[data-faq-item]'));
     if (!items.length) return;
 
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function animateClose(details) {
       var content = details.querySelector('.faq-content');
+      var icon = details.querySelector('.faq-icon');
       if (!details.open) return;
       if (!content || reducedMotion) {
         details.open = false;
@@ -415,8 +565,10 @@
       }
 
       if (details._faqTimer) clearTimeout(details._faqTimer);
-      content.style.height = content.scrollHeight + 'px';
+      var currentHeight = content.scrollHeight;
+      content.style.height = currentHeight + 'px';
       content.style.opacity = '1';
+      if (icon) icon.style.transform = 'rotate(0deg)';
       content.getBoundingClientRect();
 
       requestAnimationFrame(function () {
@@ -428,32 +580,37 @@
         details.open = false;
         content.style.height = '';
         content.style.opacity = '';
-      }, 290);
+        if (icon) icon.style.transform = '';
+      }, 300);
     }
 
     function animateOpen(details) {
       var content = details.querySelector('.faq-content');
+      var icon = details.querySelector('.faq-icon');
       if (!content || reducedMotion) {
         details.open = true;
         return;
       }
 
       if (details._faqTimer) clearTimeout(details._faqTimer);
-      details.open = true;
-      var targetHeight = content.scrollHeight;
       content.style.height = '0px';
       content.style.opacity = '0';
+      details.open = true;
+      var inner = content.firstElementChild;
+      var targetHeight = inner ? inner.offsetHeight : content.scrollHeight;
       content.getBoundingClientRect();
 
       requestAnimationFrame(function () {
         content.style.height = targetHeight + 'px';
         content.style.opacity = '1';
+        if (icon) icon.style.transform = 'rotate(45deg)';
       });
 
       details._faqTimer = setTimeout(function () {
         content.style.height = '';
         content.style.opacity = '';
-      }, 290);
+        if (icon) icon.style.transform = '';
+      }, 300);
     }
 
     items.forEach(function (details) {
