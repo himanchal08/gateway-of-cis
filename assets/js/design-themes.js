@@ -476,4 +476,187 @@
       });
     }
   });
+
+  /* ========================================================================
+     5. KINETIC TYPOGRAPHY LIFECYCLE (Corridor Ticker + Vertical Bands + Text-Roll + Scroll Transform)
+     ======================================================================== */
+  engine.registerDesign('kinetic', {
+    mount: function (ctx) {
+      var reduced = ctx.reducedMotion();
+
+      /* A. Horizontal India-CIS Corridor Ticker Strip right below Hero */
+      var heroSection = document.querySelector('main > section:first-child');
+      var tickerEl = null;
+      if (heroSection && heroSection.parentNode) {
+        var tickerItems = [
+          'INDIA \u2194 TASHKENT',
+          'BISHKEK',
+          'WHO-GMP PHARMA',
+          'FMCG EXPORTS',
+          '48-HR QUOTES',
+          'INDIA \u2194 TASHKENT',
+          'BISHKEK',
+          'WHO-GMP PHARMA',
+          'FMCG EXPORTS',
+          '48-HR QUOTES'
+        ];
+        var segmentHtml = tickerItems.map(function (item) {
+          return '<span class="kinetic-ticker-item">' + item + '</span><span aria-hidden="true" style="opacity:0.45">\u2022</span>';
+        }).join('');
+
+        tickerEl = document.createElement('div');
+        tickerEl.id = 'kinetic-corridor-ticker';
+        tickerEl.className = 'kinetic-ticker-strip';
+        tickerEl.setAttribute('role', 'region');
+        tickerEl.setAttribute('aria-label', 'India-CIS Operational Corridor Highlights');
+        tickerEl.innerHTML =
+          '<div class="kinetic-ticker-track">' + segmentHtml + segmentHtml + '</div>';
+        heroSection.parentNode.insertBefore(tickerEl, heroSection.nextSibling);
+      }
+
+      /* B. Full-Width Numbered Vertical Bands (01-05) replacing Bento Grid */
+      var verticalsSection = document.getElementById('verticals');
+      var bentoGrid = verticalsSection ? verticalsSection.querySelector('.xl\\:grid-cols-4') : null;
+      var bandsWrap = null;
+      if (verticalsSection && bentoGrid) {
+        var bandsData = [
+          { num: '01', tag: 'B2B SOURCING', name: 'Trade & Supply Chains', desc: 'Verified Indian FMCG & industrial sourcing with FOB/CIF freight & 48-hr landed-cost quotes.', href: 'product-shelf.html' },
+          { num: '02', tag: 'ADVISORY', name: 'Business & Market Entry', desc: 'Market discovery, 3 to 5 vetted local partner shortlists & guided Tashkent/Bishkek entry.', href: '#inquiry', vertical: 'Business & Market Entry' },
+          { num: '03', tag: 'DUAL-TRACK DESK', name: 'Pharma & Healthcare', desc: 'WHO-GMP registration & CIS distributor matching + CIS-to-India medical tourism.', href: 'pharma-healthcare.html' },
+          { num: '04', tag: 'EDUCATION', name: 'Education & Training', desc: 'NMC & WDOMS-verified MBBS admissions in Uzbekistan & Kyrgyzstan with Zero Hidden Fees.', href: '#inquiry', vertical: 'Education & Training' },
+          { num: '05', tag: 'DELEGATIONS', name: 'Tourism & Hospitality', desc: 'Executive corporate delegations, hotels, private cars & bilingual coordinators.', href: '#inquiry', vertical: 'Tourism & Hospitality' }
+        ];
+
+        bentoGrid.hidden = true;
+        bandsWrap = document.createElement('div');
+        bandsWrap.id = 'kinetic-vertical-bands';
+        bandsWrap.className = 'kinetic-bands-wrap flex flex-col';
+
+        bandsData.forEach(function (item) {
+          var row = document.createElement('a');
+          row.href = item.href;
+          row.className = 'kinetic-band-row group text-left';
+          if (item.vertical) row.setAttribute('data-select-vertical', item.vertical);
+
+          var numSpan = document.createElement('span');
+          numSpan.className = 'font-mono text-label-md text-secondary-muted tabular-nums font-semibold';
+          numSpan.textContent = item.num;
+
+          var textCol = document.createElement('div');
+          textCol.className = 'min-w-0';
+
+          var tagEl = document.createElement('span');
+          tagEl.className = 'block font-mono text-[11px] uppercase tracking-wider text-secondary-muted mb-1';
+          tagEl.textContent = item.tag;
+
+          var titleEl = document.createElement('div');
+          titleEl.className = 'kinetic-band-title kinetic-roll-host';
+          titleEl.textContent = item.name;
+
+          var descEl = document.createElement('p');
+          descEl.className = 'font-body text-body-sm text-on-surface-muted mt-1';
+          descEl.textContent = item.desc;
+
+          textCol.appendChild(tagEl);
+          textCol.appendChild(titleEl);
+          textCol.appendChild(descEl);
+
+          var arrow = document.createElement('span');
+          arrow.className = 'material-symbols-outlined text-[22px] text-on-surface group-hover:translate-x-1 transition-transform shrink-0';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = 'arrow_forward';
+
+          row.appendChild(numSpan);
+          row.appendChild(textCol);
+          row.appendChild(arrow);
+
+          if (item.vertical) {
+            ctx.registerListener(row, 'click', function () {
+              var sel = document.getElementById('inquiry-vertical');
+              if (sel) sel.value = item.vertical;
+            });
+          }
+
+          bandsWrap.appendChild(row);
+        });
+
+        bentoGrid.parentNode.insertBefore(bandsWrap, bentoGrid.nextSibling);
+      }
+
+      /* C. Masked Dual-Slot Vertical Text-Roll Hover on Nav Links, Buttons & Band Titles */
+      var rolledRecords = [];
+      if (!reduced) {
+        var rollTargets = document.querySelectorAll('header nav a, [data-component-type="button"], .quote-trigger, .kinetic-band-title');
+        rollTargets.forEach(function (host) {
+          if (host.querySelector('.kinetic-roll-slot')) return;
+          var labelSpan = host.classList.contains('kinetic-band-title') ? host : host.querySelector('span:first-child');
+          if (!labelSpan || !labelSpan.textContent || labelSpan.children.length > 0) return;
+
+          var originalText = labelSpan.textContent;
+          var slot = document.createElement('span');
+          slot.className = 'kinetic-roll-slot';
+
+          var primary = document.createElement('span');
+          primary.className = 'kinetic-roll-primary';
+          primary.textContent = originalText;
+
+          var clone = document.createElement('span');
+          clone.className = 'kinetic-roll-clone';
+          clone.setAttribute('aria-hidden', 'true');
+          clone.textContent = originalText;
+
+          labelSpan.textContent = '';
+          slot.appendChild(primary);
+          slot.appendChild(clone);
+          labelSpan.appendChild(slot);
+
+          host.classList.add('kinetic-roll-host');
+          rolledRecords.push({ host: host, labelSpan: labelSpan, originalText: originalText });
+        });
+      }
+
+      /* D. Scroll-Linked Transform-Only Scale/Shift Settle on Section Headings via rAF */
+      var scrollHeadings = Array.prototype.slice.call(document.querySelectorAll('main section:not(:first-child) h2'));
+      if (!reduced && scrollHeadings.length) {
+        scrollHeadings.forEach(function (h) { h.classList.add('kinetic-scroll-heading'); });
+
+        var headingTicking = false;
+        function updateHeadings() {
+          headingTicking = false;
+          var vh = window.innerHeight || 900;
+          scrollHeadings.forEach(function (h) {
+            var rect = h.getBoundingClientRect();
+            var ratio = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.55)));
+            var tx = ((1 - ratio) * -14).toFixed(2);
+            var sc = (0.96 + ratio * 0.04).toFixed(4);
+            h.style.transform = 'translate3d(' + tx + 'px, 0, 0) scale(' + sc + ')';
+          });
+        }
+
+        function onHeadingScroll() {
+          if (!headingTicking) {
+            headingTicking = true;
+            ctx.registerRaf(requestAnimationFrame(updateHeadings));
+          }
+        }
+
+        ctx.registerListener(window, 'scroll', onHeadingScroll, { passive: true });
+        updateHeadings();
+      }
+
+      ctx.onCleanup(function () {
+        if (tickerEl && tickerEl.parentNode) tickerEl.parentNode.removeChild(tickerEl);
+        if (bentoGrid) bentoGrid.hidden = false;
+        if (bandsWrap && bandsWrap.parentNode) bandsWrap.parentNode.removeChild(bandsWrap);
+        rolledRecords.forEach(function (rec) {
+          rec.host.classList.remove('kinetic-roll-host');
+          rec.labelSpan.textContent = rec.originalText;
+        });
+        scrollHeadings.forEach(function (h) {
+          h.classList.remove('kinetic-scroll-heading');
+          h.style.removeProperty('transform');
+        });
+      });
+    }
+  });
 })();
