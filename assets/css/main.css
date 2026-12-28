@@ -676,16 +676,6 @@ html.dark .product-stage {
   background: linear-gradient(180deg, #1F242D 0%, #161920 100%);
 }
 
-.product-stage::after {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border-radius: 120px 120px 6px 6px / 68px 68px 6px 6px;
-  border: 1px solid rgba(200, 162, 96, 0.28);
-  pointer-events: none;
-  z-index: 2;
-}
-
 .stage-wipe {
   position: absolute;
   left: -12%;
@@ -738,11 +728,11 @@ html.dark .stage-wipe {
   border-color: #C8A260;
 }
 
-/* Quick-pill / card prefill flash ring on inquiry fields */
+/* Quick-pill / card prefill flash highlight on inquiry fields */
 @keyframes fieldHighlightPulse {
-  0% { box-shadow: 0 0 0 0 rgba(8, 74, 74, 0.45); border-color: #084A4A; }
-  70% { box-shadow: 0 0 0 6px rgba(8, 74, 74, 0); border-color: #C8A260; }
-  100% { box-shadow: 0 0 0 0 rgba(8, 74, 74, 0); }
+  0% { border-color: rgb(var(--c-primary, 8 74 74)); background-color: rgb(var(--c-primary-container, 233 243 242) / 0.4); }
+  70% { border-color: rgb(var(--c-secondary, 200 162 96)); }
+  100% { border-color: rgb(var(--c-outline, 228 228 224)); }
 }
 
 .is-field-highlighted {
