@@ -368,6 +368,20 @@ summary::-webkit-details-marker {
 }
 
 /* Smooth Reveal Animations (below-the-fold only; hero stays visible on initial paint) */
+@keyframes heroSettle {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  animation: heroSettle 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
 html.is-theme-dissolving *,
 html.is-theme-dissolving *::before,
 html.is-theme-dissolving *::after {
@@ -387,17 +401,225 @@ html.reveal-ready [data-reveal].is-revealed {
   transform: translate3d(0, 0, 0);
 }
 
+html.reveal-ready [data-reveal-side="left"] {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reveal-ready [data-reveal-side="right"] {
+  opacity: 0;
+  transform: translate3d(18px, 0, 0);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reveal-ready [data-reveal-side].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Editorial Animated Text Links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline.is-touched::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Bento Verticals Grid Micro-Interactions */
+.bento-photo-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #084A4A 0%, #C8A260 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.bento-photo-card:hover::after,
+.bento-photo-card.is-touched::after {
+  transform: scaleX(1);
+}
+
+.bento-caption {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-photo-card:hover .bento-caption,
+.bento-photo-card.is-touched .bento-caption {
+  transform: translateY(-4px);
+}
+
+.bento-thumb {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.bento-shelf-card:hover .bento-thumb,
+.bento-shelf-card.is-touched .bento-thumb {
+  transform: translateY(-4px) scale(1.05);
+  transition-delay: var(--thumb-delay, 0ms);
+}
+
+.sla-ring-progress {
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sla-benchmark-card.is-revealed .sla-ring-progress {
+  stroke-dashoffset: 0;
+}
+
+.direct-desk-icon {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.direct-desk-card:hover .direct-desk-icon,
+.direct-desk-card.is-touched .direct-desk-icon {
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* Pharma Dual-Track Centerpiece Orbit Ring & Staggered Checklists */
+@keyframes slowOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dual-track-centerpiece {
+  padding: 12px;
+}
+
+.dual-orbit-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  animation: slowOrbitSpin 28s linear infinite;
+  transition: opacity 280ms ease;
+}
+
+.dual-orbit-photo {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dual-track-centerpiece:hover .dual-orbit-photo {
+  transform: scale(1.04);
+}
+
+.dual-connector {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(8, 74, 74, 0.55), rgba(200, 162, 96, 0.75));
+  pointer-events: none;
+}
+
+.dual-connector-left {
+  left: -34px;
+}
+
+.dual-connector-right {
+  right: -34px;
+  background: linear-gradient(270deg, rgba(8, 74, 74, 0.55), rgba(200, 162, 96, 0.75));
+}
+
+html.reveal-ready .dual-check-item {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--check-delay, 0ms);
+}
+
+html.reveal-ready .dual-checklist.is-revealed .dual-check-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.dual-check-icon {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dual-check-item:hover .dual-check-icon {
+  transform: scale(1.16);
+}
+
+/* Search Input Underline & Filter Re-Entry */
+.search-field-wrap::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #084A4A 0%, #C8A260 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.search-field-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+.spotlight-thumb {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card:hover .spotlight-thumb,
+.spotlight-card.is-touched .spotlight-thumb {
+  transform: scale(1.05);
+}
+
+@keyframes cardFilterEnter {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.product-card.is-filter-enter {
+  animation: cardFilterEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3D Perspective Product Cards with Behind-Product Tonal Color Shift */
+#product-grid {
+  perspective: 1200px;
+}
+
 /* Card, Button & Pill Hover + Mobile Touch Micro-Interactions */
 [data-component-type="card"],
-.product-card,
 .process-card {
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, box-shadow 240ms ease-out, background-color 180ms ease-out;
 }
 
 [data-component-type="card"]:hover,
 [data-component-type="card"].is-touched,
-.product-card:hover,
-.product-card.is-touched,
 .process-card:hover,
 .process-card.is-touched {
   transform: translateY(-3px);
@@ -406,20 +628,76 @@ html.reveal-ready [data-reveal].is-revealed {
 
 html.dark [data-component-type="card"]:hover,
 html.dark [data-component-type="card"].is-touched,
-html.dark .product-card:hover,
-html.dark .product-card.is-touched,
 html.dark .process-card:hover,
 html.dark .process-card.is-touched {
   box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
 }
 
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease-out, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease-out;
+}
+
+.product-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dynamic color tint washing smoothly behind the product content on hover */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(8, 74, 74, 0.12), rgba(200, 162, 96, 0.08) 55%, transparent 80%);
+  transition: opacity 260ms ease-out;
+  pointer-events: none;
+}
+
+html.dark .product-card::before {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(82, 209, 198, 0.16), rgba(200, 162, 96, 0.10) 55%, transparent 80%);
+}
+
+.product-card:hover,
+.product-card.is-touched {
+  transform: perspective(1000px) translate3d(0, -6px, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  border-color: #084A4A;
+  box-shadow: 6px 7px 0 -1px #084A4A, 0 18px 34px -14px rgba(20, 21, 23, 0.20);
+}
+
+html.dark .product-card:hover,
+html.dark .product-card.is-touched {
+  border-color: #52D1C6;
+  box-shadow: 6px 7px 0 -1px #146B64, 0 18px 36px -12px rgba(0, 0, 0, 0.52);
+}
+
+.product-card:hover::before,
+.product-card.is-touched::before {
+  opacity: 1;
+}
+
 .product-card img {
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .product-card:hover img,
 .product-card.is-touched img {
-  transform: scale(1.04);
+  transform: scale(1.06);
+}
+
+/* Quick-pill / card prefill flash ring on inquiry fields */
+@keyframes fieldHighlightPulse {
+  0% { box-shadow: 0 0 0 0 rgba(8, 74, 74, 0.45); border-color: #084A4A; }
+  70% { box-shadow: 0 0 0 6px rgba(8, 74, 74, 0); border-color: #C8A260; }
+  100% { box-shadow: 0 0 0 0 rgba(8, 74, 74, 0); }
+}
+
+.is-field-highlighted {
+  animation: fieldHighlightPulse 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-component-type="button"],
@@ -495,7 +773,12 @@ html.dark .process-card.is-touched {
   transform: scale(0.94);
 }
 
-/* Fluid footer architectural wordmark + vibrant hover polish */
+/* Fluid footer architectural wordmark + autonomous & hover animations */
+@keyframes footerAccentFlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
 .footer-top-accent {
   position: absolute;
   top: 0;
@@ -503,7 +786,65 @@ html.dark .process-card.is-touched {
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, rgba(8, 74, 74, 0.4) 0%, #C8A260 50%, rgba(8, 74, 74, 0.4) 100%);
+  overflow: hidden;
   pointer-events: none;
+}
+
+.footer-top-accent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+  animation: footerAccentFlow 5.5s ease-in-out infinite;
+}
+
+footer .brand-logo-link {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+footer .brand-logo-link:hover,
+footer .brand-logo-link.is-touched {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #C8A260;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
+}
+
+html.reveal-ready .footer-col {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--footer-delay, 0ms);
+}
+
+html.reveal-ready .footer-col.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.footer-col-heading {
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.footer-col-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 40%;
+  height: 2px;
+  background-color: #C8A260;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-col:hover .footer-col-heading::after,
+.footer-col:focus-within .footer-col-heading::after {
+  transform: scaleX(1);
 }
 
 .footer-hub-pill {
@@ -518,16 +859,35 @@ html.dark .process-card.is-touched {
 }
 
 .footer-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   transition: color 160ms ease-out, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: #C8A260;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .footer-link:hover,
 .footer-link.is-touched {
   color: #FFFFFF;
   transform: translateX(4px);
+}
+
+.footer-link:hover::after,
+.footer-link.is-touched::after {
+  transform: scaleX(1);
 }
 
 .footer-contact-item {
@@ -557,12 +917,22 @@ html.dark .process-card.is-touched {
   line-height: 0.92;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  transition: color 360ms ease, letter-spacing 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 360ms ease, letter-spacing 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease;
+}
+
+html.reveal-ready .footer-wordmark {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+html.reveal-ready .footer-wordmark.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 footer:hover .footer-wordmark {
-  color: rgba(255, 255, 255, 0.22);
-  letter-spacing: -0.015em;
+  color: rgba(200, 162, 96, 0.24);
+  letter-spacing: -0.012em;
 }
 
 @keyframes pulseDot {
@@ -570,8 +940,31 @@ footer:hover .footer-wordmark {
   50% { opacity: 0.45; transform: scale(0.85); }
 }
 
+@keyframes hubRadarPing {
+  0% { transform: scale(1); opacity: 0.65; }
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
 .hub-live-dot {
+  position: relative;
   animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.hub-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #C8A260;
+  animation: hubRadarPing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.footer-hub-pill:nth-child(2) .hub-live-dot::after {
+  animation-delay: 0.85s;
+}
+
+.footer-hub-pill:nth-child(3) .hub-live-dot::after {
+  animation-delay: 1.7s;
 }
 
 /* Sliding process progress rail indicator */
@@ -716,14 +1109,30 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
 
 @media (prefers-reduced-motion: reduce) {
   body,
-  .hex-tile-inner,
+  .hero-stagger,
   .band-surface,
   .band-surface-alt,
   .theme-toggle-thumb,
   .brand-logo-link,
   .brand-logo-link img,
   header nav a::after,
+  .link-underline::after,
+  .bento-photo-card::after,
+  .bento-caption,
+  .bento-thumb,
+  .sla-ring-progress,
+  .direct-desk-icon,
+  .dual-orbit-ring,
+  .dual-orbit-photo,
+  .dual-check-item,
+  .dual-check-icon,
+  .search-field-wrap::after,
+  .spotlight-thumb,
+  .product-card.is-filter-enter,
+  .product-card::before,
+  .is-field-highlighted,
   html.reveal-ready [data-reveal],
+  html.reveal-ready [data-reveal-side],
   [data-component-type="card"],
   .product-card,
   .product-card img,
@@ -736,12 +1145,17 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   #rfq-modal-backdrop,
   #rfq-modal-backdrop > div,
   #back-to-top,
+  .footer-top-accent::after,
+  .footer-col,
+  .footer-col-heading::after,
   .footer-hub-pill,
   .footer-link,
+  .footer-link::after,
   .footer-contact-item,
   .footer-contact-icon,
   .footer-wordmark,
   .hub-live-dot,
+  .hub-live-dot::after,
   #process-rail-indicator,
   .faq-content,
   .faq-icon,
@@ -757,9 +1171,17 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
     animation: none;
   }
 
-  html.reveal-ready [data-reveal] {
+  html.reveal-ready [data-reveal],
+  html.reveal-ready [data-reveal-side],
+  html.reveal-ready .dual-check-item,
+  html.reveal-ready .footer-col,
+  html.reveal-ready .footer-wordmark {
     opacity: 1;
     transform: none;
+  }
+
+  .sla-ring-progress {
+    stroke-dashoffset: 0;
   }
 }
 

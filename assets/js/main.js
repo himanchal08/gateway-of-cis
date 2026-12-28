@@ -125,16 +125,28 @@
       }
     }
 
+    function flashField(el) {
+      if (!el) return;
+      el.classList.remove('is-field-highlighted');
+      void el.offsetWidth;
+      el.classList.add('is-field-highlighted');
+      setTimeout(function () {
+        el.classList.remove('is-field-highlighted');
+      }, 760);
+    }
+
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         var action = pill.getAttribute('data-quick-action');
         var vertical = pill.getAttribute('data-quick-vertical');
         if (verticalSelect && vertical) {
           verticalSelect.value = vertical;
+          flashField(verticalSelect);
         }
         if (reqInput && action) {
           reqInput.value = action + ': ';
           reqInput.focus();
+          flashField(reqInput);
         }
       });
     });
@@ -144,6 +156,7 @@
         var v = card.getAttribute('data-select-vertical');
         if (verticalSelect && v) {
           verticalSelect.value = v;
+          flashField(verticalSelect);
         }
         if (reqInput) {
           setTimeout(function () {
@@ -406,6 +419,8 @@
       });
     }
 
+    var hasFilteredOnce = false;
+
     function applyFilters() {
       var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
       var cert = certInput ? certInput.value : 'all';
@@ -425,11 +440,20 @@
 
         if (matchCat && matchCert && matchIncoterm && matchSearch) {
           card.hidden = false;
+          card.classList.add('is-revealed');
+          if (hasFilteredOnce) {
+            card.classList.remove('is-filter-enter');
+            void card.offsetWidth;
+            card.style.animationDelay = Math.min(visibleCount * 35, 160) + 'ms';
+            card.classList.add('is-filter-enter');
+          }
           visibleCount++;
         } else {
           card.hidden = true;
+          card.classList.remove('is-filter-enter');
         }
       });
+      hasFilteredOnce = true;
 
       if (listingCountEl) {
         listingCountEl.textContent = visibleCount + ' OF ' + cards.length + ' VERIFIED LISTINGS \u00a0\u00b7\u00a0 48-HR LANDED-COST QUOTES (FOB / CIF)';
@@ -864,7 +888,7 @@
       });
     }
 
-    // Tag below-the-fold sections & cards for subtle staggered scroll reveals
+    // Tag below-the-fold sections, cards, side tracks, checklists & footer columns for staggered scroll reveals
     var revealTargets = [];
     document.querySelectorAll('main section:not(:first-child)').forEach(function (section) {
       var cards = section.querySelectorAll('[data-component-type="card"], .product-card, .process-card, details[data-faq-item]');
@@ -874,10 +898,14 @@
           el.style.setProperty('--reveal-delay', Math.min(idx * 55, 220) + 'ms');
           revealTargets.push(el);
         });
-      } else {
+      } else if (!section.querySelector('[data-reveal-side]')) {
         section.setAttribute('data-reveal', '');
         revealTargets.push(section);
       }
+    });
+
+    document.querySelectorAll('[data-reveal-side], .dual-checklist, [data-footer-col], .footer-wordmark').forEach(function (el) {
+      revealTargets.push(el);
     });
 
     if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -923,9 +951,117 @@
     });
   }
 
-  /* 9. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
+  /* 9. Count-Up Number Animation (0 -> Target on Scroll Reveal) */
+  function initCountUps() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count-to]'));
+    if (!els.length) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) {
+        el.textContent = el.getAttribute('data-count-to') || el.textContent;
+      });
+      return;
+    }
+
+    function animateCount(el) {
+      if (el._counted) return;
+      el._counted = true;
+      var target = parseInt(el.getAttribute('data-count-to'), 10);
+      if (isNaN(target) || target <= 0) return;
+
+      var duration = target >= 20 ? 720 : 480;
+      var startTime = performance.now();
+      el.textContent = '0';
+
+      function step(now) {
+        var elapsed = now - startTime;
+        var t = Math.min(1, elapsed / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(eased * target));
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = String(target);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    els.forEach(function (el) {
+      countObserver.observe(el);
+    });
+  }
+
+  /* 10. 3D Perspective Tilt + Behind-Card Color Spotlight on Product Shelf Cards */
+  function initProductCard3D() {
+    var grid = document.getElementById('product-grid');
+    if (!grid) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (reducedMotion || !finePointer) return;
+
+    var activeCard = null;
+    var rafId = null;
+    var latestEvent = null;
+
+    function updateTilt() {
+      rafId = null;
+      if (!activeCard || !latestEvent) return;
+      var rect = activeCard.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      var px = Math.min(1, Math.max(0, (latestEvent.clientX - rect.left) / rect.width));
+      var py = Math.min(1, Math.max(0, (latestEvent.clientY - rect.top) / rect.height));
+      var tiltY = ((px - 0.5) * 6.5).toFixed(2);
+      var tiltX = ((0.5 - py) * 6.5).toFixed(2);
+
+      activeCard.style.setProperty('--rx', tiltX + 'deg');
+      activeCard.style.setProperty('--ry', tiltY + 'deg');
+      activeCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      activeCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    }
+
+    grid.addEventListener('pointermove', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.product-card') : null;
+      if (card !== activeCard) {
+        if (activeCard) {
+          activeCard.style.removeProperty('--rx');
+          activeCard.style.removeProperty('--ry');
+        }
+        activeCard = card;
+      }
+      if (!activeCard) return;
+      latestEvent = e;
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateTilt);
+      }
+    }, { passive: true });
+
+    grid.addEventListener('pointerleave', function () {
+      if (activeCard) {
+        activeCard.style.removeProperty('--rx');
+        activeCard.style.removeProperty('--ry');
+        activeCard.style.removeProperty('--mx');
+        activeCard.style.removeProperty('--my');
+        activeCard = null;
+      }
+    });
+  }
+
+  /* 11. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
   function initTouchHoverFeedback() {
-    var selector = '.brand-logo-link, .theme-toggle-btn, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, #back-to-top, .custom-dropdown-trigger';
+    var selector = '.brand-logo-link, .theme-toggle-btn, .link-underline, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, #back-to-top, .custom-dropdown-trigger';
 
     document.addEventListener('touchstart', function (e) {
       var target = e.target && e.target.closest ? e.target.closest(selector) : null;
@@ -955,6 +1091,8 @@
     initProcessStepTrack();
     initSmoothAccordions();
     initScrollAndRevealAnimations();
+    initCountUps();
+    initProductCard3D();
     initTouchHoverFeedback();
   });
 })();
