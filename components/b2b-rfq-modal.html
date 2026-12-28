@@ -9,14 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script>try{if(localStorage.getItem('cis-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="bg-surface-alt font-body antialiased text-on-surface p-4 sm:p-8 m-0 min-h-screen flex items-center justify-center">
+  <div id="theme-hex-backdrop" aria-hidden="true"></div>
 
   <!-- 680px B2B RFQ Inquiry Modal Component -->
-  <div role="dialog" aria-modal="true" aria-labelledby="rfq-modal-title" class="w-[680px] max-w-full bg-surface border border-outline rounded-lg overflow-hidden shadow-xl">
+  <div role="dialog" aria-modal="true" aria-labelledby="rfq-modal-title" class="page-shell w-[680px] max-w-full bg-surface border border-outline rounded-lg overflow-hidden shadow-xl">
     <!-- Modal Header -->
     <div class="px-4 sm:px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-md">

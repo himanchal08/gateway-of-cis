@@ -633,7 +633,102 @@
     });
   }
 
+  /* 7. Connected Hexagon Tile Backdrop & Light/Dark Flip Toggle */
+  function initThemeAndHexBackdrop() {
+    var backdrop = document.getElementById('theme-hex-backdrop');
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+    var flipTimer = null;
+
+    var hexSvg = '<svg viewBox="0 0 97 112" aria-hidden="true"><polygon points="48.5,0.5 96.5,28.5 96.5,83.5 48.5,111.5 0.5,83.5 0.5,28.5" vector-effect="non-scaling-stroke"/></svg>';
+
+    function buildHexGrid() {
+      if (!backdrop) return;
+      var vw = window.innerWidth || 1440;
+      var vh = window.innerHeight || 900;
+      var colStep = 97;
+      var rowStep = 84;
+      var cols = Math.ceil(vw / colStep) + 2;
+      var rows = Math.ceil(vh / rowStep) + 2;
+      var maxDiag = Math.max(1, cols + rows);
+
+      var frag = document.createDocumentFragment();
+      for (var r = -1; r < rows; r++) {
+        var offsetX = (Math.abs(r) % 2 === 1) ? (colStep / 2) : 0;
+        for (var c = -1; c < cols; c++) {
+          var tile = document.createElement('div');
+          var isAlt = ((r + c) & 1) === 0;
+          tile.className = 'hex-tile' + (isAlt ? ' is-alt' : '');
+          tile.style.left = (c * colStep + offsetX - 48) + 'px';
+          tile.style.top = (r * rowStep - 28) + 'px';
+
+          var delay = Math.round(((r + 1 + c + 1) / maxDiag) * 420);
+          var inner = document.createElement('div');
+          inner.className = 'hex-tile-inner';
+          inner.style.setProperty('--hex-delay', Math.max(0, delay) + 'ms');
+
+          var front = document.createElement('div');
+          front.className = 'hex-face hex-face-front';
+          front.innerHTML = hexSvg;
+
+          var back = document.createElement('div');
+          back.className = 'hex-face hex-face-back';
+          back.innerHTML = hexSvg;
+
+          inner.appendChild(front);
+          inner.appendChild(back);
+          tile.appendChild(inner);
+          frag.appendChild(tile);
+        }
+      }
+      backdrop.innerHTML = '';
+      backdrop.appendChild(frag);
+    }
+
+    function syncToggleUI(isDark) {
+      if (!toggle) return;
+      toggle.setAttribute('aria-checked', isDark ? 'true' : 'false');
+      var thumbIcon = toggle.querySelector('.theme-toggle-thumb .material-symbols-outlined');
+      if (thumbIcon) {
+        thumbIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+      }
+    }
+
+    buildHexGrid();
+    syncToggleUI(root.classList.contains('dark'));
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var nextDark = !root.classList.contains('dark');
+        root.classList.add('theme-flipping');
+        if (flipTimer) clearTimeout(flipTimer);
+
+        if (nextDark) {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+
+        syncToggleUI(nextDark);
+        try {
+          localStorage.setItem('cis-theme', nextDark ? 'dark' : 'light');
+        } catch (err) {}
+
+        flipTimer = setTimeout(function () {
+          root.classList.remove('theme-flipping');
+        }, 950);
+      });
+    }
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildHexGrid, 150);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initThemeAndHexBackdrop();
     initMobileNav();
     initHomepageInquiry();
     initRfqModal();

@@ -1,10 +1,32 @@
-/* Gateway of CIS — Shared Typography, Responsive & Editorial Styles */
+/* Gateway of CIS — Shared Typography, Theme Variables, Hex Tile Backdrop & Responsive Styles */
 
 :root {
   --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-serif: 'Newsreader', Georgia, serif;
+
+  /* Light Mode Color Channels */
+  --c-surface: 255 255 255;
+  --c-surface-alt: 247 247 245;
+  --c-on-surface: 20 21 23;
+  --c-on-surface-muted: 85 88 94;
+  --c-outline: 228 228 224;
+  --c-primary-container: 233 243 242;
+  --c-on-primary-container: 8 74 74;
+  --c-secondary-muted: 138 106 46;
+}
+
+html.dark {
+  color-scheme: dark;
+  --c-surface: 18 20 24;
+  --c-surface-alt: 25 28 34;
+  --c-on-surface: 243 244 246;
+  --c-on-surface-muted: 168 175 186;
+  --c-outline: 44 48 56;
+  --c-primary-container: 13 59 59;
+  --c-on-primary-container: 212 243 239;
+  --c-secondary-muted: 200 162 96;
 }
 
 html {
@@ -17,6 +39,194 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 360ms ease, color 300ms ease;
+}
+
+/* Dark mode accent contrast refinements (for teal text/borders on dark surfaces) */
+html.dark .text-primary {
+  color: #52D1C6;
+}
+
+html.dark .hover\:text-primary:hover {
+  color: #52D1C6;
+}
+
+html.dark .border-primary {
+  border-color: #2E8B83;
+}
+
+html.dark .hover\:border-primary:hover {
+  border-color: #52D1C6;
+}
+
+html.dark .bg-surface.text-primary:hover,
+html.dark .hover\:bg-primary:hover {
+  background-color: #084A4A;
+  color: #FFFFFF;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #16191F;
+  color: #F3F4F6;
+  border-color: #2C3038;
+}
+
+html.dark select option {
+  background-color: #16191F;
+  color: #F3F4F6;
+}
+
+/* Connected Hexagon Background Grid (3D Flipping Tiles) */
+#theme-hex-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1200px;
+  contain: layout style paint;
+}
+
+.hex-tile {
+  position: absolute;
+  width: 97px;
+  height: 112px;
+  perspective: 700px;
+}
+
+.hex-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--hex-delay, 0ms);
+  will-change: transform;
+}
+
+html.dark .hex-tile-inner {
+  transform: rotateY(180deg);
+}
+
+.hex-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hex-face svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hex-face-front polygon {
+  fill: rgba(244, 245, 242, 0.88);
+  stroke: rgba(8, 74, 74, 0.14);
+  stroke-width: 1;
+}
+
+.hex-tile.is-alt .hex-face-front polygon {
+  fill: rgba(255, 255, 255, 0.94);
+}
+
+.hex-face-back {
+  transform: rotateY(180deg);
+}
+
+.hex-face-back polygon {
+  fill: rgba(22, 26, 32, 0.94);
+  stroke: rgba(82, 209, 198, 0.20);
+  stroke-width: 1;
+}
+
+.hex-tile.is-alt .hex-face-back polygon {
+  fill: rgba(15, 18, 22, 0.96);
+}
+
+/* Main content sits above hex backdrop; light/dark tonal bands reveal subtle hex lattice */
+.page-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.band-surface {
+  background-color: rgb(var(--c-surface) / 0.74);
+  transition: background-color 420ms ease, border-color 300ms ease;
+}
+
+.band-surface-alt {
+  background-color: rgb(var(--c-surface-alt) / 0.76);
+  transition: background-color 420ms ease, border-color 300ms ease;
+}
+
+/* During flip animation, reveal the flipping hex wave slightly more clearly */
+html.theme-flipping .band-surface {
+  background-color: rgb(var(--c-surface) / 0.48);
+}
+
+html.theme-flipping .band-surface-alt {
+  background-color: rgb(var(--c-surface-alt) / 0.50);
+}
+
+/* Sliding Light / Dark Toggle Switch */
+.theme-toggle-btn {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 9999px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgb(var(--c-outline));
+  background-color: rgb(var(--c-surface-alt));
+  cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: #084A4A;
+}
+
+html.dark .theme-toggle-btn:hover {
+  border-color: #52D1C6;
+}
+
+.theme-toggle-track-icons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  pointer-events: none;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #084A4A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transform: translateX(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+
+html.dark .theme-toggle-thumb {
+  transform: translateX(24px);
+  background-color: #C8A260;
+  color: #141517;
 }
 
 h1, h2, h3, h4, .font-headline, .font-display {
@@ -191,6 +401,11 @@ button:hover > .arrow-fwd-icon {
   box-shadow: 0 0 0 1px #084A4A;
 }
 
+html.dark .custom-dropdown-trigger[aria-expanded="true"] {
+  border-color: #52D1C6;
+  box-shadow: 0 0 0 1px #52D1C6;
+}
+
 .custom-dropdown-chevron {
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -212,6 +427,11 @@ button:hover > .arrow-fwd-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
+  .hex-tile-inner,
+  .band-surface,
+  .band-surface-alt,
+  .theme-toggle-thumb,
   #process-rail-indicator,
   .faq-content,
   .faq-icon,
@@ -238,7 +458,6 @@ button:hover > .arrow-fwd-icon {
     align-items: center;
   }
 
-  /* Center form labels cleanly while keeping input text crisp */
   form .mobile-center-label {
     text-align: center;
   }

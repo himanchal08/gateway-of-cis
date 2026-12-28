@@ -10,43 +10,55 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script>try{if(localStorage.getItem('cis-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-screen flex flex-col">
+  <div id="theme-hex-backdrop" aria-hidden="true"></div>
+  <div class="page-shell min-h-screen flex flex-col">
 
     <!-- 1. Light Frosted Sticky Navbar -->
-    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3 lg:gap-4">
-        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-          <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-9 lg:h-11 w-auto object-contain">
+    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 lg:gap-4">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 rounded dark:bg-white/95 dark:px-2 dark:py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-8 md:h-9 lg:h-10 w-auto object-contain">
         </a>
 
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-3.5 lg:gap-6 xl:gap-gutter-xl">
-          <a href="#about" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-2.5 lg:gap-5 xl:gap-gutter-xl">
+          <a href="#about" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>About</span>
           </a>
-          <a href="#verticals" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <a href="#verticals" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>Verticals</span>
           </a>
-          <a href="pharma-healthcare.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <a href="pharma-healthcare.html" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>Pharma &amp; Health</span>
           </a>
-          <a href="product-shelf.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <a href="product-shelf.html" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>Product Shelf</span>
           </a>
-          <a href="#process" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <a href="#process" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>CIS Corridor</span>
           </a>
-          <a href="#inquiry" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+          <a href="#inquiry" class="whitespace-nowrap font-body text-[12.5px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
             <span>Contact</span>
           </a>
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3.5 sm:px-4 lg:px-gutter-lg py-2 md:py-2.5 rounded font-body text-[13px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="theme-toggle-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="theme-toggle-track-icons" aria-hidden="true">
+              <span class="material-symbols-outlined text-[14px] text-secondary-muted">light_mode</span>
+              <span class="material-symbols-outlined text-[14px] text-on-surface-muted">dark_mode</span>
+            </span>
+            <span class="theme-toggle-thumb" aria-hidden="true">
+              <span class="material-symbols-outlined text-[14px]">light_mode</span>
+            </span>
+          </button>
+
+          <a href="#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3 lg:px-gutter-lg py-2 md:py-2 rounded font-body text-[12.5px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
             <span>Submit Inquiry</span>
           </a>
 
@@ -150,7 +162,7 @@
       </section>
 
       <!-- 3. Section 01: Who We Are -->
-      <section id="about" class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="about" class="band-surface bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-section-sm items-center">
 
           <!-- Left Column: Architectural Corridor Photo + Floating Tag -->
@@ -205,7 +217,7 @@
       </section>
 
       <!-- 4. Section 02: Five Core Verticals & Product Shelf -->
-      <section id="verticals" class="bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="verticals" class="band-surface-alt bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8 lg:mb-section-sm text-center md:text-left">
             <div>
@@ -433,7 +445,7 @@
       </section>
 
       <!-- 5. Section 03: Shared Operational Process -->
-      <section id="process" class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="process" class="band-surface bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
           <div class="max-w-3xl mx-auto md:mx-0 mb-8 lg:mb-section-sm text-center md:text-left">
             <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums mb-gutter-sm">
@@ -500,7 +512,7 @@
       </section>
 
       <!-- 6. Section 04: FAQ Accordion -->
-      <section class="bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section class="band-surface-alt bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
 
           <!-- 2-Column FAQ Accordion -->
