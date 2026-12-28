@@ -90,10 +90,156 @@
     });
   }
 
+  /* Shared Accessible Form Validation Helper (Humane Blur Validation + Error Summary + Submit Guard) */
+  function attachFormValidation(form, opts) {
+    if (!form) return { resetValidation: function () {} };
+    var summaryEl = opts && opts.summaryEl ? opts.summaryEl : null;
+    var feedbackEl = opts && opts.feedbackEl ? opts.feedbackEl : null;
+    var submitBtn = opts && opts.submitBtn ? opts.submitBtn : form.querySelector('button[type="submit"]');
+    var defaultLabel = submitBtn ? submitBtn.innerHTML : '';
+    var isSubmitting = false;
+
+    function getErrorMessage(field) {
+      var val = (field.value || '').trim();
+      var custom = field.getAttribute('data-error-msg');
+      if (field.hasAttribute('required') && !val) {
+        return custom || 'This field is required.';
+      }
+      if (!val) return '';
+      if (field.type === 'email') {
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        if (!emailOk) return custom || 'Enter a valid email address (name@company.com).';
+      }
+      if (field.type === 'tel') {
+        var digits = val.replace(/\D/g, '');
+        if (digits.length < 7) return custom || 'Enter a phone or WhatsApp number with at least 7 digits.';
+      }
+      return '';
+    }
+
+    function ensureErrorEl(field) {
+      var wrap = field.parentElement;
+      if (!wrap) return null;
+      var errId = (field.id || field.name || 'field') + '-error';
+      var errEl = wrap.querySelector('.cis-field-error');
+      if (!errEl) {
+        errEl = document.createElement('p');
+        errEl.id = errId;
+        errEl.className = 'cis-field-error';
+        errEl.setAttribute('role', 'alert');
+        errEl.hidden = true;
+        wrap.appendChild(errEl);
+      }
+      var desc = (field.getAttribute('aria-describedby') || '').trim();
+      if (desc.indexOf(errEl.id) === -1) {
+        field.setAttribute('aria-describedby', desc ? desc + ' ' + errEl.id : errEl.id);
+      }
+      return errEl;
+    }
+
+    function validateField(field) {
+      var msg = getErrorMessage(field);
+      var errEl = ensureErrorEl(field);
+      if (msg) {
+        field.setAttribute('aria-invalid', 'true');
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        }
+        return false;
+      }
+      field.removeAttribute('aria-invalid');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+      return true;
+    }
+
+    var trackedFields = Array.prototype.slice.call(form.querySelectorAll('input[required], textarea[required], select[required]'));
+    trackedFields.forEach(function (field) {
+      field.addEventListener('blur', function () {
+        if ((field.value || '').trim() || field.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+        }
+      });
+      field.addEventListener('input', function () {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+          if (summaryEl && !summaryEl.hidden) {
+            var remainingInvalid = trackedFields.some(function (f) { return f.getAttribute('aria-invalid') === 'true'; });
+            if (!remainingInvalid) summaryEl.hidden = true;
+          }
+        }
+      });
+    });
+
+    function resetValidation() {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = defaultLabel;
+      }
+      if (summaryEl) summaryEl.hidden = true;
+      if (feedbackEl) feedbackEl.hidden = true;
+      trackedFields.forEach(function (field) {
+        field.removeAttribute('aria-invalid');
+        var errEl = field.parentElement ? field.parentElement.querySelector('.cis-field-error') : null;
+        if (errEl) {
+          errEl.textContent = '';
+          errEl.hidden = true;
+        }
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      var firstInvalid = null;
+      trackedFields.forEach(function (field) {
+        if (!validateField(field) && !firstInvalid) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        if (feedbackEl) feedbackEl.hidden = true;
+        if (summaryEl) {
+          summaryEl.hidden = false;
+        }
+        firstInvalid.focus();
+        return;
+      }
+
+      if (summaryEl) summaryEl.hidden = true;
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Logging Inquiry...';
+      }
+
+      setTimeout(function () {
+        isSubmitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = defaultLabel;
+        }
+        if (feedbackEl) {
+          feedbackEl.hidden = false;
+        }
+      }, 280);
+    });
+
+    return { resetValidation: resetValidation };
+  }
+
   /* 2. Homepage Inquiry Form, Quick-Action Pills & Deep-Link Preselection */
   function initHomepageInquiry() {
     var form = document.getElementById('cis-inquiry-form');
     var feedback = document.getElementById('inquiry-feedback');
+    var summary = document.getElementById('inquiry-error-summary');
+    var submitBtn = document.getElementById('inquiry-submit-btn');
     var reqInput = document.getElementById('inquiry-requirement');
     var verticalSelect = document.getElementById('inquiry-vertical');
     var corridorSelect = document.getElementById('inquiry-corridor');
@@ -166,15 +312,16 @@
       });
     });
 
-    if (form && feedback) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        feedback.hidden = false;
+    if (form) {
+      attachFormValidation(form, {
+        summaryEl: summary,
+        feedbackEl: feedback,
+        submitBtn: submitBtn
       });
     }
   }
 
-  /* 3. B2B RFQ Modal Controller (Smooth Open/Close Transition) */
+  /* 3. B2B RFQ Modal Controller (Smooth Open/Close Transition + Accessible UX Validation) */
   function initRfqModal() {
     var modalBackdrop = document.getElementById('rfq-modal-backdrop');
     var modalClose = document.getElementById('rfq-modal-close');
@@ -184,15 +331,25 @@
     var modalCorridor = document.getElementById('rfq-corridor');
     var modalForm = document.getElementById('rfq-modal-form');
     var modalFeedback = document.getElementById('rfq-modal-feedback');
+    var modalErrorSummary = document.getElementById('rfq-error-summary');
+    var modalSubmitBtn = document.getElementById('rfq-submit-btn');
     var roleBtns = document.querySelectorAll('.role-toggle-btn');
     var urgencyPills = document.querySelectorAll('.urgency-pill');
     var quoteTriggers = document.querySelectorAll('.quote-trigger');
     var rfqNote = document.getElementById('rfq-selected-note');
     var filterIncoterm = document.getElementById('filter-incoterm');
     var modalCloseTimer = null;
+    var modalValidator = modalForm
+      ? attachFormValidation(modalForm, {
+          summaryEl: modalErrorSummary,
+          feedbackEl: modalFeedback,
+          submitBtn: modalSubmitBtn
+        })
+      : null;
 
     function openModal(productName, specsText) {
       if (modalCloseTimer) clearTimeout(modalCloseTimer);
+      if (modalValidator) modalValidator.resetValidation();
       if (modalProductName && productName) {
         modalProductName.textContent = productName;
       }
@@ -211,9 +368,7 @@
           modalCorridor.value = 'India to Bishkek, Kyrgyzstan';
         }
       }
-      if (modalFeedback) {
-        modalFeedback.hidden = true;
-      }
+      if (modalForm) modalForm.scrollTop = 0;
       if (modalBackdrop) {
         modalBackdrop.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -277,31 +432,36 @@
     roleBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         roleBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
           b.classList.remove('bg-primary', 'text-on-primary');
           b.classList.add('bg-transparent', 'text-on-surface-muted');
+          var dot = b.querySelector('.cis-choice-dot');
+          if (dot) dot.classList.add('opacity-30');
         });
+        btn.setAttribute('aria-pressed', 'true');
         btn.classList.remove('bg-transparent', 'text-on-surface-muted');
         btn.classList.add('bg-primary', 'text-on-primary');
+        var activeDot = btn.querySelector('.cis-choice-dot');
+        if (activeDot) activeDot.classList.remove('opacity-30');
       });
     });
 
     urgencyPills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         urgencyPills.forEach(function (p) {
+          p.setAttribute('aria-pressed', 'false');
           p.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
           p.classList.add('border-outline', 'bg-surface', 'text-on-surface');
+          var chk = p.querySelector('.cis-urgency-check');
+          if (chk) chk.classList.add('hidden');
         });
+        pill.setAttribute('aria-pressed', 'true');
         pill.classList.remove('border-outline', 'bg-surface', 'text-on-surface');
         pill.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+        var activeChk = pill.querySelector('.cis-urgency-check');
+        if (activeChk) activeChk.classList.remove('hidden');
       });
     });
-
-    if (modalForm && modalFeedback) {
-      modalForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        modalFeedback.hidden = false;
-      });
-    }
   }
 
   /* 4. Product Shelf Filtering, Custom Styled Dropdowns, Search & Query-Param Routing */

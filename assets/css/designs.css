@@ -2762,3 +2762,250 @@ html[data-design="organic"].organic-motion-ready .organic-reveal-item.is-organic
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   9. UNIVERSAL MODAL & FORM UX / UI CALIBRATION ACROSS ALL 8 DESIGNS
+   ========================================================================== */
+
+/* Shared Dark Mode Readability Guard on All Form Labels, Inputs & Helpers */
+html[data-mode="dark"] #rfq-modal-backdrop .text-on-surface-muted,
+html[data-mode="dark"] #cis-inquiry-form .text-on-surface-muted {
+  color: rgb(var(--c-on-surface-muted));
+}
+
+html[data-mode="dark"] .cis-form-control {
+  background-color: rgb(var(--c-surface-alt)) !important;
+  color: rgb(var(--c-on-surface)) !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-mode="dark"] .cis-form-control::placeholder {
+  color: rgb(var(--c-on-surface-muted)) !important;
+  opacity: 0.78;
+}
+
+/* 1. Modern Bento Forms */
+html[data-design="bento"] #rfq-modal-backdrop > div,
+html[data-design="bento"] .cis-inquiry-card {
+  border-radius: 14px;
+}
+
+html[data-design="bento"] .cis-form-control {
+  border-radius: 8px;
+}
+
+/* 2. Expressive Editorial Forms (Archival Print Surface, Hairline Borders, Monochrome Focus) */
+html[data-design="editorial"] #rfq-modal-backdrop > div,
+html[data-design="editorial"] .cis-inquiry-card {
+  border-radius: 2px !important;
+  background-color: rgb(var(--c-surface)) !important;
+  border: 1px solid rgb(var(--c-on-surface) / 0.25) !important;
+}
+
+html[data-design="editorial"] #rfq-modal-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html[data-design="editorial"] .cis-form-control {
+  border-radius: 0 !important;
+  border-color: rgb(var(--c-outline)) !important;
+  background-color: rgb(var(--c-surface)) !important;
+}
+
+html[data-design="editorial"][data-mode="dark"] .cis-form-control {
+  background-color: rgb(var(--c-surface-alt)) !important;
+}
+
+html[data-design="editorial"] .cis-form-control:focus {
+  border-color: rgb(var(--c-on-surface)) !important;
+  box-shadow: none !important;
+}
+
+html[data-design="editorial"] .role-toggle-btn,
+html[data-design="editorial"] .urgency-pill,
+html[data-design="editorial"] [aria-label="Select Role"],
+html[data-design="editorial"] .rfq-summary-strip,
+html[data-design="editorial"] #rfq-modal-close,
+html[data-design="editorial"] .rfq-wa-link,
+html[data-design="editorial"] #rfq-submit-btn,
+html[data-design="editorial"] #inquiry-submit-btn {
+  border-radius: 0 !important;
+}
+
+html[data-design="editorial"] .urgency-pill.bg-primary-container,
+html[data-design="editorial"] .role-toggle-btn.bg-primary {
+  background-color: rgb(var(--c-on-surface)) !important;
+  color: rgb(var(--c-surface)) !important;
+  border-color: rgb(var(--c-on-surface)) !important;
+}
+
+/* 3. Liquid Glass Forms (Frosted Translucency + Specular Input Wells + Crisp Contrast) */
+html[data-design="glass"] #rfq-modal-backdrop > div,
+html[data-design="glass"] .cis-inquiry-card {
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 247, 246, 0.8) 100%) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div,
+html[data-design="glass"][data-mode="dark"] .cis-inquiry-card {
+  background: linear-gradient(145deg, rgba(20, 32, 32, 0.9) 0%, rgba(12, 20, 20, 0.86) 100%) !important;
+  border-color: rgba(216, 228, 228, 0.22) !important;
+}
+
+html[data-design="glass"] .cis-form-control,
+html[data-design="glass"] .rfq-summary-strip {
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, 0.68) !important;
+  border-color: rgba(12, 60, 60, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-design="glass"][data-mode="dark"] .cis-form-control,
+html[data-design="glass"][data-mode="dark"] .rfq-summary-strip {
+  background-color: rgba(12, 22, 22, 0.68) !important;
+  border-color: rgba(216, 228, 228, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html[data-design="glass"] .urgency-pill,
+html[data-design="glass"] #rfq-submit-btn,
+html[data-design="glass"] .rfq-wa-link,
+html[data-design="glass"] #inquiry-submit-btn {
+  border-radius: 9999px !important;
+}
+
+/* 4. Tactile UI Forms (Ceramic/Anodized Bevel Chassis + Recessed Input Wells + Gliding Switches) */
+html[data-design="tactile"] #rfq-modal-backdrop > div,
+html[data-design="tactile"] .cis-inquiry-card {
+  border-radius: 16px !important;
+  background: var(--tactile-panel-grad) !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  box-shadow: inset 0 1px 0 var(--tactile-top-edge), 0 24px 50px -18px rgba(0, 0, 0, 0.36);
+}
+
+html[data-design="tactile"] .rfq-summary-strip {
+  border-radius: 10px !important;
+  background-color: var(--tactile-recess-bg) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12), 0 1px 0 var(--tactile-top-edge);
+}
+
+html[data-design="tactile"] .cis-form-control {
+  border-radius: 8px !important;
+}
+
+html[data-design="tactile"] .role-toggle-btn.bg-primary {
+  background: var(--tactile-panel-grad) !important;
+  color: rgb(var(--c-on-surface)) !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  box-shadow: inset 0 1px 0 var(--tactile-top-edge), 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+/* 5. Kinetic Typography Forms (Architectural Ink Contrast + 2px Grid Precision) */
+html[data-design="kinetic"] #rfq-modal-backdrop > div,
+html[data-design="kinetic"] .cis-inquiry-card {
+  border-radius: 2px !important;
+  border: 1px solid rgb(var(--c-on-surface) / 0.3) !important;
+}
+
+html[data-design="kinetic"] .cis-form-control,
+html[data-design="kinetic"] .rfq-summary-strip,
+html[data-design="kinetic"] [aria-label="Select Role"],
+html[data-design="kinetic"] .role-toggle-btn,
+html[data-design="kinetic"] .urgency-pill,
+html[data-design="kinetic"] #rfq-submit-btn,
+html[data-design="kinetic"] .rfq-wa-link,
+html[data-design="kinetic"] #inquiry-submit-btn {
+  border-radius: 2px !important;
+}
+
+/* 6. Dark Tech Noir Forms (Terminal Console Readouts + Brass Focus Borders + Zero Blur) */
+html[data-design="noir"] #rfq-modal-backdrop > div,
+html[data-design="noir"] .cis-inquiry-card {
+  border-radius: 2px !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  box-shadow: none !important;
+}
+
+html[data-design="noir"] .cis-form-control,
+html[data-design="noir"] .rfq-summary-strip,
+html[data-design="noir"] [aria-label="Select Role"],
+html[data-design="noir"] .role-toggle-btn,
+html[data-design="noir"] .urgency-pill,
+html[data-design="noir"] #rfq-submit-btn,
+html[data-design="noir"] .rfq-wa-link,
+html[data-design="noir"] #inquiry-submit-btn {
+  border-radius: 2px !important;
+}
+
+html[data-design="noir"] .cis-form-control:focus {
+  border-color: rgb(var(--c-secondary)) !important;
+  box-shadow: none !important;
+}
+
+html[data-design="noir"] .urgency-pill.bg-primary-container,
+html[data-design="noir"] .role-toggle-btn.bg-primary {
+  border-color: rgb(var(--c-secondary)) !important;
+}
+
+/* 7. Neo-Brutalism Forms (Heavy 2px Structural Ink Frames + 6px/4px Hard Offset Shadows) */
+html[data-design="brutal"] #rfq-modal-backdrop > div,
+html[data-design="brutal"] .cis-inquiry-card {
+  border-radius: 0 !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+  box-shadow: 6px 6px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] .rfq-summary-strip,
+html[data-design="brutal"] [aria-label="Select Role"],
+html[data-design="brutal"] .cis-form-control,
+html[data-design="brutal"] #rfq-modal-close,
+html[data-design="brutal"] #rfq-submit-btn,
+html[data-design="brutal"] .rfq-wa-link,
+html[data-design="brutal"] #inquiry-submit-btn {
+  border-radius: 0 !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+}
+
+html[data-design="brutal"] #rfq-submit-btn,
+html[data-design="brutal"] .rfq-wa-link,
+html[data-design="brutal"] #inquiry-submit-btn {
+  box-shadow: 4px 4px 0 0 rgb(var(--brutal-shadow)) !important;
+  transition: transform 100ms linear, box-shadow 100ms linear !important;
+}
+
+html[data-design="brutal"] #rfq-submit-btn:hover,
+html[data-design="brutal"] .rfq-wa-link:hover,
+html[data-design="brutal"] #inquiry-submit-btn:hover {
+  transform: translate3d(2px, 2px, 0) !important;
+  box-shadow: 2px 2px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] .role-toggle-btn:not(.bg-primary) {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* 8. Organic Minimalism Forms (Calm 24px Hospitality Card + Full-Pill Controls + Soft Inputs) */
+html[data-design="organic"] #rfq-modal-backdrop > div,
+html[data-design="organic"] .cis-inquiry-card {
+  border-radius: 24px !important;
+}
+
+html[data-design="organic"] .cis-form-control,
+html[data-design="organic"] .rfq-summary-strip {
+  border-radius: 12px !important;
+}
+
+html[data-design="organic"] [aria-label="Select Role"],
+html[data-design="organic"] .role-toggle-btn,
+html[data-design="organic"] .urgency-pill,
+html[data-design="organic"] #rfq-submit-btn,
+html[data-design="organic"] .rfq-wa-link,
+html[data-design="organic"] #inquiry-submit-btn {
+  border-radius: 9999px !important;
+}

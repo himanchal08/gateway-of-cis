@@ -17,8 +17,8 @@
   <script src="assets/js/tailwind-config.js?v=20261237"></script>
   <!-- ignore-value marquee "kineticTickerScroll" -->
   <!-- ignore-value pulsing-dot "noirStatusPulse" -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261255">
-  <link rel="stylesheet" href="assets/css/designs.css?v=20261255">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261256">
+  <link rel="stylesheet" href="assets/css/designs.css?v=20261256">
   <link rel="stylesheet" href="assets/css/design-chooser.css?v=20261250">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -945,12 +945,12 @@
   </button>
 
   <!-- Interactive B2B RFQ Inquiry Modal Overlay -->
-  <div id="rfq-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rfq-modal-title" class="fixed inset-0 z-50 bg-surface-dark/75 flex items-center justify-center p-3 sm:p-gutter-md overflow-y-auto">
-    <div class="w-[680px] max-w-full bg-surface border border-outline rounded-lg overflow-hidden shadow-2xl my-auto">
-      <!-- Modal Header -->
-      <div class="px-4 sm:px-gutter-lg pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-md">
-          <div class="text-center sm:text-left flex-1 sm:flex-initial">
+  <div id="rfq-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rfq-modal-title" class="fixed inset-0 z-50 bg-surface-dark/75 flex items-center justify-center p-3 sm:p-gutter-md">
+    <div class="w-[660px] max-w-full max-h-[92vh] bg-surface border border-outline rounded-lg overflow-hidden shadow-2xl my-auto flex flex-col">
+      <!-- Fixed Modal Header -->
+      <div class="px-4 sm:px-gutter-lg pt-5 pb-3.5 border-b border-outline/60 flex flex-col gap-3 shrink-0">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="text-left min-w-0 flex-1">
             <span class="block font-mono text-label-sm text-secondary-muted uppercase tracking-wider mb-0.5">
               GATEWAY OF CIS · B2B TRADE DESK
             </span>
@@ -964,133 +964,169 @@
           </button>
         </div>
 
-        <!-- Compact Product Summary Bar -->
-        <div class="bg-surface-alt border border-outline rounded-md px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm text-center sm:text-left">
+        <!-- Compact Product Summary Strip -->
+        <div class="rfq-summary-strip bg-surface-alt border border-outline rounded-md px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
           <div class="min-w-0">
             <div id="rfq-modal-product-name" class="font-headline text-label-lg text-on-surface truncate">
               Atorvastatin 20mg Film-Coated Tablets
             </div>
-            <div id="rfq-modal-product-specs" class="font-mono text-label-sm text-on-surface-muted tabular-nums mt-0.5">
+            <div id="rfq-modal-product-specs" class="font-mono text-label-sm text-on-surface-muted tabular-nums mt-0.5 truncate">
               HS 3004.90 &nbsp;·&nbsp; 10x10 Blister &nbsp;·&nbsp; MOQ 5,000 Boxes
             </div>
           </div>
 
-          <span class="shrink-0 mx-auto sm:mx-0 inline-flex items-center px-2.5 py-1 rounded bg-secondary-container border border-secondary/40 font-mono text-label-sm text-on-secondary-container tabular-nums uppercase whitespace-nowrap">
-            2-HR REPLY · 48-HR LANDED COST
+          <span class="shrink-0 w-fit inline-flex items-center px-2.5 py-1 rounded bg-secondary-container border border-secondary/40 font-mono text-[11px] text-on-secondary-container tabular-nums uppercase whitespace-nowrap">
+            2-Hr Reply · 48-Hr Quote
           </span>
         </div>
       </div>
 
-      <!-- Clean 2-Column 5-Point Intake Form -->
-      <form id="rfq-modal-form" class="px-4 sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
-        <!-- 1. Role Toggle -->
-        <div class="flex flex-col gap-1.5">
-          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
-            01 · Inquiry Role
-          </span>
+      <!-- Scrollable Intake Form Body -->
+      <form id="rfq-modal-form" novalidate class="px-4 sm:px-gutter-lg py-4 sm:py-5 overflow-y-auto flex flex-col gap-4">
+        <div id="rfq-error-summary" hidden role="alert" tabindex="-1" class="cis-error-summary rounded-md px-3.5 py-2.5 font-body text-body-sm">
+          Please complete the highlighted fields below so our trade desk can quote accurately.
+        </div>
+
+        <!-- 1. Role Switch -->
+        <fieldset class="flex flex-col gap-1.5 border-0 p-0 m-0">
+          <legend class="cis-field-label font-mono text-label-sm text-on-surface-muted uppercase mb-1">
+            Inquiry Role
+          </legend>
           <div class="grid grid-cols-1 sm:grid-cols-2 p-1 bg-surface-alt border border-outline rounded-md gap-1" role="group" aria-label="Select Role">
-            <button type="button" data-role="buyer" class="role-toggle-btn py-2 px-gutter-md rounded bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change">
+            <button type="button" data-role="buyer" aria-pressed="true" class="role-toggle-btn py-2 px-3 rounded bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-2">
+              <span class="cis-choice-dot w-1.5 h-1.5 rounded-full bg-current shrink-0" aria-hidden="true"></span>
               <span>Buyer / Importer</span>
             </button>
-            <button type="button" data-role="supplier" class="role-toggle-btn py-2 px-gutter-md rounded bg-transparent text-on-surface-muted hover:text-on-surface font-body text-label-md transition-colors duration-state-change">
+            <button type="button" data-role="supplier" aria-pressed="false" class="role-toggle-btn py-2 px-3 rounded bg-transparent text-on-surface-muted hover:text-on-surface font-body text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-2">
+              <span class="cis-choice-dot w-1.5 h-1.5 rounded-full bg-current opacity-30 shrink-0" aria-hidden="true"></span>
               <span>Supplier / Manufacturer</span>
             </button>
           </div>
-        </div>
+        </fieldset>
 
-        <!-- 2. Corridor & 3. Target Quantity + Incoterm -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <label class="flex flex-col gap-1.5">
-            <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
-              02 · Corridor / Destination City
-            </span>
-            <select id="rfq-corridor" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+        <!-- 2. Corridor, Quantity & Incoterm -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
+          <div class="sm:col-span-5 flex flex-col gap-1">
+            <label for="rfq-corridor" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Destination Corridor
+            </label>
+            <select id="rfq-corridor" name="corridor" class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
               <option value="India to Tashkent, Uzbekistan">India → Tashkent, Uzbekistan</option>
               <option value="India to Bishkek, Kyrgyzstan">India → Bishkek, Kyrgyzstan</option>
               <option value="CIS to India">CIS → India</option>
               <option value="Other CIS Market">Other CIS Market</option>
             </select>
-          </label>
+          </div>
 
-          <div class="flex flex-col gap-1.5">
-            <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
-              03 · Target Quantity &amp; Incoterm
-            </span>
-            <div class="grid grid-cols-12 gap-gutter-xs">
-              <input id="rfq-quantity" type="text" placeholder="e.g. 10,000 Boxes" required class="col-span-7 rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-              <select id="rfq-incoterm" aria-label="Incoterm" class="col-span-5 rounded bg-surface border border-outline px-2 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                <option value="CIF">CIF</option>
-                <option value="FOB">FOB</option>
-                <option value="Sample First">Sample First</option>
-              </select>
-            </div>
+          <div class="sm:col-span-4 flex flex-col gap-1">
+            <label for="rfq-quantity" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Target Quantity
+            </label>
+            <input id="rfq-quantity" name="quantity" type="text" required placeholder="e.g. 10,000 Boxes" data-error-msg="Enter target quantity (e.g. 5,000 Boxes or 2 MT)." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+          </div>
+
+          <div class="sm:col-span-3 flex flex-col gap-1">
+            <label for="rfq-incoterm" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Incoterm
+            </label>
+            <select id="rfq-incoterm" name="incoterm" class="cis-form-control w-full rounded bg-surface border border-outline px-2.5 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+              <option value="CIF">CIF</option>
+              <option value="FOB">FOB</option>
+              <option value="Sample First">Sample First</option>
+            </select>
           </div>
         </div>
 
-        <!-- 4. Urgency / Timeline -->
-        <div class="flex flex-col gap-1.5">
-          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
-            04 · Urgency / Timeline
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="group" aria-label="Select Timeline">
-            <button type="button" data-urgency="immediate" class="urgency-pill py-2 px-gutter-sm rounded-full border border-primary bg-primary-container text-on-primary-container font-body text-label-md transition-colors duration-state-change text-center">
+        <!-- 3. Urgency / Timeline -->
+        <fieldset class="flex flex-col gap-1.5 border-0 p-0 m-0">
+          <legend class="cis-field-label font-mono text-label-sm text-on-surface-muted uppercase mb-1">
+            Target Timeline
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Select Timeline">
+            <button type="button" data-urgency="immediate" aria-pressed="true" class="urgency-pill py-2 px-3 rounded-full border border-primary bg-primary-container text-on-primary-container font-body text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-1.5">
+              <span class="cis-urgency-check material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">check</span>
               <span>Immediate (&lt; 15 Days)</span>
             </button>
-            <button type="button" data-urgency="30-60" class="urgency-pill py-2 px-gutter-sm rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change text-center">
+            <button type="button" data-urgency="30-60" aria-pressed="false" class="urgency-pill py-2 px-3 rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-1.5">
+              <span class="cis-urgency-check material-symbols-outlined text-[15px] shrink-0 hidden" aria-hidden="true">check</span>
               <span>30–60 Days</span>
             </button>
-            <button type="button" data-urgency="exploratory" class="urgency-pill py-2 px-gutter-sm rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change text-center">
+            <button type="button" data-urgency="exploratory" aria-pressed="false" class="urgency-pill py-2 px-3 rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change inline-flex items-center justify-center gap-1.5">
+              <span class="cis-urgency-check material-symbols-outlined text-[15px] shrink-0 hidden" aria-hidden="true">check</span>
               <span>Exploratory</span>
             </button>
           </div>
-        </div>
+        </fieldset>
 
-        <!-- 5. Contact & Notes -->
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
-            05 · Contact &amp; Notes
-          </span>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <input type="text" required placeholder="Full Name" aria-label="Full Name" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-            <input type="text" required placeholder="Company Name" aria-label="Company Name" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-            <input type="tel" required placeholder="WhatsApp Number (+998 / +91)" aria-label="WhatsApp Number" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-            <input type="email" required placeholder="Business Email" aria-label="Business Email" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+        <!-- 4. Contact Details (Visible Labels + Autocomplete) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-start">
+          <div class="flex flex-col gap-1">
+            <label for="rfq-name" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Full Name
+            </label>
+            <input id="rfq-name" name="name" type="text" required autocomplete="name" placeholder="Rajesh Sharma" data-error-msg="Enter your full name." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
           </div>
 
-          <textarea rows="2" placeholder="Optional notes: target registration market, COA/COPP dossier needs, or private-label specs..." aria-label="Additional Notes" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+          <div class="flex flex-col gap-1">
+            <label for="rfq-company" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Company
+            </label>
+            <input id="rfq-company" name="company" type="text" required autocomplete="organization" placeholder="Bharat Agro Exports" data-error-msg="Enter your company or entity name." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="rfq-phone" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              WhatsApp / Phone
+            </label>
+            <input id="rfq-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" data-error-msg="Enter a valid phone or WhatsApp number." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="rfq-email" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Business Email
+            </label>
+            <input id="rfq-email" name="email" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="trade@company.com" data-error-msg="Enter a valid business email (name@company.com)." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+          </div>
         </div>
 
-        <!-- Confidentiality Reassurance Strip -->
-        <div class="bg-surface-alt border border-outline rounded-md px-gutter-md py-2.5 flex items-start gap-gutter-sm text-center sm:text-left">
-          <span class="material-symbols-outlined text-secondary-muted text-[16px] mt-0.5 shrink-0 hidden sm:inline-block" aria-hidden="true">lock</span>
-          <p class="font-body text-body-sm text-on-surface-muted w-full">
-            Non-confidential catalog inquiry only. Factory pricing, dossiers, and agreements are shared strictly under written terms / NDA.
-          </p>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <label for="rfq-notes" class="cis-field-label font-body text-label-md text-on-surface font-medium">
+              Registration / Private-Label Notes
+            </label>
+            <span class="font-mono text-[11px] text-on-surface-muted uppercase">Optional</span>
+          </div>
+          <textarea id="rfq-notes" name="notes" rows="2" placeholder="Target registration country, COA/COPP dossier needs, or packaging specs..." class="cis-form-control w-full rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"></textarea>
         </div>
 
-        <!-- Footer Action Bar -->
-        <div class="pt-gutter-xs border-t border-outline flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm">
-          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-2.5 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <!-- NDA Reassurance & Clear Action Hierarchy -->
+        <p class="font-body text-[12px] leading-snug text-on-surface-muted flex items-center gap-1.5 pt-0.5">
+          <span class="material-symbols-outlined text-secondary-muted text-[15px] shrink-0" aria-hidden="true">lock</span>
+          <span>Non-confidential catalog inquiry only. Pricing sheets and dossiers stay under mutual NDA.</span>
+        </p>
+
+        <div class="pt-3 border-t border-outline/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <button id="rfq-submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary px-6 py-2.5 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
             <span>Submit RFQ Inquiry</span>
+            <span class="arrow-fwd-icon material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
           </button>
 
-          <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs bg-surface hover:bg-surface-alt text-on-surface border border-outline px-gutter-md py-2.5 rounded font-body text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <a href="https://wa.me/998507813955" class="rfq-wa-link inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface font-body text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">chat</span>
-            <span>Continue on WhatsApp Desk (+998 50 781 39 55)</span>
+            <span>WhatsApp Desk (+998 50 781 39 55)</span>
           </a>
         </div>
 
-        <p id="rfq-modal-feedback" hidden class="font-body text-body-sm text-success bg-primary-container px-gutter-md py-2 rounded border border-outline text-center sm:text-left">
+        <p id="rfq-modal-feedback" hidden role="status" class="cis-form-success font-body text-body-sm bg-primary-container text-on-primary-container px-4 py-2.5 rounded border border-primary/30 text-left">
           RFQ logged for the Tashkent &amp; New Delhi trade desk. Expect a reply within 2 working hours.
         </p>
       </form>
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261253"></script>
+  <script src="assets/js/main.js?v=20261256"></script>
   <script src="assets/js/product-25d.js?v=20261250"></script>
-  <script src="assets/js/design-themes.js?v=20261255"></script></script>
+  <script src="assets/js/design-themes.js?v=20261255"></script>
   <script src="assets/js/design-chooser.js?v=20261250"></script>
 </body>
 </html>

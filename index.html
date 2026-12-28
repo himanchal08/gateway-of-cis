@@ -17,8 +17,8 @@
   <script src="assets/js/tailwind-config.js?v=20261237"></script>
   <!-- ignore-value marquee "kineticTickerScroll" -->
   <!-- ignore-value pulsing-dot "noirStatusPulse" -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261255">
-  <link rel="stylesheet" href="assets/css/designs.css?v=20261255">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261256">
+  <link rel="stylesheet" href="assets/css/designs.css?v=20261256">
   <link rel="stylesheet" href="assets/css/design-chooser.css?v=20261250">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -672,53 +672,58 @@
             </div>
 
             <div class="lg:col-span-6">
-              <div class="bg-surface text-on-surface rounded-lg p-5 sm:p-gutter-lg lg:p-gutter-xl border border-outline">
-                <form id="cis-inquiry-form" class="flex flex-col gap-gutter-md">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                      <span class="mobile-center-label font-body text-label-md text-on-surface">Full Name</span>
-                      <input id="inquiry-name" type="text" required placeholder="Rajesh Sharma" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                    </label>
-
-                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                      <span class="mobile-center-label font-body text-label-md text-on-surface">Company</span>
-                      <input id="inquiry-company" type="text" required placeholder="Bharat Agro Exports" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                    </label>
+              <div class="cis-inquiry-card bg-surface text-on-surface rounded-lg p-5 sm:p-gutter-lg lg:p-gutter-xl border border-outline">
+                <form id="cis-inquiry-form" novalidate class="flex flex-col gap-gutter-md">
+                  <div id="inquiry-error-summary" hidden role="alert" tabindex="-1" class="cis-error-summary rounded-md px-3.5 py-2.5 font-body text-body-sm">
+                    Please complete the highlighted fields below so our coordinator can reply within 2 hours.
                   </div>
 
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                    <label class="flex flex-col gap-gutter-xs">
-                      <span class="mobile-center-label font-body text-label-md text-on-surface">Vertical</span>
-                      <select id="inquiry-vertical" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+                    <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                      <label for="inquiry-name" class="cis-field-label mobile-center-label font-body text-label-md text-on-surface font-medium">Full Name</label>
+                      <input id="inquiry-name" name="name" type="text" required autocomplete="name" placeholder="Rajesh Sharma" data-error-msg="Enter your full name." class="cis-form-control w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+                    </div>
+
+                    <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                      <label for="inquiry-company" class="cis-field-label mobile-center-label font-body text-label-md text-on-surface font-medium">Company</label>
+                      <input id="inquiry-company" name="company" type="text" required autocomplete="organization" placeholder="Bharat Agro Exports" data-error-msg="Enter your company or entity name." class="cis-form-control w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="inquiry-vertical" class="cis-field-label mobile-center-label font-body text-label-md text-on-surface font-medium">Vertical</label>
+                      <select id="inquiry-vertical" name="vertical" class="cis-form-control w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
                         <option value="Business & Market Entry">Business &amp; Market Entry</option>
                         <option value="Trade & Supply Chains">Trade &amp; Supply Chains</option>
                         <option value="Pharma & Healthcare">Pharma &amp; Healthcare</option>
                         <option value="Tourism & Hospitality">Tourism &amp; Hospitality</option>
                         <option value="Education & Training">Education &amp; Training</option>
                       </select>
-                    </label>
+                    </div>
 
-                    <label class="flex flex-col gap-gutter-xs">
-                      <span class="mobile-center-label font-body text-label-md text-on-surface">Corridor</span>
-                      <select id="inquiry-corridor" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="inquiry-corridor" class="cis-field-label mobile-center-label font-body text-label-md text-on-surface font-medium">Corridor</label>
+                      <select id="inquiry-corridor" name="corridor" class="cis-form-control w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25">
                         <option value="India to Uzbekistan">India → Uzbekistan</option>
                         <option value="India to Kyrgyzstan">India → Kyrgyzstan</option>
                         <option value="CIS to India">CIS → India</option>
                         <option value="Wider CIS Corridor">Wider CIS Corridor</option>
                       </select>
-                    </label>
+                    </div>
                   </div>
 
-                  <label class="flex flex-col gap-gutter-xs">
-                    <span class="mobile-center-label font-body text-label-md text-on-surface">Requirement</span>
-                    <textarea id="inquiry-requirement" rows="3" required placeholder="Briefly describe product HS code, market entry scope, or delegation dates..." class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
-                  </label>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="inquiry-requirement" class="cis-field-label mobile-center-label font-body text-label-md text-on-surface font-medium">Requirement</label>
+                    <textarea id="inquiry-requirement" name="requirement" rows="3" required placeholder="Briefly describe product HS code, market entry scope, or delegation dates..." data-error-msg="Describe your product, HS code, or coordination scope." class="cis-form-control w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"></textarea>
+                  </div>
 
-                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <button id="inquiry-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     <span>Submit Inquiry</span>
+                    <span class="arrow-fwd-icon material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                   </button>
 
-                  <p id="inquiry-feedback" hidden class="font-body text-body-sm text-success bg-primary-container px-gutter-md py-gutter-sm rounded border border-outline text-center md:text-left">
+                  <p id="inquiry-feedback" hidden role="status" class="cis-form-success font-body text-body-sm bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded border border-primary/30 text-center md:text-left">
                     Inquiry logged for the Tashkent operational desk. Expect a reply within 2 working hours.
                   </p>
                 </form>
@@ -834,7 +839,7 @@
     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
   </button>
 
-  <script src="assets/js/main.js?v=20261253"></script>
+  <script src="assets/js/main.js?v=20261256"></script>
   <script src="assets/js/design-themes.js?v=20261255"></script></script>
   <script src="assets/js/design-chooser.js?v=20261238"></script>
 </body>
