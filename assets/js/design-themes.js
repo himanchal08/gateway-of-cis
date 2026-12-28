@@ -6,42 +6,19 @@
   if (!engine) return;
 
   /* ========================================================================
-     1. MODERN BENTO LIFECYCLE (Sliding Pill Slider + Scroll Process Rail + Header Blur)
+     1. MODERN BENTO LIFECYCLE (Sliding Pill Slider + Header Blur)
      ======================================================================== */
   engine.registerDesign('bento', {
     mount: function (ctx) {
-      var reduced = ctx.reducedMotion();
-
       /* A. Sticky Header Frosted Glass Past Hero */
       var header = document.querySelector('header');
       var hero = document.querySelector('main > section:first-child');
       var pastHeroThreshold = hero ? Math.min(Math.max(hero.offsetHeight * 0.45, 110), 260) : 90;
 
-      /* B. Scroll-Linked 4-Step Process Rail (scaleX only via single passive scroll + rAF) */
-      var rail = document.getElementById('process-rail');
-      var processSection = document.getElementById('process');
-      var railProgress = null;
-      if (rail && processSection) {
-        railProgress = document.createElement('span');
-        railProgress.id = 'bento-rail-progress';
-        railProgress.className = 'bento-rail-progress';
-        railProgress.setAttribute('aria-hidden', 'true');
-        rail.appendChild(railProgress);
-      }
-
       function updateScrollVisuals() {
         var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
         if (header) {
           header.classList.toggle('bento-past-hero', scrollY > pastHeroThreshold);
-        }
-        if (railProgress && processSection) {
-          var rect = processSection.getBoundingClientRect();
-          var vh = window.innerHeight || 900;
-          var totalTravel = vh * 0.72;
-          var rawProgress = (vh * 0.85 - rect.top) / totalTravel;
-          var clamped = Math.max(0, Math.min(1, rawProgress));
-          if (reduced) clamped = 1;
-          railProgress.style.transform = 'translateY(-50%) scaleX(' + clamped.toFixed(4) + ')';
         }
       }
 
@@ -80,8 +57,9 @@
         var h = activePill.offsetHeight;
         if (w > 0 && h > 0) {
           sliderEl.style.opacity = '1';
-          sliderEl.style.transform =
-            'translate3d(' + x + 'px, ' + y + 'px, 0) scaleX(' + (w / 100).toFixed(4) + ') scaleY(' + (h / 40).toFixed(4) + ')';
+          sliderEl.style.width = w + 'px';
+          sliderEl.style.height = h + 'px';
+          sliderEl.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
         }
       }
 
@@ -115,15 +93,13 @@
         if ('ResizeObserver' in window) {
           var ro = ctx.registerObserver(new ResizeObserver(syncFilterSlider));
           ro.observe(tablist);
-        } else {
-          ctx.registerListener(window, 'resize', syncFilterSlider, { passive: true });
         }
+        ctx.registerListener(window, 'resize', syncFilterSlider, { passive: true });
       }
 
       /* Cleanup hook executed automatically when switching away from Bento */
       ctx.onCleanup(function () {
         if (header) header.classList.remove('bento-past-hero');
-        if (railProgress && railProgress.parentNode) railProgress.parentNode.removeChild(railProgress);
         if (tablist) tablist.classList.remove('bento-tablist-enhanced');
         if (sliderEl && sliderEl.parentNode) sliderEl.parentNode.removeChild(sliderEl);
       });
@@ -402,8 +378,9 @@
         var h = activePill.offsetHeight;
         if (w > 0 && h > 0) {
           thumbEl.style.opacity = '1';
-          thumbEl.style.transform =
-            'translate3d(' + x + 'px, ' + y + 'px, 0) scaleX(' + (w / 100).toFixed(4) + ') scaleY(' + (h / 36).toFixed(4) + ')';
+          thumbEl.style.width = w + 'px';
+          thumbEl.style.height = h + 'px';
+          thumbEl.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
         }
       }
 
@@ -436,14 +413,13 @@
         if ('ResizeObserver' in window) {
           var ro = ctx.registerObserver(new ResizeObserver(syncTrackThumb));
           ro.observe(tablist);
-        } else {
-          ctx.registerListener(window, 'resize', syncTrackThumb, { passive: true });
         }
+        ctx.registerListener(window, 'resize', syncTrackThumb, { passive: true });
       }
 
-      /* B. Tactile LED Indicator Dots on Hardware Cards (.stat-tile, .process-card, .product-card) */
+      /* B. Tactile LED Indicator Dots on Hardware Cards (.stat-tile, .process-card) */
       var leds = [];
-      document.querySelectorAll('.stat-tile, .process-card, .product-card').forEach(function (card) {
+      document.querySelectorAll('.stat-tile, .process-card').forEach(function (card) {
         var dot = document.createElement('span');
         dot.className = 'tactile-led';
         dot.setAttribute('aria-hidden', 'true');

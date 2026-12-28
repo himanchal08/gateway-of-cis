@@ -224,15 +224,15 @@ html[data-design="bento"] .bento-filter-slider {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100px;
-  height: 40px;
+  width: 0;
+  height: 0;
   border-radius: 9999px;
   background-color: rgb(var(--c-primary));
   pointer-events: none;
   z-index: 0;
   transform-origin: top left;
-  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease;
-  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), width 240ms cubic-bezier(0.23, 1, 0.32, 1), height 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease;
+  will-change: transform, width;
 }
 
 html[data-design="bento"] .bento-tablist-enhanced .filter-pill {
@@ -245,31 +245,11 @@ html[data-design="bento"] .bento-tablist-enhanced .filter-pill.bg-primary {
   border-color: transparent !important;
 }
 
-/* Bento 4-Step Operational Process Scroll-Linked scaleX Rail Progress */
-html[data-design="bento"] .bento-rail-progress {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  border-radius: 9999px;
-  background-color: rgb(var(--c-primary));
-  transform-origin: left center;
-  transform: translateY(-50%) scaleX(0);
-  pointer-events: none;
-  will-change: transform;
-}
-
-html[data-design="bento"][data-mode="dark"] .bento-rail-progress {
-  background-color: rgb(var(--c-primary-accent-dark));
-}
-
 @media (prefers-reduced-motion: reduce) {
   html[data-design="bento"] .bento-photo-card img,
   html[data-design="bento"] .bento-thumb img,
   html[data-design="bento"] .spotlight-thumb,
-  html[data-design="bento"] .bento-filter-slider,
-  html[data-design="bento"] .bento-rail-progress {
+  html[data-design="bento"] .bento-filter-slider {
     transition: none;
   }
 }
@@ -608,30 +588,56 @@ html[data-design="glass"] .font-headline {
   letter-spacing: -0.025em;
 }
 
-/* Static Logo-Derived Radial Ambient Backdrop (Zero Scroll Animation) */
+/* Static Logo-Derived Radial Ambient Backdrop (Rich Tonal Depth Behind Sheer Frosted Layers) */
+html[data-design="glass"][data-mode="light"] body {
+  background-color: #DCE6E4 !important;
+}
+
+html[data-design="glass"][data-mode="dark"] body {
+  background-color: #070E0E !important;
+}
+
+html[data-design="glass"] #theme-hex-backdrop {
+  opacity: 1 !important;
+}
+
 html[data-design="glass"] #theme-hex-backdrop::before {
-  background-size: 100% 100%;
+  opacity: 1 !important;
+  background-size: 100% 100% !important;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(156, 180, 180, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 86% 22%, rgba(204, 168, 96, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 48% 82%, rgba(12, 60, 60, 0.08) 0%, transparent 50%);
+    radial-gradient(circle at 12% 14%, rgba(60, 118, 118, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(180, 132, 60, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 22% 58%, rgba(12, 60, 60, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 78% 78%, rgba(156, 180, 180, 0.42) 0%, transparent 48%),
+    linear-gradient(155deg, #DCE7E5 0%, #EAEFEE 48%, #E6E0D2 100%) !important;
 }
 
 html[data-design="glass"][data-mode="dark"] #theme-hex-backdrop::after {
-  background-size: 100% 100%;
+  opacity: 1 !important;
+  background-size: 100% 100% !important;
   background-image:
-    radial-gradient(circle at 14% 16%, rgba(60, 96, 96, 0.26) 0%, transparent 46%),
-    radial-gradient(circle at 85% 24%, rgba(180, 132, 60, 0.14) 0%, transparent 44%),
-    radial-gradient(circle at 50% 85%, rgba(12, 60, 60, 0.22) 0%, transparent 52%);
+    radial-gradient(circle at 14% 16%, rgba(28, 102, 102, 0.44) 0%, transparent 48%),
+    radial-gradient(circle at 84% 26%, rgba(180, 132, 60, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 26% 62%, rgba(60, 96, 96, 0.30) 0%, transparent 48%),
+    radial-gradient(circle at 75% 84%, rgba(12, 60, 60, 0.36) 0%, transparent 50%),
+    linear-gradient(155deg, #070E0E 0%, #0C1616 50%, #101412 100%) !important;
 }
 
-/* Keep Band Wrappers Non-Blurred so Card Blur Never Nests */
+/* Keep Band Wrappers Transparent/Sheer so Backdrop Shines Through Every Glass Card */
 html[data-design="glass"] .band-surface {
-  background-color: rgb(var(--c-surface) / 0.56);
+  background-color: rgba(244, 248, 247, 0.14) !important;
 }
 
 html[data-design="glass"] .band-surface-alt {
-  background-color: rgb(var(--c-surface-alt) / 0.52);
+  background-color: rgba(220, 232, 230, 0.22) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] .band-surface {
+  background-color: rgba(10, 16, 16, 0.18) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] .band-surface-alt {
+  background-color: rgba(16, 26, 26, 0.26) !important;
 }
 
 /* Floating Translucent Pill Navbar */
@@ -669,33 +675,70 @@ html[data-design="glass"] .quick-pill:hover {
   border-color: rgba(204, 168, 96, 0.6);
 }
 
-/* Frosted Cards (Desktop Blur 14px, Top Specular Rim, Pointer Sheen ::before) */
+/* Frosted Cards (True Liquid Glass Translucency, Specular Rim, Pointer Sheen ::before) */
 html[data-design="glass"] [data-component-type="card"]:not(.bg-primary):not(.bg-surface-dark),
 html[data-design="glass"] .product-card,
 html[data-design="glass"] .process-card,
 html[data-design="glass"] .spotlight-card,
+html[data-design="glass"] .stat-tile,
+html[data-design="glass"] .bento-photo-card,
+html[data-design="glass"] .sla-benchmark-card,
 html[data-design="glass"] details[data-faq-item] {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.22) 100%) !important;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.76) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 14px 34px -18px rgba(0, 0, 0, 0.16);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(12, 60, 60, 0.08),
+    0 16px 36px -18px rgba(7, 43, 43, 0.2);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease, background 240ms ease;
 }
 
 html[data-design="glass"][data-mode="dark"] [data-component-type="card"]:not(.bg-primary):not(.bg-surface-dark),
 html[data-design="glass"][data-mode="dark"] .product-card,
 html[data-design="glass"][data-mode="dark"] .process-card,
 html[data-design="glass"][data-mode="dark"] .spotlight-card,
+html[data-design="glass"][data-mode="dark"] .stat-tile,
+html[data-design="glass"][data-mode="dark"] .bento-photo-card,
+html[data-design="glass"][data-mode="dark"] .sla-benchmark-card,
 html[data-design="glass"][data-mode="dark"] details[data-faq-item] {
-  background-color: rgba(20, 29, 29, 0.74);
-  border-color: rgba(216, 228, 228, 0.14);
+  background: linear-gradient(145deg, rgba(26, 42, 42, 0.6) 0%, rgba(12, 22, 22, 0.4) 100%) !important;
+  border-color: rgba(216, 228, 228, 0.18) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 18px 40px -18px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    0 18px 40px -18px rgba(0, 0, 0, 0.68);
+}
+
+html[data-design="glass"] .process-card[aria-pressed="true"] {
+  background: linear-gradient(145deg, rgba(210, 230, 227, 0.74) 0%, rgba(240, 248, 247, 0.44) 100%) !important;
+  border-color: rgba(12, 60, 60, 0.48) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] .process-card[aria-pressed="true"] {
+  background: linear-gradient(145deg, rgba(26, 86, 86, 0.64) 0%, rgba(15, 44, 44, 0.48) 100%) !important;
+  border-color: rgba(156, 180, 180, 0.45) !important;
+}
+
+/* FAQ Accordion: Individual Separated Frosted Glass Capsules */
+html[data-design="glass"] #faq-accordion {
+  border-top: none !important;
+  gap: 10px;
+}
+
+html[data-design="glass"] #faq-accordion details[data-faq-item] {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+html[data-design="glass"] #faq-accordion details[data-faq-item] summary {
+  padding: 16px 20px;
+}
+
+html[data-design="glass"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 0 20px 18px;
 }
 
 /* Smooth -3px Lift + Top-Edge Specular Brightening */
@@ -704,37 +747,88 @@ html[data-design="glass"] .product-card:hover,
 html[data-design="glass"] .process-card:hover,
 html[data-design="glass"] .spotlight-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(180, 132, 60, 0.55);
+  border-color: rgba(180, 132, 60, 0.58) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 20px 42px -16px rgba(0, 0, 0, 0.22);
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    0 20px 42px -16px rgba(7, 43, 43, 0.24);
 }
 
 html[data-design="glass"][data-mode="dark"] [data-component-type="card"]:not(.bg-primary):not(.bg-surface-dark):hover,
 html[data-design="glass"][data-mode="dark"] .product-card:hover,
 html[data-design="glass"][data-mode="dark"] .process-card:hover,
 html[data-design="glass"][data-mode="dark"] .spotlight-card:hover {
-  border-color: rgba(204, 168, 96, 0.55);
+  border-color: rgba(204, 168, 96, 0.55) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 22px 46px -16px rgba(0, 0, 0, 0.78);
 }
 
-/* Product Shelf: Frosted Card Outer Frame Housing Opaque High-Legibility Studio Well */
+/* Product Shelf: Frosted Filter Pills, Translucent Glass Card & Crisp High-Legibility Studio Window */
+html[data-design="glass"] .filter-pill:not(.bg-primary),
+html[data-design="glass"] .custom-dropdown-trigger,
+html[data-design="glass"] #catalog-search-form .bg-surface {
+  background-color: rgba(255, 255, 255, 0.46) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.76) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 16px -10px rgba(7, 43, 43, 0.14);
+}
+
+html[data-design="glass"][data-mode="dark"] .filter-pill:not(.bg-primary),
+html[data-design="glass"][data-mode="dark"] .custom-dropdown-trigger,
+html[data-design="glass"][data-mode="dark"] #catalog-search-form .bg-surface {
+  background-color: rgba(22, 36, 36, 0.58) !important;
+  border-color: rgba(216, 228, 228, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
 html[data-design="glass"] .product-stage {
-  background: #F6F5F0 !important;
+  background: linear-gradient(155deg, rgba(252, 253, 252, 0.74) 0%, rgba(242, 246, 245, 0.56) 100%) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-color: rgb(var(--c-outline)) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 html[data-design="glass"][data-mode="dark"] .product-stage {
-  background: #171F1F !important;
+  background: linear-gradient(155deg, rgba(22, 34, 34, 0.78) 0%, rgba(15, 24, 24, 0.64) 100%) !important;
+  border-color: rgba(216, 228, 228, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html[data-design="glass"] .product-card .grid.grid-cols-2,
+html[data-design="glass"] .product-card .grid.grid-cols-2 > div {
+  border-color: rgba(12, 60, 60, 0.12) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] .product-card .grid.grid-cols-2,
+html[data-design="glass"][data-mode="dark"] .product-card .grid.grid-cols-2 > div {
+  border-color: rgba(216, 228, 228, 0.14) !important;
+}
+
+html[data-design="glass"] .product-card .quote-trigger {
+  background-color: rgba(255, 255, 255, 0.44);
+  border-color: rgba(12, 60, 60, 0.36);
+  border-radius: 10px;
+}
+
+html[data-design="glass"] .product-card .quote-trigger:hover {
+  background-color: rgb(var(--c-primary));
+  border-color: rgb(var(--c-primary));
+}
+
+html[data-design="glass"][data-mode="dark"] .product-card .quote-trigger {
+  background-color: rgba(20, 44, 44, 0.48);
+  border-color: rgba(156, 180, 180, 0.35);
 }
 
 html[data-design="glass"] .product-cert-badge {
-  background-color: rgb(var(--c-surface)) !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: none !important;
+}
+
+html[data-design="glass"][data-mode="dark"] .product-cert-badge {
+  background-color: rgba(18, 28, 28, 0.9) !important;
 }
 
 /* Frosted Modal Backdrop + Crisp Opaque Dialog Surface */
@@ -816,8 +910,11 @@ html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div {
   html[data-design="glass"] .product-card,
   html[data-design="glass"] .process-card,
   html[data-design="glass"] .spotlight-card,
+  html[data-design="glass"] .stat-tile,
+  html[data-design="glass"] .bento-photo-card,
+  html[data-design="glass"] .sla-benchmark-card,
   html[data-design="glass"] details[data-faq-item] {
-    background-color: rgba(255, 255, 255, 0.92) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 247, 246, 0.78) 100%) !important;
   }
 
   html[data-design="glass"][data-mode="dark"] header,
@@ -825,8 +922,11 @@ html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div {
   html[data-design="glass"][data-mode="dark"] .product-card,
   html[data-design="glass"][data-mode="dark"] .process-card,
   html[data-design="glass"][data-mode="dark"] .spotlight-card,
+  html[data-design="glass"][data-mode="dark"] .stat-tile,
+  html[data-design="glass"][data-mode="dark"] .bento-photo-card,
+  html[data-design="glass"][data-mode="dark"] .sla-benchmark-card,
   html[data-design="glass"][data-mode="dark"] details[data-faq-item] {
-    background-color: rgba(18, 26, 26, 0.94) !important;
+    background: linear-gradient(145deg, rgba(22, 34, 34, 0.9) 0%, rgba(13, 21, 21, 0.86) 100%) !important;
   }
 }
 
@@ -853,11 +953,11 @@ html[data-design="tactile"] {
 }
 
 html[data-design="tactile"][data-mode="light"] {
-  --c-surface: 242 240 234;                /* Matte Ceramic Stone #F2F0EA */
-  --c-surface-alt: 229 226 218;            /* Recessed Instrument Plate #E5E2DA */
-  --c-on-surface: 26 29 30;                /* Deep Charcoal Paint #1A1D1E */
-  --c-on-surface-muted: 86 90 92;          /* Engraved Gray */
-  --c-outline: 196 192 182;                /* Crisp Hardware Bevel Ring */
+  --c-surface: 239 236 229;                /* Matte Ceramic Deck #EFECE5 */
+  --c-surface-alt: 226 222 213;            /* Recessed Instrument Plate #E2DED5 */
+  --c-on-surface: 24 27 28;                /* Deep Charcoal Paint #181B1C */
+  --c-on-surface-muted: 82 86 88;          /* Engraved Gray */
+  --c-outline: 192 187 177;                /* Crisp Hardware Bevel Ring */
 
   --c-primary: 12 60 60;                   /* Enamel Gateway Teal #0C3C3C */
   --c-on-primary: 255 255 255;
@@ -876,17 +976,18 @@ html[data-design="tactile"][data-mode="light"] {
   --c-on-dark-muted: 184 188 190;
   --c-outline-dark: 58 63 67;
 
-  --tactile-top-edge: rgba(255, 255, 255, 0.92);
-  --tactile-recess-bg: #DAD6CC;
-  --tactile-panel-grad: linear-gradient(180deg, #F8F7F3 0%, #ECE9E0 100%);
+  --tactile-top-edge: rgba(255, 255, 255, 0.94);
+  --tactile-recess-bg: #D8D3C8;
+  --tactile-panel-grad: linear-gradient(180deg, #FCFBF8 0%, #EDEAE0 100%);
+  --tactile-stage-grad: linear-gradient(180deg, #E5E1D6 0%, #EFECE3 100%);
 }
 
 html[data-design="tactile"][data-mode="dark"] {
-  --c-surface: 30 33 36;                   /* Anodized Matte Charcoal #1E2124 */
-  --c-surface-alt: 22 25 27;               /* Recessed Console Chassis #16191B */
+  --c-surface: 27 30 33;                   /* Anodized Matte Charcoal #1B1E21 */
+  --c-surface-alt: 20 22 25;               /* Recessed Console Chassis #141619 */
   --c-on-surface: 240 242 240;             /* Silk-Screened Off-White */
   --c-on-surface-muted: 162 168 172;
-  --c-outline: 56 61 66;                   /* Anodized Seam Ring */
+  --c-outline: 54 59 64;                   /* Anodized Seam Ring */
 
   --c-primary: 20 82 82;                   /* Deep Enamel Teal Keycap */
   --c-on-primary: 255 255 255;
@@ -904,9 +1005,10 @@ html[data-design="tactile"][data-mode="dark"] {
   --c-surface-dark-elevated: 29 33 36;
   --c-outline-dark: 50 55 60;
 
-  --tactile-top-edge: rgba(255, 255, 255, 0.11);
-  --tactile-recess-bg: #141618;
-  --tactile-panel-grad: linear-gradient(180deg, #272B2F 0%, #1F2225 100%);
+  --tactile-top-edge: rgba(255, 255, 255, 0.12);
+  --tactile-recess-bg: #121517;
+  --tactile-panel-grad: linear-gradient(180deg, #2A2F34 0%, #202428 100%);
+  --tactile-stage-grad: linear-gradient(180deg, #131619 0%, #191D21 100%);
 }
 
 /* Industrial Geometric Headings & Instrument-Panel Monospace */
@@ -988,17 +1090,108 @@ html[data-design="tactile"][data-mode="dark"] .spotlight-card:hover {
 /* Tactile Card & Tashkent Status Indicator Dots */
 html[data-design="tactile"] .tactile-led {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 7px;
-  height: 7px;
+  top: 16px;
+  right: 16px;
+  width: 8px;
+  height: 8px;
   border-radius: 9999px;
   background-color: rgb(var(--c-outline));
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.24);
   pointer-events: none;
   z-index: 6;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+html[data-design="tactile"] .process-card[aria-pressed="true"] {
+  background: linear-gradient(180deg, #EDF3F1 0%, #DCE6E3 100%) !important;
+  border-color: rgb(var(--c-primary)) !important;
+}
+
+html[data-design="tactile"][data-mode="dark"] .process-card[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1B3333 0%, #142727 100%) !important;
+  border-color: rgb(var(--c-primary-accent-dark)) !important;
+}
+
+/* Tactile FAQ: Separated Keycap Modules with Recessed Answer Wells */
+html[data-design="tactile"] #faq-accordion {
+  border-top: none !important;
+  gap: 10px;
+}
+
+html[data-design="tactile"] #faq-accordion details[data-faq-item] {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+html[data-design="tactile"] #faq-accordion details[data-faq-item] summary {
+  padding: 16px 20px !important;
+}
+
+html[data-design="tactile"] #faq-accordion details[data-faq-item] .faq-content > div {
+  margin: 0 14px 14px !important;
+  padding: 14px 18px !important;
+  border-radius: 8px;
+  background-color: var(--tactile-recess-bg);
+  border: 1px solid rgb(var(--c-outline));
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+html[data-design="tactile"][data-mode="dark"] #faq-accordion details[data-faq-item] .faq-content > div {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* Tactile Product Cards: Recessed Display Bay + Engraved Spec Plate + Keycap CTA */
+html[data-design="tactile"] .product-card {
+  border-radius: 14px !important;
+}
+
+html[data-design="tactile"] .product-card .product-stage {
+  background: var(--tactile-stage-grad) !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.13),
+    0 1px 0 var(--tactile-top-edge) !important;
+}
+
+html[data-design="tactile"][data-mode="dark"] .product-card .product-stage {
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.56),
+    0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-design="tactile"] .product-card .product-cert-badge {
+  background: var(--tactile-panel-grad) !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  box-shadow:
+    inset 0 1px 0 var(--tactile-top-edge),
+    0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+html[data-design="tactile"] .product-card .grid.grid-cols-2 {
+  border: 1px solid rgb(var(--c-outline)) !important;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.03);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html[data-design="tactile"][data-mode="dark"] .product-card .grid.grid-cols-2 {
+  background-color: rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.42);
+}
+
+html[data-design="tactile"] .product-card .quote-trigger {
+  background: var(--tactile-panel-grad);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+html[data-design="tactile"] .product-card .quote-trigger:hover {
+  background: linear-gradient(180deg, rgb(var(--c-primary-hover)) 0%, rgb(var(--c-primary)) 100%);
+  border-color: rgb(var(--c-primary-deep));
+  color: rgb(var(--c-on-primary));
 }
 
 html[data-design="tactile"] [data-component-type="card"]:hover .tactile-led,
@@ -1105,8 +1298,8 @@ html[data-design="tactile"] .tactile-track-thumb {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100px;
-  height: 36px;
+  width: 0;
+  height: 0;
   border-radius: 8px;
   background: var(--tactile-panel-grad);
   border: 1px solid rgb(var(--c-outline));
@@ -1116,8 +1309,8 @@ html[data-design="tactile"] .tactile-track-thumb {
   pointer-events: none;
   z-index: 0;
   transform-origin: top left;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
-  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+  will-change: transform, width;
 }
 
 html[data-design="tactile"] .tactile-recess-track .filter-pill {

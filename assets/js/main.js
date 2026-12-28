@@ -575,6 +575,12 @@
     window.addEventListener('resize', function () {
       positionIndicator(cards[activeIndex]);
     });
+
+    document.addEventListener('cis:design-changed', function () {
+      requestAnimationFrame(function () {
+        positionIndicator(cards[activeIndex]);
+      });
+    });
   }
 
   /* 6. Smooth FAQ Accordion Opening & Closing */
