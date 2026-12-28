@@ -57,8 +57,8 @@ globalThis.tailwind.config = {
         'page-x': '64px',
       },
       fontFamily: {
-        'display': ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        'headline': ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        'display': ['"Schibsted Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
         'body': ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         'label': ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         'mono': ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],

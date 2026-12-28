@@ -53,48 +53,48 @@ colors:
 
 ## Typography
 
-A clean geometric sans-serif pairing balances executive authority with tabular precision: **Instrument Sans** drives display and section headlines with tight negative tracking, **IBM Plex Sans** handles body copy and UI labels, **JetBrains Mono** anchors tabular numeric indices and HS codes, and **Newsreader** (italic) provides subtle editorial contrast.
+A clean geometric sans-serif pairing balances executive authority with tabular precision: **Schibsted Grotesk** drives display and section headlines with tight negative tracking, **IBM Plex Sans** handles body copy and UI labels, **JetBrains Mono** anchors tabular numeric indices and HS codes, and **Newsreader** (italic) provides subtle editorial contrast.
 
 ```yaml
 typography:
   display-xl:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 56px
     fontWeight: 700
     lineHeight: 62px
     letterSpacing: -1.4px
   display-xl-mobile:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 32px
     fontWeight: 700
     lineHeight: 38px
     letterSpacing: -0.6px
   display-lg:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 42px
     fontWeight: 700
     lineHeight: 48px
     letterSpacing: -0.9px
   display-lg-mobile:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 28px
     fontWeight: 700
     lineHeight: 34px
     letterSpacing: -0.5px
   headline-lg:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 32px
     fontWeight: 700
     lineHeight: 38px
     letterSpacing: -0.6px
   headline-md:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 24px
     fontWeight: 600
     lineHeight: 30px
     letterSpacing: -0.3px
   headline-sm:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Schibsted Grotesk"
     fontSize: 18px
     fontWeight: 600
     lineHeight: 24px
