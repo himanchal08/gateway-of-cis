@@ -867,7 +867,7 @@ html[data-design="tactile"][data-mode="light"] {
   --c-on-primary-container: 12 60 60;
 
   --c-secondary: 180 132 60;               /* Machined Brass Indicator #B4843C */
-  --c-secondary-muted: 138 96 32;
+  --c-secondary-muted: 120 82 24;          /* WCAG AA >= 4.8:1 on recessed ceramic */
   --c-secondary-container: 242 232 212;
   --c-on-secondary-container: 68 46 12;
 
@@ -1448,7 +1448,8 @@ html[data-design="kinetic"] .kinetic-scroll-heading {
 
   html[data-design="kinetic"] .kinetic-roll-primary,
   html[data-design="kinetic"] .kinetic-roll-clone,
-  html[data-design="kinetic"] .kinetic-band-row {
+  html[data-design="kinetic"] .kinetic-band-row,
+  html[data-design="kinetic"] .kinetic-scroll-heading {
     transition: none;
     transform: none !important;
   }
@@ -2014,7 +2015,7 @@ html[data-design="organic"][data-mode="light"] {
   --c-on-primary-container: 28 74 63;
 
   --c-secondary: 180 132 60;               /* Sampled Brass Ochre #B4843C */
-  --c-secondary-muted: 138 96 34;
+  --c-secondary-muted: 122 84 26;          /* WCAG AA >= 4.8:1 on natural stone */
   --c-secondary-container: 244 235 218;
   --c-on-secondary-container: 72 48 16;
 
