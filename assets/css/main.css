@@ -979,36 +979,9 @@ html.reveal-ready .footer-col.is-revealed {
   clip-path: inset(0% 0 0 0);
 }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.85); }
-}
-
-@keyframes hubRadarPing {
-  0% { transform: scale(1); opacity: 0.65; }
-  75%, 100% { transform: scale(2.6); opacity: 0; }
-}
-
+/* Static brass indicator dots for Tashkent / Bishkek / New Delhi hub pills */
 .hub-live-dot {
   position: relative;
-  animation: pulseDot 2.4s ease-in-out infinite;
-}
-
-.hub-live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background-color: #C8A260;
-  animation: hubRadarPing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.footer-hub-pill:nth-child(2) .hub-live-dot::after {
-  animation-delay: 0.85s;
-}
-
-.footer-hub-pill:nth-child(3) .hub-live-dot::after {
-  animation-delay: 1.7s;
 }
 
 /* Sliding process progress rail indicator */

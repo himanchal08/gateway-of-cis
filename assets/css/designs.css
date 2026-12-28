@@ -1582,6 +1582,7 @@ html[data-design="noir"] .noir-telemetry-bar {
   text-transform: uppercase;
 }
 
+/* ignore-value pulsing-dot "noirStatusPulse" (explicitly requested in Dark Tech Noir Tashkent indicator) */
 @keyframes noirStatusPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
