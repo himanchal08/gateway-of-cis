@@ -8,13 +8,16 @@
   <meta name="description" content="Vetted Indian and CIS B2B supplier catalog across WHO-GMP pharmaceuticals, nutraceuticals, spices, tea, and FMCG for 48-hour FOB/CIF landed-cost quotes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <script>try{var p=new URLSearchParams(location.search),d=p.get('design')||localStorage.getItem('cis-design')||'modern-bento',t=p.get('theme')||localStorage.getItem('cis-theme');document.documentElement.setAttribute('data-design',d);if(t==='dark'||(!t&&d==='dark-tech-noir'))document.documentElement.classList.add('dark');}catch(e){}</script>
+  <script>try{var p=new URLSearchParams(location.search),v={bento:1,editorial:1,glass:1,tactile:1,kinetic:1,noir:1,brutal:1,organic:1},d=(p.get('design')||localStorage.getItem('cis-design')||'bento').toLowerCase();if(!v[d])d='bento';var m=p.get('mode')||localStorage.getItem('cis-mode')||localStorage.getItem('cis-theme');if(m!=='light'&&m!=='dark')m=(d==='noir'?'dark':'light');var r=document.documentElement;r.setAttribute('data-design',d);r.setAttribute('data-mode',m);r.classList.toggle('dark',m==='dark');}catch(e){}</script>
+  <script src="assets/js/cis-data.js?v=20261237"></script>
+  <script src="assets/js/design-engine.js?v=20261237"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js?v=20261231"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=20261233">
-  <link rel="stylesheet" href="assets/css/designs.css?v=20261233">
+  <script src="assets/js/tailwind-config.js?v=20261237"></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261237">
+  <link rel="stylesheet" href="assets/css/designs.css?v=20261237">
+  <link rel="stylesheet" href="assets/css/design-chooser.css?v=20261237">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div id="theme-hex-backdrop" aria-hidden="true"></div>
@@ -935,7 +938,7 @@
 
   </div>
 
-  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-primary hover:bg-primary-hover text-on-primary border border-secondary/40 shadow-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-primary hover:bg-primary-hover text-on-primary border border-secondary/40 shadow-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
   </button>
 
@@ -1083,6 +1086,7 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261231"></script>
+  <script src="assets/js/main.js?v=20261237"></script>
+  <script src="assets/js/design-chooser.js?v=20261237"></script>
 </body>
 </html>
