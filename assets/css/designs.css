@@ -1286,7 +1286,8 @@ html[data-design="kinetic"] .footer-wordmark {
   word-spacing: -0.06em;
 }
 
-/* Pure-CSS GPU India-CIS Corridor Ticker Strip */
+/* Pure-CSS GPU India-CIS Corridor Ticker Strip (pauses on hover & reduced-motion) */
+/* ignore-value marquee "kineticTickerScroll" */
 @keyframes kineticTickerScroll {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }

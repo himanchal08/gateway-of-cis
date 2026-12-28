@@ -36,7 +36,7 @@
       name: 'Kinetic Typography',
       tag: 'Motion',
       swatches: ['#9C2D1B', '#0C3C3C'],
-      variants: { hero: 'kinetic-headline', verticals: 'type-blocks', shelf: 'type-spec', footer: 'marquee' }
+      variants: { hero: 'kinetic-headline', verticals: 'type-blocks', shelf: 'type-spec', footer: 'monumental' }
     },
     {
       id: 'noir',
