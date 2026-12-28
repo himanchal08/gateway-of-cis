@@ -158,43 +158,14 @@ html.dark .hex-tile-inner {
   z-index: 1;
 }
 
-.band-surface,
-.band-surface-alt {
-  padding-left: 1rem;
-  padding-right: 1rem;
+.band-surface {
+  background-color: rgb(var(--c-surface) / 0.78);
   transition: background-color 360ms ease, border-color 280ms ease;
 }
 
-@media (min-width: 640px) {
-  .band-surface,
-  .band-surface-alt {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .band-surface,
-  .band-surface-alt {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .band-surface,
-  .band-surface-alt {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-.band-surface {
-  background-color: rgb(var(--c-surface) / 0.76);
-}
-
 .band-surface-alt {
-  background-color: rgb(var(--c-surface-alt) / 0.78);
+  background-color: rgb(var(--c-surface-alt) / 0.80);
+  transition: background-color 360ms ease, border-color 280ms ease;
 }
 
 /* Header scroll progress bar & sticky elevation */
@@ -239,19 +210,18 @@ html.dark #scroll-progress-bar {
 }
 
 .brand-logo-link img {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand-logo-link:hover,
 .brand-logo-link.is-touched {
   transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 6px 18px -6px rgba(8, 74, 74, 0.25);
+  box-shadow: 0 6px 16px -6px rgba(20, 21, 23, 0.18);
 }
 
 .brand-logo-link:hover img,
 .brand-logo-link.is-touched img {
   transform: scale(1.02);
-  filter: drop-shadow(0 2px 6px rgba(200, 162, 96, 0.25));
 }
 
 .brand-logo-link:active {
@@ -438,7 +408,7 @@ html.reveal-ready [data-reveal].is-revealed {
 .process-card:hover,
 .process-card.is-touched {
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px -14px rgba(8, 74, 74, 0.18);
+  box-shadow: 0 12px 28px -12px rgba(20, 21, 23, 0.14);
 }
 
 html.dark [data-component-type="card"]:hover,
@@ -447,7 +417,7 @@ html.dark .product-card:hover,
 html.dark .product-card.is-touched,
 html.dark .process-card:hover,
 html.dark .process-card.is-touched {
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
 }
 
 .product-card img {
@@ -478,7 +448,7 @@ html.dark .process-card.is-touched {
 .quote-trigger:hover,
 .quote-trigger.is-touched {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px -6px rgba(8, 74, 74, 0.28);
+  box-shadow: 0 6px 14px -6px rgba(20, 21, 23, 0.22);
 }
 
 [data-component-type="button"]:active,
@@ -645,7 +615,7 @@ html.dark .process-card.is-touched {
 .group.is-touched .arrow-diag-circle,
 .group:focus-visible .arrow-diag-circle {
   transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(8, 74, 74, 0.22);
+  box-shadow: 0 4px 12px rgba(20, 21, 23, 0.18);
 }
 
 .group:hover .arrow-diag-icon,
