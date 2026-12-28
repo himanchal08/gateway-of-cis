@@ -153,6 +153,36 @@ html.dark .hex-tile-inner {
   z-index: 1;
 }
 
+.band-surface,
+.band-surface-alt {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .band-surface,
+  .band-surface-alt {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .band-surface,
+  .band-surface-alt {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .band-surface,
+  .band-surface-alt {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
 .band-surface {
   background-color: rgb(var(--c-surface) / 0.74);
   transition: background-color 420ms ease, border-color 300ms ease;
