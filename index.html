@@ -440,17 +440,21 @@
             </h2>
           </div>
 
-          <!-- Hairline Progress Rail -->
-          <div class="hidden lg:grid grid-cols-4 gap-gutter-lg mb-gutter-md items-center" aria-hidden="true">
-            <div class="flex items-center"><span class="h-0.5 w-full bg-primary"></span></div>
-            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
-            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
-            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+          <!-- Hairline Progress Rail (Slides to Active Card) -->
+          <div id="process-rail" class="hidden lg:block relative mb-gutter-md" aria-hidden="true">
+            <div class="grid grid-cols-4 gap-gutter-lg items-center">
+              <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+              <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+              <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+              <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+            </div>
+            <span id="process-rail-indicator" class="absolute top-1/2 left-0 h-0.5 bg-primary rounded-full pointer-events-none"></span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
-            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-primary-container/30 border border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full">
-              <span class="font-mono text-label-md text-primary uppercase tabular-nums">
+          <div id="process-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+            <article data-process-step="0" role="button" tabindex="0" aria-pressed="true" data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="process-card cursor-pointer bg-primary-container/30 border border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="process-mobile-line lg:hidden w-full h-0.5 bg-primary rounded-full -mb-4 transition-colors duration-state-change" aria-hidden="true"></span>
+              <span class="process-eyebrow font-mono text-label-md text-primary uppercase tabular-nums transition-colors duration-state-change">
                 01 / FIRST MESSAGE
               </span>
               <div>
@@ -459,8 +463,9 @@
               </div>
             </article>
 
-            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
-              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+            <article data-process-step="1" role="button" tabindex="0" aria-pressed="false" data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="process-card cursor-pointer bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="process-mobile-line lg:hidden w-full h-px bg-outline rounded-full -mb-4 transition-colors duration-state-change" aria-hidden="true"></span>
+              <span class="process-eyebrow font-mono text-label-md text-secondary-muted uppercase tabular-nums transition-colors duration-state-change">
                 02 / QUICK SORTING
               </span>
               <div>
@@ -469,8 +474,9 @@
               </div>
             </article>
 
-            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
-              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+            <article data-process-step="2" role="button" tabindex="0" aria-pressed="false" data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="process-card cursor-pointer bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="process-mobile-line lg:hidden w-full h-px bg-outline rounded-full -mb-4 transition-colors duration-state-change" aria-hidden="true"></span>
+              <span class="process-eyebrow font-mono text-label-md text-secondary-muted uppercase tabular-nums transition-colors duration-state-change">
                 03 / SAFE SHARING
               </span>
               <div>
@@ -479,8 +485,9 @@
               </div>
             </article>
 
-            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
-              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+            <article data-process-step="3" role="button" tabindex="0" aria-pressed="false" data-component-id="card-process" data-component-variant="outlined" class="process-card cursor-pointer bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="process-mobile-line lg:hidden w-full h-px bg-outline rounded-full -mb-4 transition-colors duration-state-change" aria-hidden="true"></span>
+              <span class="process-eyebrow font-mono text-label-md text-secondary-muted uppercase tabular-nums transition-colors duration-state-change">
                 04 / WRITTEN TERMS
               </span>
               <div>

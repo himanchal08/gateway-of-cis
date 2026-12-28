@@ -320,10 +320,99 @@
     }
   }
 
+  /* 5. Interactive 4-Step Process Rail Slide */
+  function initProcessStepTrack() {
+    var grid = document.getElementById('process-cards');
+    var indicator = document.getElementById('process-rail-indicator');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-process-step]'));
+    if (!cards.length) return;
+
+    var activeIndex = 0;
+
+    function positionIndicator(card) {
+      if (!indicator || !card) return;
+      var gridRect = grid.getBoundingClientRect();
+      var cardRect = card.getBoundingClientRect();
+      var x = cardRect.left - gridRect.left;
+      var w = cardRect.width;
+      if (w > 0) {
+        indicator.style.width = w + 'px';
+        indicator.style.transform = 'translate3d(' + x + 'px, -50%, 0)';
+      }
+    }
+
+    function activateStep(index) {
+      activeIndex = index;
+      cards.forEach(function (card, i) {
+        var isActive = i === index;
+        var eyebrow = card.querySelector('.process-eyebrow');
+        var mobileLine = card.querySelector('.process-mobile-line');
+
+        card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+        if (isActive) {
+          card.classList.remove('bg-surface', 'border-outline');
+          card.classList.add('bg-primary-container/30', 'border-primary');
+          if (eyebrow) {
+            eyebrow.classList.remove('text-secondary-muted');
+            eyebrow.classList.add('text-primary');
+          }
+          if (mobileLine) {
+            mobileLine.classList.remove('h-px', 'bg-outline');
+            mobileLine.classList.add('h-0.5', 'bg-primary');
+          }
+        } else {
+          card.classList.remove('bg-primary-container/30', 'border-primary');
+          card.classList.add('bg-surface', 'border-outline');
+          if (eyebrow) {
+            eyebrow.classList.remove('text-primary');
+            eyebrow.classList.add('text-secondary-muted');
+          }
+          if (mobileLine) {
+            mobileLine.classList.remove('h-0.5', 'bg-primary');
+            mobileLine.classList.add('h-px', 'bg-outline');
+          }
+        }
+      });
+
+      positionIndicator(cards[index]);
+    }
+
+    cards.forEach(function (card, index) {
+      card.addEventListener('click', function () {
+        activateStep(index);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateStep(index);
+        }
+      });
+    });
+
+    // Initial positioning without visible jump
+    if (indicator) {
+      var prevTransition = indicator.style.transition;
+      indicator.style.transition = 'none';
+      activateStep(0);
+      indicator.getBoundingClientRect();
+      indicator.style.transition = prevTransition;
+    } else {
+      activateStep(0);
+    }
+
+    window.addEventListener('resize', function () {
+      positionIndicator(cards[activeIndex]);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMobileNav();
     initHomepageInquiry();
     initRfqModal();
     initProductCatalog();
+    initProcessStepTrack();
   });
 })();
