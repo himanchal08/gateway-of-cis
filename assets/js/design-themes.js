@@ -713,4 +713,26 @@
       };
     }
   });
+
+  /* ========================================================================
+     7. NEO-BRUTALISM LIFECYCLE (Bracketed Monospace Stamps [01] / [02])
+     ======================================================================== */
+  engine.registerDesign('brutal', {
+    mount: function () {
+      var stamped = [];
+      document.querySelectorAll('.process-eyebrow, #verticals .font-mono.rounded-full, main section > .max-w-\\[1400px\\] > .max-w-3xl > span.font-mono, main section > .max-w-\\[1400px\\] > div > span.font-mono').forEach(function (el) {
+        var txt = el.textContent ? el.textContent.trim() : '';
+        if (/^\d{2}\s*\//.test(txt) && txt.charAt(0) !== '[') {
+          stamped.push({ el: el, original: el.textContent });
+          el.textContent = txt.replace(/^(\d{2})/, '[$1]');
+        }
+      });
+
+      return function () {
+        stamped.forEach(function (item) {
+          item.el.textContent = item.original;
+        });
+      };
+    }
+  });
 })();

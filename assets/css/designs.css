@@ -1725,14 +1725,263 @@ html[data-design="noir"] .custom-dropdown-menu {
   }
 }
 
-/* 7. Neo-Brutalism */
+/* 7. Neo-Brutalism (Refined Corporate Architectural Utility — Warm Chalk & Matte Carbon) */
 html[data-design="brutal"] {
   --font-display: var(--font-archivo);
   --font-body: var(--font-schibsted);
   --font-mono: var(--font-ibm-mono);
+  --r-sm: 0px;
+  --r-default: 0px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 2px;
 }
-html[data-design="brutal"][data-mode="light"] { /* Brutal Light placeholder */ }
-html[data-design="brutal"][data-mode="dark"] { /* Brutal Dark placeholder */ }
+
+html[data-design="brutal"][data-mode="light"] {
+  --c-surface: 244 242 236;                /* Raw Warm Chalk Canvas #F4F2EC */
+  --c-surface-alt: 234 231 222;            /* Heavy Industrial Chalk */
+  --c-on-surface: 18 20 20;                /* Stark 100% Architectural Ink */
+  --c-on-surface-muted: 58 62 62;
+  --c-outline: 18 20 20;                   /* Stark 2px Ink Border */
+
+  --c-primary: 12 60 60;                   /* Bold Logo Deep Teal Block */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 20 82 82;
+  --c-primary-deep: 18 20 20;
+  --c-primary-container: 204 168 96;       /* High-Contrast Warm Brass Stamp Fill */
+  --c-on-primary-container: 18 20 20;
+
+  --c-secondary: 204 168 96;               /* Logo Warm Brass Stamp */
+  --c-secondary-muted: 18 20 20;
+  --c-secondary-container: 204 168 96;
+  --c-on-secondary-container: 18 20 20;
+
+  --c-surface-dark: 18 20 20;
+  --c-surface-dark-elevated: 30 33 33;
+  --c-on-dark-muted: 214 212 206;
+  --c-outline-dark: 204 168 96;
+
+  --brutal-shadow: 18 20 20;
+}
+
+html[data-design="brutal"][data-mode="dark"] {
+  --c-surface: 20 23 23;                   /* Matte Carbon Canvas #141717 */
+  --c-surface-alt: 28 32 32;               /* Industrial Carbon Surface */
+  --c-on-surface: 242 240 234;             /* Crisp Chalk Off-White */
+  --c-on-surface-muted: 194 198 196;
+  --c-outline: 237 234 226;                /* Crisp Off-White 2px Border */
+
+  --c-primary: 20 82 82;                   /* Deep Logo Teal Action Block */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 28 102 102;
+  --c-primary-deep: 237 234 226;
+  --c-primary-accent-dark: 204 168 96;     /* Logo Brass Accent */
+  --c-primary-border-dark: 237 234 226;
+  --c-primary-container: 204 168 96;
+  --c-on-primary-container: 18 20 20;
+
+  --c-secondary: 204 168 96;
+  --c-secondary-muted: 204 168 96;
+
+  --c-surface-dark: 14 16 16;
+  --c-surface-dark-elevated: 24 28 28;
+  --c-outline-dark: 237 234 226;
+
+  --brutal-shadow: 204 168 96;
+}
+
+/* Heavy Architectural Grotesque Headings & Bold Monospace Stamps */
+html[data-design="brutal"] h1,
+html[data-design="brutal"] h2,
+html[data-design="brutal"] h3,
+html[data-design="brutal"] .font-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+html[data-design="brutal"] .font-mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+html[data-design="brutal"] #theme-hex-backdrop::before {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(18, 20, 20, 0.14) 1.2px, transparent 1.2px);
+}
+
+html[data-design="brutal"][data-mode="dark"] #theme-hex-backdrop::after {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(237, 234, 226, 0.1) 1.2px, transparent 1.2px);
+}
+
+/* Sharp 0px-2px Corners & Zero Soft Gradients / Blurred Shadows Everywhere */
+html[data-design="brutal"] .band-surface {
+  background-color: rgb(var(--c-surface));
+  border-bottom-width: 2px !important;
+}
+
+html[data-design="brutal"] .band-surface-alt {
+  background-color: rgb(var(--c-surface-alt));
+  border-bottom-width: 2px !important;
+}
+
+html[data-design="brutal"] header {
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-design="brutal"] .product-stage {
+  background: rgb(var(--c-surface-alt)) !important;
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="brutal"] .product-stage img {
+  filter: none !important;
+}
+
+html[data-design="brutal"] .stage-wipe {
+  opacity: 1 !important;
+}
+
+html[data-design="brutal"] .product-cert-badge {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  background-color: rgb(var(--c-secondary)) !important;
+  color: rgb(var(--c-on-secondary)) !important;
+  border-color: rgb(var(--c-outline)) !important;
+  font-weight: 700;
+}
+
+/* Exposed 2px Borders + Hard 4px 4px 0 Offset Shadows + Mechanical Offset Snap */
+html[data-design="brutal"] [data-component-type="card"],
+html[data-design="brutal"] .product-card,
+html[data-design="brutal"] .process-card,
+html[data-design="brutal"] .spotlight-card,
+html[data-design="brutal"] details[data-faq-item],
+html[data-design="brutal"] [data-component-type="button"],
+html[data-design="brutal"] .quote-trigger,
+html[data-design="brutal"] .quick-pill,
+html[data-design="brutal"] .filter-pill,
+html[data-design="brutal"] .urgency-pill,
+html[data-design="brutal"] .role-toggle-btn,
+html[data-design="brutal"] .custom-dropdown-trigger {
+  border-radius: 2px !important;
+  border-width: 2px !important;
+  border-color: rgb(var(--c-outline)) !important;
+  box-shadow: 4px 4px 0 0 rgb(var(--brutal-shadow)) !important;
+  transition: transform 100ms linear, box-shadow 100ms linear !important;
+}
+
+/* Hover shifts (+2px, +2px) and compresses hard offset to (2px 2px 0) */
+html[data-design="brutal"] [data-component-type="card"]:hover,
+html[data-design="brutal"] .product-card:hover,
+html[data-design="brutal"] .process-card:hover,
+html[data-design="brutal"] .spotlight-card:hover,
+html[data-design="brutal"] [data-component-type="button"]:hover,
+html[data-design="brutal"] .quote-trigger:hover,
+html[data-design="brutal"] .quick-pill:hover,
+html[data-design="brutal"] .filter-pill:hover,
+html[data-design="brutal"] .urgency-pill:hover,
+html[data-design="brutal"] .role-toggle-btn:hover,
+html[data-design="brutal"] .custom-dropdown-trigger:hover {
+  transform: translate3d(2px, 2px, 0) !important;
+  box-shadow: 2px 2px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+/* Active presses completely flush (+4px, +4px) with zero offset shadow in 100ms */
+html[data-design="brutal"] [data-component-type="button"]:active,
+html[data-design="brutal"] .quote-trigger:active,
+html[data-design="brutal"] .quick-pill:active,
+html[data-design="brutal"] .filter-pill:active,
+html[data-design="brutal"] .urgency-pill:active,
+html[data-design="brutal"] .role-toggle-btn:active,
+html[data-design="brutal"] .process-card:active {
+  transform: translate3d(4px, 4px, 0) !important;
+  box-shadow: 0 0 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+/* Instant High-Contrast Color Inversion on Filter & Switch Controls */
+html[data-design="brutal"] .filter-pill.bg-primary,
+html[data-design="brutal"] .role-toggle-btn.bg-primary,
+html[data-design="brutal"] .urgency-pill.bg-primary-container {
+  background-color: rgb(var(--c-on-surface)) !important;
+  color: rgb(var(--c-surface)) !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="brutal"] .filter-pill,
+html[data-design="brutal"] .urgency-pill,
+html[data-design="brutal"] .role-toggle-btn {
+  transition: transform 100ms linear, box-shadow 100ms linear, background-color 0ms linear, color 0ms linear !important;
+}
+
+/* Stark Framed RFQ Modal & Thick 2px Inputs */
+html[data-design="brutal"] #rfq-modal-backdrop {
+  background-color: rgba(18, 20, 20, 0.84) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-design="brutal"] #rfq-modal-backdrop > div {
+  border-radius: 0 !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+  box-shadow: 6px 6px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] input:not([type="hidden"]),
+html[data-design="brutal"] select,
+html[data-design="brutal"] textarea {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+/* Collapse & Space 2px Structural Table Borders Cleanly (Prevent 4px Double Seams on Mobile/Desktop) */
+html[data-design="brutal"] .product-card .grid.grid-cols-2.border-y {
+  border-top-width: 2px !important;
+  border-bottom-width: 2px !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="brutal"] .product-card .grid.grid-cols-2 > div {
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="brutal"] .product-card .grid.grid-cols-2 > div.border-b {
+  border-bottom-width: 2px !important;
+}
+
+html[data-design="brutal"] .product-card .grid.grid-cols-2 > div.border-r {
+  border-right-width: 2px !important;
+}
+
+@media (max-width: 767.98px) {
+  html[data-design="brutal"] .grid {
+    gap: 14px;
+  }
+
+  html[data-design="brutal"] .stat-tile + .stat-tile,
+  html[data-design="brutal"] .process-card + .process-card,
+  html[data-design="brutal"] details[data-faq-item] + details[data-faq-item] {
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="brutal"] [data-component-type="card"],
+  html[data-design="brutal"] .product-card,
+  html[data-design="brutal"] .process-card,
+  html[data-design="brutal"] [data-component-type="button"],
+  html[data-design="brutal"] .quote-trigger,
+  html[data-design="brutal"] .quick-pill,
+  html[data-design="brutal"] .filter-pill {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 
 /* 8. Organic Minimalism */
 html[data-design="organic"] {
