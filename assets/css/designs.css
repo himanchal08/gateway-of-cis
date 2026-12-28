@@ -77,14 +77,202 @@ html.dark {
    SCOPED DESIGN BLOCKS (Each crafted individually in upcoming prompts)
    ========================================================================== */
 
-/* 1. Modern Bento (Default) */
+/* 1. Modern Bento (Default — Sampled Gateway Teal & Mineral Charcoal System) */
 html[data-design="bento"] {
   --font-display: var(--font-schibsted);
   --font-body: var(--font-plex);
   --font-mono: var(--font-ibm-mono);
+  --r-sm: 4px;
+  --r-default: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
 }
-html[data-design="bento"][data-mode="light"] { /* Bento Light tokens ready */ }
-html[data-design="bento"][data-mode="dark"] { /* Bento Dark tokens ready */ }
+
+html[data-design="bento"][data-mode="light"] {
+  --c-surface: 255 255 255;                /* Pure Architectural White */
+  --c-surface-alt: 246 247 245;            /* Soft Alabaster #F6F7F5 */
+  --c-on-surface: 20 21 23;                /* Deep Charcoal #141517 */
+  --c-on-surface-muted: 78 88 86;
+  --c-outline: 224 228 225;                /* Crisp 1px Hairline */
+
+  --c-primary: 12 60 60;                   /* #0C3C3C Logo Teal */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 20 82 82;             /* #145252 */
+  --c-primary-deep: 7 43 43;               /* #072B2B */
+  --c-primary-container: 216 228 228;      /* #D8E4E4 Mist Teal */
+  --c-on-primary-container: 12 60 60;
+
+  --c-secondary: 180 132 60;               /* #B4843C Sampled Brass Gold */
+  --c-secondary-muted: 138 96 32;          /* WCAG AA Brass Micro-Tags */
+  --c-secondary-container: 245 236 218;
+  --c-on-secondary-container: 72 48 14;
+
+  --c-surface-dark: 15 22 22;
+  --c-surface-dark-elevated: 22 33 33;
+  --c-outline-dark: 38 54 54;
+}
+
+/* Dark Mode: Deep Mineral Charcoal calibrated to logo teal hue (Zero bluish slate) */
+html[data-design="bento"][data-mode="dark"] {
+  --c-surface: 13 17 17;                   /* #0D1111 Deep Mineral Charcoal */
+  --c-surface-alt: 20 26 26;               /* #141A1A Elevated Mineral Charcoal */
+  --c-on-surface: 242 244 244;             /* Off-White Ink */
+  --c-on-surface-muted: 164 176 176;
+  --c-outline: 38 50 50;                   /* Calibrated Mineral Hairline */
+
+  --c-primary: 20 82 82;                   /* #145252 Deep Active Teal */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 28 102 102;
+  --c-primary-deep: 7 43 43;
+  --c-primary-accent-dark: 156 180 180;    /* #9CB4B4 Mist Teal Accent Ink */
+  --c-primary-border-dark: 60 96 96;       /* #3C6060 Mid Teal */
+  --c-primary-container: 19 44 44;
+  --c-on-primary-container: 216 228 228;
+
+  --c-secondary: 204 168 96;               /* #CCA860 Logo Warm Gold */
+  --c-secondary-muted: 204 168 96;
+
+  --c-surface-dark: 11 15 15;
+  --c-surface-dark-elevated: 18 24 24;
+  --c-outline-dark: 36 48 48;
+}
+
+html[data-design="bento"] h1,
+html[data-design="bento"] h2,
+html[data-design="bento"] h3,
+html[data-design="bento"] .font-headline,
+html[data-design="bento"] .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.028em;
+}
+
+html[data-design="bento"] .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bento Sticky Header Blur + 1px Hairline Divider after scrolling past hero */
+html[data-design="bento"] header {
+  border-bottom-color: transparent;
+}
+
+html[data-design="bento"] header.is-scrolled,
+html[data-design="bento"] header.bento-past-hero {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgb(var(--c-outline));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+html[data-design="bento"][data-mode="dark"] header.is-scrolled,
+html[data-design="bento"][data-mode="dark"] header.bento-past-hero {
+  background-color: rgba(13, 17, 17, 0.88);
+}
+
+/* Bento Card Hover: Scale 1.03, Teal Border Accent, Diagonal Arrow Translation (220ms) */
+html[data-design="bento"] .bento-photo-card img,
+html[data-design="bento"] .bento-thumb img,
+html[data-design="bento"] .spotlight-thumb {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+html[data-design="bento"] .bento-photo-card:hover img,
+html[data-design="bento"] .bento-thumb:hover img,
+html[data-design="bento"] .spotlight-card:hover .spotlight-thumb {
+  --tw-scale-x: 1.03;
+  --tw-scale-y: 1.03;
+  transform: scale(1.03);
+}
+
+html[data-design="bento"] [data-component-type="card"]:not(.bg-primary),
+html[data-design="bento"] .product-card,
+html[data-design="bento"] .process-card {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html[data-design="bento"] [data-component-type="card"]:not(.bg-primary):hover,
+html[data-design="bento"] .product-card:hover,
+html[data-design="bento"] .process-card:hover {
+  border-color: rgb(var(--c-primary));
+}
+
+html[data-design="bento"][data-mode="dark"] [data-component-type="card"]:not(.bg-primary):hover,
+html[data-design="bento"][data-mode="dark"] .product-card:hover,
+html[data-design="bento"][data-mode="dark"] .process-card:hover {
+  border-color: rgb(var(--c-primary-accent-dark));
+}
+
+html[data-design="bento"] .arrow-diag-circle,
+html[data-design="bento"] .arrow-diag-icon {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease;
+}
+
+html[data-design="bento"] .group:hover .arrow-diag-icon,
+html[data-design="bento"] .group:focus-visible .arrow-diag-icon {
+  transform: translate3d(2.5px, -2.5px, 0);
+}
+
+/* Bento Product Shelf Transform-Based Sliding Active Pill Indicator */
+html[data-design="bento"] .bento-tablist-enhanced {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-design="bento"] .bento-filter-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-primary));
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: top left;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease;
+  will-change: transform;
+}
+
+html[data-design="bento"] .bento-tablist-enhanced .filter-pill {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-design="bento"] .bento-tablist-enhanced .filter-pill.bg-primary {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Bento 4-Step Operational Process Scroll-Linked scaleX Rail Progress */
+html[data-design="bento"] .bento-rail-progress {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-primary));
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+html[data-design="bento"][data-mode="dark"] .bento-rail-progress {
+  background-color: rgb(var(--c-primary-accent-dark));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="bento"] .bento-photo-card img,
+  html[data-design="bento"] .bento-thumb img,
+  html[data-design="bento"] .spotlight-thumb,
+  html[data-design="bento"] .bento-filter-slider,
+  html[data-design="bento"] .bento-rail-progress {
+    transition: none;
+  }
+}
 
 /* 2. Expressive Editorial */
 html[data-design="editorial"] {
