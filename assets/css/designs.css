@@ -2074,7 +2074,8 @@ html[data-design="noir"] #faq-accordion details[data-faq-item] {
 }
 
 html[data-design="noir"] #faq-accordion details[data-faq-item][open] {
-  border-left: 3px solid rgb(var(--c-secondary));
+  border-color: rgb(var(--c-secondary));
+  background-color: rgb(var(--c-surface-alt));
 }
 
 html[data-design="noir"] #faq-accordion details[data-faq-item] summary {
@@ -2087,7 +2088,8 @@ html[data-design="noir"] #faq-accordion details[data-faq-item] .faq-content > di
 
 html[data-design="noir"] #track-b > .w-full.rounded-lg {
   border-radius: 2px !important;
-  border-left: 3px solid rgb(var(--c-secondary)) !important;
+  border: 1px solid rgb(var(--c-secondary)) !important;
+  background-color: rgb(var(--c-surface-alt)) !important;
 }
 
 html[data-design="noir"] [data-component-id^="card-focus"] {
