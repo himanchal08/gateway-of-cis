@@ -324,4 +324,59 @@
       });
     }
   });
+
+  /* ========================================================================
+     3. LIQUID GLASS LIFECYCLE (Desktop Pointer-Tracked Specular Border Sheen)
+     ======================================================================== */
+  engine.registerDesign('glass', {
+    mount: function (ctx) {
+      var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover || ctx.reducedMotion()) return;
+
+      var selector = '[data-component-type="card"]:not(.bg-primary):not(.bg-surface-dark), .product-card, .process-card';
+      var activeCard = null;
+      var lastX = 0;
+      var lastY = 0;
+      var rafScheduled = false;
+
+      function applyCoords() {
+        rafScheduled = false;
+        if (!activeCard) return;
+        var rect = activeCard.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        activeCard.style.setProperty('--mx', (lastX - rect.left).toFixed(1) + 'px');
+        activeCard.style.setProperty('--my', (lastY - rect.top).toFixed(1) + 'px');
+      }
+
+      ctx.registerListener(document, 'pointermove', function (e) {
+        var card = e.target && e.target.closest ? e.target.closest(selector) : null;
+        if (card !== activeCard) {
+          if (activeCard) {
+            activeCard.style.removeProperty('--mx');
+            activeCard.style.removeProperty('--my');
+          }
+          activeCard = card;
+        }
+        if (!activeCard) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!rafScheduled) {
+          rafScheduled = true;
+          ctx.registerRaf(requestAnimationFrame(applyCoords));
+        }
+      }, { passive: true });
+
+      ctx.onCleanup(function () {
+        if (activeCard) {
+          activeCard.style.removeProperty('--mx');
+          activeCard.style.removeProperty('--my');
+          activeCard = null;
+        }
+        document.querySelectorAll(selector).forEach(function (el) {
+          el.style.removeProperty('--mx');
+          el.style.removeProperty('--my');
+        });
+      });
+    }
+  });
 })();
