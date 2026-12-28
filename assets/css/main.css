@@ -1,0 +1,104 @@
+/* Gateway of CIS — Shared Typography, Responsive & Editorial Styles */
+
+:root {
+  --font-display: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Newsreader', Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-headline, .font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-optical-sizing: auto;
+}
+
+/* Material Symbols alignment & anti-FOUT sizing */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hero & Bento photographic contrast scrims */
+.hero-scrim {
+  background: linear-gradient(90deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.80) 38%, rgba(20, 21, 23, 0.48) 68%, rgba(20, 21, 23, 0.18) 100%);
+}
+
+@media (max-width: 767.98px) {
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(20, 21, 23, 0.88) 0%, rgba(20, 21, 23, 0.82) 55%, rgba(20, 21, 23, 0.94) 100%);
+  }
+}
+
+.hero-scrim-vertical {
+  background: linear-gradient(0deg, rgba(20, 21, 23, 0.84) 0%, rgba(20, 21, 23, 0.22) 45%, rgba(20, 21, 23, 0.24) 100%);
+}
+
+.bento-scrim {
+  background: linear-gradient(0deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.68) 48%, rgba(20, 21, 23, 0.14) 100%);
+}
+
+/* Fluid footer architectural wordmark across all viewports (320px -> 1440px+) */
+.footer-wordmark {
+  font-size: clamp(2.1rem, 9.2vw, 9.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Mobile-only centered text & stack discipline (< 768px) */
+@media (max-width: 767.98px) {
+  .mobile-center {
+    text-align: center;
+  }
+
+  .mobile-center-flex {
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Center form labels cleanly while keeping input text crisp */
+  form .mobile-center-label {
+    text-align: center;
+  }
+}

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gateway of CIS | Pharma &amp; Healthcare Vertical</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/gateway-of-cis-logo.png">
+  <meta name="description" content="Dual-track Pharma &amp; Healthcare desk connecting WHO-GMP Indian pharmaceutical manufacturers with CIS distributors and guiding patients to accredited Indian hospitals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Light Frosted Sticky Navbar -->
+    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-6 lg:px-10 xl:px-page-x h-16 md:h-20 flex items-center justify-between gap-3 lg:gap-4">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-9 lg:h-11 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-3.5 lg:gap-6 xl:gap-gutter-xl">
+          <a href="index.html#about" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>About</span>
+          </a>
+          <a href="index.html#verticals" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Verticals</span>
+          </a>
+          <a href="#top" aria-current="page" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-primary border-b-2 border-primary py-1 transition-colors duration-state-change">
+            <span>Pharma &amp; Health</span>
+          </a>
+          <a href="product-shelf.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Product Shelf</span>
+          </a>
+          <a href="index.html#process" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>CIS Corridor</span>
+          </a>
+          <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3.5 sm:px-4 lg:px-gutter-lg py-2 md:py-2.5 rounded font-body text-[13px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Submit Inquiry</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer (< 768px) -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-surface border-t border-outline px-4 py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col items-center text-center gap-1">
+          <a href="index.html#about" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">About</a>
+          <a href="index.html#verticals" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Verticals</a>
+          <a href="#top" aria-current="page" class="w-full py-2.5 font-body text-label-lg text-primary font-semibold">Pharma &amp; Health</a>
+          <a href="product-shelf.html" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Product Shelf</a>
+          <a href="index.html#process" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">CIS Corridor</a>
+          <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Contact</a>
+          <div class="w-full pt-gutter-md mt-gutter-xs border-t border-outline flex flex-col items-center gap-gutter-sm">
+            <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs font-mono text-body-sm text-primary tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Minimal Monospace Breadcrumb Bar -->
+    <div class="bg-surface border-b border-outline">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x py-gutter-sm flex flex-col md:flex-row items-center justify-between gap-2 md:gap-gutter-md text-center md:text-left">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-xs font-mono text-label-sm uppercase tracking-wider">
+          <a href="index.html" class="text-on-surface-muted hover:text-primary transition-colors duration-state-change">HOME</a>
+          <span class="text-on-surface-muted" aria-hidden="true">/</span>
+          <a href="index.html#verticals" class="text-on-surface-muted hover:text-primary transition-colors duration-state-change">VERTICALS</a>
+          <span class="text-on-surface-muted" aria-hidden="true">/</span>
+          <span class="text-primary font-semibold">PHARMA &amp; HEALTHCARE</span>
+        </nav>
+        <span class="font-mono text-label-sm text-secondary-muted uppercase tracking-wider">
+          INDIA ↔ UZBEKISTAN • KYRGYZSTAN
+        </span>
+      </div>
+    </div>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Editorial Display Hero -->
+      <section class="bg-surface pt-10 pb-10 md:pt-14 md:pb-14 lg:pt-section-md lg:pb-section-md">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-6 md:mb-gutter-xl text-center md:text-left">
+            <div class="max-w-4xl">
+              <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tracking-wider mb-gutter-sm">
+                DUAL-TRACK INSTITUTIONAL VERTICAL
+              </span>
+              <h1 class="font-headline text-display-xl tracking-tight text-on-surface uppercase">
+                PHARMA &amp; HEALTHCARE
+              </h1>
+            </div>
+            <div class="flex items-center justify-center md:justify-end gap-gutter-md shrink-0 pb-1">
+              <div class="px-gutter-md py-gutter-xs rounded-full border border-outline bg-surface-alt font-mono text-label-sm text-on-surface tabular-nums">
+                WHO-GMP · NABH · JCI
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Cleanroom Architectural Photograph -->
+          <div class="relative rounded-xl overflow-hidden border border-outline bg-surface-alt">
+            <img src="assets/images/pharma/hero-who-gmp-cleanroom.png" alt="Modern WHO-GMP certified pharmaceutical cleanroom and quality control facility in India" class="w-full h-[240px] sm:h-[340px] lg:h-[440px] object-cover">
+            <div class="sm:absolute sm:bottom-gutter-lg sm:left-gutter-lg sm:right-gutter-lg p-3 sm:p-0 bg-surface-alt sm:bg-transparent border-t sm:border-t-0 border-outline flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-gutter-md text-center sm:text-left">
+              <div class="bg-surface/95 backdrop-blur-md border border-outline rounded-md px-3 sm:px-gutter-md py-2 flex items-center justify-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span class="font-mono text-label-sm text-on-surface uppercase">
+                  B2B Dossier &amp; Export Desk + Delhi NCR Hospital Coordination
+                </span>
+              </div>
+              <div class="bg-surface-dark/90 backdrop-blur-md border border-outline-dark rounded-md px-3 sm:px-gutter-md py-2">
+                <span class="font-mono text-label-sm text-on-surface-dark tabular-nums">
+                  TASHKENT • BISHKEK • NEW DELHI
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Statement Band -->
+      <section class="bg-surface-alt border-y border-outline py-10 md:py-14 lg:py-section-md">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="max-w-5xl mx-auto text-center md:text-left">
+            <h2 class="font-headline text-display-lg tracking-tight text-on-surface text-balance mb-8 lg:mb-gutter-xl">
+              We connect <span class="editorial-serif font-normal text-primary pr-1">WHO-GMP</span> Indian pharmaceutical manufacturers with CIS distributors, while guiding <span class="editorial-serif font-normal text-primary">patients</span> to accredited Indian hospitals.
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 lg:col-start-5">
+                <p class="font-body text-body-md text-on-surface-muted text-pretty mb-gutter-lg">
+                  Whether registering finished formulations in Tashkent and Bishkek or arranging tertiary clinical care in New Delhi, our bilingual operations desk manages documentation, regulatory alignment, and direct institutional handoffs.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-md">
+                  <a href="#track-a" data-component-id="button-track-a" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary-container text-on-surface border border-outline px-gutter-lg py-3 rounded-full font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <span>Track A: B2B Pharma Exports</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+
+                  <a href="#track-b" data-component-id="button-track-b" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary-container text-on-surface border border-outline px-gutter-lg py-3 rounded-full font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <span>Track B: Medical Tourism Desk</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 4-Card Core Focus Showcase -->
+      <section class="bg-surface-alt/50 border-b border-outline py-12 md:py-16 lg:py-20 xl:py-section-lg">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-8 lg:mb-section-sm text-center md:text-left">
+            <div class="lg:col-span-7">
+              <span class="inline-block font-mono text-label-sm text-secondary-muted uppercase tracking-wider mb-gutter-xs">
+                01 · SPECIALIZED SCOPE
+              </span>
+              <h2 class="font-headline text-display-lg tracking-tight text-on-surface">
+                Core Focus Areas
+              </h2>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+              <p class="editorial-serif text-headline-md text-primary leading-snug">
+                Clinical &amp; Regulatory Precision
+              </p>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                Four structured healthcare mandates covering compliant pharmaceutical supply chains and accredited tertiary medical referrals across India and Central Asia.
+              </p>
+            </div>
+          </div>
+
+          <!-- 1 col mobile, 2 cols 768px & 1048px, 4 cols 1280px & 1440px -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+
+            <!-- Card 1: WHO-GMP Formulations -->
+            <a href="#track-a" data-component-id="card-focus-1" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
+                <img src="assets/images/pharma/focus-who-gmp-formulations.png" alt="WHO-GMP sterile vials and blister-packed pharmaceutical formulations" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">north_east</span>
+                </span>
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                  TRACK A
+                </span>
+              </div>
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-md min-h-[104px] flex flex-col justify-center gap-1 text-center md:text-left">
+                <h3 class="font-headline text-headline-sm text-on-primary">
+                  WHO-GMP Formulations
+                </h3>
+                <p class="font-mono text-label-sm text-secondary-container tabular-nums">
+                  Tablets • Injectables • CTD Dossiers
+                </p>
+              </div>
+            </a>
+
+            <!-- Card 2: Nutraceuticals & Wellness -->
+            <a href="product-shelf.html?category=nutra" data-component-id="card-focus-2" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
+                <img src="assets/images/products/vitamin-d3-k2-softgels.png" alt="Clinical-grade nutraceutical supplements and vitamin formulations" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">north_east</span>
+                </span>
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                  TRACK A
+                </span>
+              </div>
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-md min-h-[104px] flex flex-col justify-center gap-1 text-center md:text-left">
+                <h3 class="font-headline text-headline-sm text-on-primary">
+                  Nutraceuticals &amp; Wellness
+                </h3>
+                <p class="font-mono text-label-sm text-secondary-container tabular-nums">
+                  ISO 22000 • Private Label &amp; Bulk
+                </p>
+              </div>
+            </a>
+
+            <!-- Card 3: Cardiology & Oncology -->
+            <a href="#track-b" data-component-id="card-focus-3" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
+                <img src="assets/images/pharma/focus-cardiology-oncology.png" alt="Accredited cardiology and oncology consultation suite in New Delhi" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">north_east</span>
+                </span>
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                  TRACK B
+                </span>
+              </div>
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-md min-h-[104px] flex flex-col justify-center gap-1 text-center md:text-left">
+                <h3 class="font-headline text-headline-sm text-on-primary">
+                  Cardiology &amp; Oncology
+                </h3>
+                <p class="font-mono text-label-sm text-secondary-container tabular-nums">
+                  NABH &amp; JCI • Tumor &amp; Cardiac Boards
+                </p>
+              </div>
+            </a>
+
+            <!-- Card 4: Orthopedics, Spine & IVF -->
+            <a href="#track-b" data-component-id="card-focus-4" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
+                <img src="assets/images/pharma/focus-orthopedics-spine-ivf.png" alt="Modern orthopedic spine and fertility clinical center" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">north_east</span>
+                </span>
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                  TRACK B
+                </span>
+              </div>
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-md min-h-[104px] flex flex-col justify-center gap-1 text-center md:text-left">
+                <h3 class="font-headline text-headline-sm text-on-primary">
+                  Orthopedics, Spine &amp; IVF
+                </h3>
+                <p class="font-mono text-label-sm text-secondary-container tabular-nums">
+                  Joint Replacement • Fertility Protocols
+                </p>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Dual-Track Execution Centerpiece -->
+      <section class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 xl:gap-gutter-xl items-center">
+
+            <!-- Left Column: Track A -->
+            <div id="track-a" class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md scroll-mt-28">
+              <div class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-container text-on-primary-container w-fit">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span class="font-mono text-label-sm uppercase tracking-wider">
+                  TRACK A · B2B PHARMA &amp; NUTRACEUTICALS
+                </span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg text-on-surface leading-tight">
+                Regulatory <span class="editorial-serif font-normal text-primary">Clarity</span> &amp; Distributor Matching
+              </h3>
+
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Structured market entry for Indian WHO-GMP manufacturers seeking compliant registration and recurring purchase orders across Uzbekistan and Kyrgyzstan.
+              </p>
+
+              <ul class="w-full flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline">
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">WHO-GMP &amp; COPP dossier preparation with Russian-language translation</span>
+                </li>
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">Uzbekistan &amp; Kyrgyzstan Ministry of Health registration pathways</span>
+                </li>
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">Direct introductions to vetted CIS pharmacy chains &amp; hospital tenders</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Center Column: Circular Editorial Photograph (fits cleanly at 1048px, 1280px, 1440px) -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center">
+              <div class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-64 lg:h-64 xl:w-[320px] xl:h-[320px] max-w-full aspect-square rounded-full overflow-hidden border border-outline p-2 bg-surface-alt">
+                <div class="w-full h-full rounded-full overflow-hidden">
+                  <img src="assets/images/pharma/dual-track-coordination.png" alt="Specialist physician and bilingual medical coordinator reviewing international patient and clinical dossiers" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="mt-gutter-md px-gutter-md py-1.5 rounded-full bg-surface-alt border border-outline font-mono text-label-sm text-on-surface-muted uppercase tracking-wider text-center max-w-full">
+                SINGLE-DESK EXECUTION · DIRECT HUB
+              </div>
+            </div>
+
+            <!-- Right Column: Track B -->
+            <div id="track-b" class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md scroll-mt-28">
+              <div class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-alt border border-outline text-on-surface w-fit">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary-muted" aria-hidden="true"></span>
+                <span class="font-mono text-label-sm uppercase tracking-wider">
+                  TRACK B · CIS-TO-INDIA MEDICAL TOURISM
+                </span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg text-on-surface leading-tight">
+                Accredited <span class="editorial-serif font-normal text-primary">Delhi/NCR</span> Hospital Care
+              </h3>
+
+              <!-- Key Tabular Metric Callout (48 HRS) -->
+              <div class="w-full rounded-lg bg-surface-alt border border-outline px-gutter-md py-gutter-md flex flex-col md:flex-row items-center gap-2 md:gap-gutter-md text-center md:text-left">
+                <span class="font-mono text-[28px] xl:text-[32px] leading-none font-bold text-primary tabular-nums shrink-0">
+                  48 HRS
+                </span>
+                <span class="font-body text-body-sm text-on-surface">
+                  Written Hospital Opinion &amp; Transparent Cost Estimate
+                </span>
+              </div>
+
+              <ul class="w-full flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline">
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">Official medical visa invitation letters &amp; embassy dossier support</span>
+                </li>
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">New Delhi IGI airport reception &amp; dedicated Russian/Uzbek coordinator</span>
+                </li>
+                <li class="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-sm text-on-surface">Post-discharge tele-follow-up coordinated with local CIS physicians</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Split Rounded Action Banner -->
+      <section class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="rounded-2xl lg:rounded-[40px] overflow-hidden border border-outline grid grid-cols-1 lg:grid-cols-12">
+
+            <div class="lg:col-span-5 bg-surface-alt min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] relative">
+              <img src="assets/images/pharma/cta-pharma-dossier.png" alt="Sealed pharmaceutical glass bottles and clinical registration dossier" class="w-full h-full object-cover">
+            </div>
+
+            <div class="lg:col-span-7 bg-primary text-on-primary p-6 sm:p-8 lg:p-10 xl:p-section-md flex flex-col items-center md:items-start text-center md:text-left justify-center gap-gutter-lg">
+              <span class="font-mono text-label-sm text-secondary-container uppercase tracking-wider">
+                DIRECT INSTITUTIONAL DESK · 2-HR RESPONSE SLA
+              </span>
+
+              <h2 class="font-headline text-display-lg text-on-primary text-balance">
+                Start Your Pharma <span class="editorial-serif font-normal text-secondary-container">Registration</span> or Patient Case Today
+              </h2>
+
+              <p class="font-body text-body-md text-secondary-container/90 max-w-xl text-pretty">
+                Request WHO-GMP export quotes and sample dossiers from our verified catalog, or submit medical reports for a 48-hour Delhi NCR specialist review.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-md pt-gutter-xs w-full">
+                <a href="product-shelf.html?category=pharma" data-component-id="button-cta-shelf" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-surface-alt text-on-surface px-gutter-lg py-3 rounded-full font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container">
+                  <span>Browse Pharma Shelf</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" data-component-id="button-cta-desk" data-component-type="button" data-component-variant="outline-on-dark" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary-deep/60 hover:bg-primary-deep text-on-primary border border-on-primary/40 px-gutter-lg py-3 rounded-full font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container">
+                  <span>Consult Healthcare Desk</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Unified Executive Corporate Footer -->
+    <footer class="bg-surface-dark text-on-surface-dark pt-12 lg:pt-section-md border-t border-outline-dark overflow-hidden">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-gutter-xl pb-10 lg:pb-section-sm border-b border-outline-dark">
+
+          <div class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md">
+            <div class="inline-flex bg-surface rounded px-gutter-md py-gutter-sm w-fit">
+              <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-10 w-auto object-contain">
+            </div>
+            <p class="font-body text-body-sm text-on-dark-muted max-w-xs">
+              Cross-border business, trade, healthcare, and education bridge connecting India with Uzbekistan, Kyrgyzstan, and the wider CIS corridor.
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Tashkent</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Bishkek</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">New Delhi</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Verticals</span>
+            <a href="index.html?vertical=Business+%26+Market+Entry#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Market Entry</a>
+            <a href="index.html?vertical=Trade+%26+Supply+Chains#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Trade &amp; Supply</a>
+            <a href="#top" class="font-body text-body-sm text-on-surface-dark font-medium hover:text-secondary transition-colors duration-state-change">Pharma &amp; Health</a>
+            <a href="index.html?vertical=Education+%26+Training#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">MBBS &amp; Travel</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Product Shelf</span>
+            <a href="product-shelf.html?category=pharma" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">WHO-GMP Generics</a>
+            <a href="product-shelf.html?category=nutra" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Nutraceuticals &amp; Protein</a>
+            <a href="product-shelf.html?category=spices" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Spices, Tea &amp; FMCG</a>
+            <a href="index.html#process" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">4-Step Execution Track</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Direct Desk</span>
+            <a href="https://wa.me/998507813955" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+            <a href="tel:+919311859133" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">call</span>
+              <span>+91 93118 59133</span>
+            </a>
+            <a href="mailto:info@gatewayofcis.com" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">mail</span>
+              <span>info@gatewayofcis.com</span>
+            </a>
+            <div class="pt-gutter-xs">
+              <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors duration-state-change">
+                <span>Submit Inquiry</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md text-center md:text-left">
+          <p class="font-body text-body-sm text-on-dark-muted">
+            © 2026 Gateway of CIS (gatewayofcis.com). Verified B2B trade, WHO-GMP regulatory, and NMC/WDOMS-aligned advisory.
+          </p>
+          <span class="font-mono text-body-sm text-secondary tabular-nums">
+            2-Hr Desk Response · Zero Unsold Stock
+          </span>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-dark/80 pt-gutter-lg pb-gutter-xs select-none pointer-events-none" aria-hidden="true">
+        <div class="max-w-[1440px] mx-auto px-gutter-md">
+          <div class="footer-wordmark font-headline font-extrabold uppercase text-center text-on-surface-dark/[0.14]">
+            GATEWAY OF CIS
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

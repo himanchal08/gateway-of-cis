@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gateway of CIS | Verified Export Product Shelf</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/gateway-of-cis-logo.png">
+  <meta name="description" content="Vetted Indian and CIS B2B supplier catalog across WHO-GMP pharmaceuticals, nutraceuticals, spices, tea, and FMCG for 48-hour FOB/CIF landed-cost quotes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Sticky White Frosted Navbar -->
+    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-6 lg:px-10 xl:px-page-x h-16 md:h-20 flex items-center justify-between gap-3 lg:gap-4">
+        <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-9 lg:h-11 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-3.5 lg:gap-6 xl:gap-gutter-xl">
+          <a href="index.html#about" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>About</span>
+          </a>
+          <a href="index.html#verticals" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Verticals</span>
+          </a>
+          <a href="pharma-healthcare.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Pharma &amp; Health</span>
+          </a>
+          <a href="#top" aria-current="page" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-primary border-b-2 border-primary py-1 transition-colors duration-state-change">
+            <span>Product Shelf</span>
+          </a>
+          <a href="index.html#process" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>CIS Corridor</span>
+          </a>
+          <a href="index.html?vertical=Trade+%26+Supply+Chains#inquiry" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#custom-rfq" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3.5 sm:px-4 lg:px-gutter-lg py-2 md:py-2.5 rounded font-body text-[13px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Submit Inquiry</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer (< 768px) -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-surface border-t border-outline px-4 py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col items-center text-center gap-1">
+          <a href="index.html#about" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">About</a>
+          <a href="index.html#verticals" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Verticals</a>
+          <a href="pharma-healthcare.html" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Pharma &amp; Health</a>
+          <a href="#top" aria-current="page" class="w-full py-2.5 font-body text-label-lg text-primary font-semibold">Product Shelf</a>
+          <a href="index.html#process" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">CIS Corridor</a>
+          <a href="index.html?vertical=Trade+%26+Supply+Chains#inquiry" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Contact</a>
+          <div class="w-full pt-gutter-md mt-gutter-xs border-t border-outline flex flex-col items-center gap-gutter-sm">
+            <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs font-mono text-body-sm text-primary tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Split Catalog Header -->
+      <section class="bg-surface py-10 md:py-14 lg:py-section-md border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
+
+          <!-- Left Column: Eyebrow, Display Headline, Subtitle, Search Bar -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md text-center md:text-left">
+            <div>
+              <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tracking-wider mb-gutter-sm">
+                INDIA ↔ CIS VERIFIED B2B CATALOG
+              </span>
+              <h1 class="font-headline text-display-xl text-on-surface uppercase text-balance mb-gutter-md">
+                Verified Export Product Shelf
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-muted max-w-2xl mx-auto md:mx-0 text-pretty">
+                Vetted Indian &amp; CIS supplier listings structured for fast quote and sample requests, with no retail checkout.
+              </p>
+            </div>
+
+            <!-- Search Bar -->
+            <form id="catalog-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs max-w-2xl mx-auto md:mx-0 w-full">
+              <div class="relative flex-1">
+                <span class="material-symbols-outlined text-on-surface-muted text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="catalog-search-input" type="text" placeholder="Search by product name, molecule, category, or HS code..." class="w-full rounded bg-surface border border-outline pl-10 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              </div>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-3 rounded font-body text-label-lg transition-colors duration-state-change shrink-0">
+                <span>Search</span>
+              </button>
+            </form>
+
+            <div class="pt-gutter-xs">
+              <span class="font-mono text-label-sm text-on-surface-muted uppercase tabular-nums">
+                VERIFIED LISTINGS &nbsp;·&nbsp; 48-HR LANDED-COST QUOTES (FOB / CIF)
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Directory Spotlight Card -->
+          <div class="lg:col-span-5">
+            <aside data-component-id="card-spotlight" data-component-type="card" data-component-variant="outlined" class="bg-surface-alt border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-label-sm text-secondary-muted uppercase">
+                  FEATURED PARTNER LINE
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface">
+                  ISO 9001
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <div class="sm:col-span-5 max-w-[220px] sm:max-w-none mx-auto sm:mx-0 w-full aspect-square rounded-md overflow-hidden bg-surface">
+                  <img src="assets/images/products/fiziq-whey-blend.png" alt="FiziQ Nutrition and Wellness CIS distribution-ready export tub" class="w-full h-full object-cover">
+                </div>
+                <div class="sm:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    FiziQ Nutrition &amp; Wellness - CIS Distribution Ready
+                  </h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">
+                    Export-packed whey isolates and micronutrient formulas with Uzbekistan &amp; Kyrgyzstan dossier support.
+                  </p>
+                  <a href="#custom-rfq" data-quote-product="FiziQ Nutrition &amp; Wellness Line" data-quote-specs="HS 2106.90  ·  2kg Tubs  ·  MOQ 500 Units" class="quote-trigger inline-flex items-center justify-center md:justify-start gap-gutter-xs font-body text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change pt-gutter-xs">
+                    <span>Request Catalog / Inquire</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Filter Bar + 4. 3-Column B2B Product Grid -->
+      <section class="bg-surface-alt py-10 md:py-14 lg:py-section-md border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x flex flex-col gap-gutter-xl">
+
+          <!-- Filter & Utility Bar -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+            <!-- Horizontal Category Pills -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-sm" role="tablist" aria-label="Product Categories">
+              <button type="button" data-category="all" class="filter-pill px-gutter-md py-2 rounded-full bg-primary text-on-primary border border-primary font-body text-label-md transition-colors duration-state-change">
+                <span>All Products (9)</span>
+              </button>
+              <button type="button" data-category="fmcg" class="filter-pill px-gutter-md py-2 rounded-full bg-surface hover:border-primary text-on-surface border border-outline font-body text-label-md transition-colors duration-state-change">
+                <span>FMCG &amp; Packaged Food</span>
+              </button>
+              <button type="button" data-category="pharma" class="filter-pill px-gutter-md py-2 rounded-full bg-surface hover:border-primary text-on-surface border border-outline font-body text-label-md transition-colors duration-state-change">
+                <span>Pharmaceuticals (WHO-GMP)</span>
+              </button>
+              <button type="button" data-category="nutra" class="filter-pill px-gutter-md py-2 rounded-full bg-surface hover:border-primary text-on-surface border border-outline font-body text-label-md transition-colors duration-state-change">
+                <span>Nutraceuticals</span>
+              </button>
+              <button type="button" data-category="spices" class="filter-pill px-gutter-md py-2 rounded-full bg-surface hover:border-primary text-on-surface border border-outline font-body text-label-md transition-colors duration-state-change">
+                <span>Spices &amp; Agro</span>
+              </button>
+              <button type="button" data-category="industrial" class="filter-pill px-gutter-md py-2 rounded-full bg-surface hover:border-primary text-on-surface border border-outline font-body text-label-md transition-colors duration-state-change">
+                <span>Industrial &amp; Bulk</span>
+              </button>
+            </div>
+
+            <!-- Right: Dropdown Controls -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start xl:justify-end gap-gutter-sm shrink-0">
+              <label class="inline-flex items-center gap-gutter-xs bg-surface border border-outline rounded px-gutter-md py-2">
+                <span class="font-mono text-label-sm text-on-surface-muted uppercase">Certification</span>
+                <select id="filter-cert" aria-label="Filter by Certification" class="border-0 bg-transparent p-0 pr-6 font-body text-label-md text-on-surface focus:ring-0">
+                  <option value="all">All</option>
+                  <option value="WHO-GMP">WHO-GMP</option>
+                  <option value="CPP Ready">CPP Ready</option>
+                  <option value="FSSAI">FSSAI</option>
+                  <option value="ISO 9001">ISO 9001</option>
+                  <option value="Halal">Halal</option>
+                </select>
+              </label>
+
+              <label class="inline-flex items-center gap-gutter-xs bg-surface border border-outline rounded px-gutter-md py-2">
+                <span class="font-mono text-label-sm text-on-surface-muted uppercase">Incoterm</span>
+                <select id="filter-incoterm" aria-label="Select Incoterm" class="border-0 bg-transparent p-0 pr-6 font-body text-label-md text-on-surface focus:ring-0">
+                  <option value="FOB India">FOB India</option>
+                  <option value="CIF Tashkent">CIF Tashkent</option>
+                  <option value="CIF Bishkek">CIF Bishkek</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3-Column B2B Product Grid (1 col mobile, 2 cols 768px, 3 cols 1048px+) -->
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md xl:gap-gutter-lg items-stretch">
+
+            <!-- Card 1: Whole Malabar Black Pepper -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices" data-cert="FSSAI" data-search="Whole Malabar Black Pepper Export Grade Spices Agro 0904.11" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/malabar-black-pepper.png" alt="Whole Malabar Black Pepper Export Grade" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    FSSAI
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    SPICES &amp; AGRO
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Whole Malabar Black Pepper - Export Grade
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">0904.11</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">25kg Bags · 1 MT</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">24 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Whole Malabar Black Pepper - Export Grade (HS 0904.11)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 2: Atorvastatin 20mg Film-Coated Tablets -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-search="Atorvastatin 20mg Film-Coated Tablets Pharmaceuticals WHO-GMP 3004.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/atorvastatin-tablets.png" alt="Atorvastatin 20mg Film-Coated Tablets" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-primary uppercase">
+                    WHO-GMP
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    PHARMACEUTICALS
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Atorvastatin 20mg Film-Coated Tablets
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">3004.90</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">10x10 · 5,000 Boxes</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">36 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Atorvastatin 20mg Film-Coated Tablets (HS 3004.90)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 3: FiziQ Whey & Micronutrient Blend -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra" data-cert="ISO 9001" data-search="FiziQ Whey Micronutrient Blend Nutraceuticals ISO 9001 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/fiziq-whey-blend.png" alt="FiziQ Whey and Micronutrient Blend" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    ISO 9001
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    NUTRACEUTICALS
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    FiziQ Whey &amp; Micronutrient Blend
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">2106.90</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">2kg Tubs · 500 Units</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">24 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="FiziQ Whey &amp; Micronutrient Blend (HS 2106.90)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 4: Assam CTC Bulk Export Tea -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg industrial" data-cert="FSSAI" data-search="Assam CTC Bulk Export Tea FMCG Industrial 0902.40" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/assam-ctc-tea.png" alt="Assam CTC Bulk Export Tea" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    FSSAI
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    FMCG &amp; BULK
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Assam CTC Bulk Export Tea
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">0902.40</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">30kg Sacks · 2 MT</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">24 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Assam CTC Bulk Export Tea (HS 0902.40)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 5: Cefixime 200mg Dispersible Tablets -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="pharma" data-cert="WHO-GMP" data-search="Cefixime 200mg Dispersible Tablets Pharmaceuticals WHO-GMP 3004.20" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/cefixime-tablets.png" alt="Cefixime 200mg Dispersible Tablets" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-primary uppercase">
+                    WHO-GMP
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    PHARMACEUTICALS
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Cefixime 200mg Dispersible Tablets
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">3004.20</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">10x10 · 5,000 Boxes</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">36 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Cefixime 200mg Dispersible Tablets (HS 3004.20)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 6: Cold-Pressed Mustard Oil -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="FSSAI" data-search="Cold-Pressed Mustard Oil Export Pack FMCG Packaged Food 1514.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/mustard-oil-export.png" alt="Cold-Pressed Mustard Oil Export Pack" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    FSSAI
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    FMCG &amp; PACKAGED FOOD
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Cold-Pressed Mustard Oil - Export Pack
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">1514.19</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">1L/5L Tins · 1 FCL</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">18 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Cold-Pressed Mustard Oil - Export Pack (HS 1514.19)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 7: Premium Basmati 1121 Sella Rice -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="spices industrial" data-cert="ISO 9001" data-search="Premium Basmati 1121 Sella Rice Spices Agro Bulk 1006.30" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/basmati-1121-rice.png" alt="Premium Basmati 1121 Sella Rice" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    ISO 9001
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    SPICES &amp; AGRO
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Premium Basmati 1121 Sella Rice
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">1006.30</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">25kg PP · 24 MT</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">24 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Premium Basmati 1121 Sella Rice (HS 1006.30)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 8: Vitamin D3 + K2 Softgel Capsules -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="nutra pharma" data-cert="CPP Ready" data-search="Vitamin D3 K2 Softgel Capsules Nutraceuticals CPP Ready 2106.90" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/vitamin-d3-k2-softgels.png" alt="Vitamin D3 and K2 Softgel Capsules" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-primary uppercase">
+                    CPP READY
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    NUTRACEUTICALS
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Vitamin D3 + K2 Softgel Capsules
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">2106.90</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">60s Jar · 2,000 Units</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">24 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Vitamin D3 + K2 Softgel Capsules (HS 2106.90)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- Card 9: Roasted Fox Nuts (Makhana) -->
+            <article data-component-id="card-product-b2b" data-component-type="card" data-component-variant="outlined" data-cat="fmcg" data-cert="Halal" data-search="Roasted Fox Nuts Makhana Bulk Pack FMCG Halal 2008.19" class="product-card bg-surface border border-outline rounded-lg p-5 xl:p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="relative aspect-[4/3] rounded-md bg-surface-alt overflow-hidden">
+                  <img src="assets/images/products/makhana-bulk-pack.png" alt="Roasted Fox Nuts Makhana Bulk Pack" class="w-full h-full object-cover">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-surface border border-outline font-mono text-label-sm text-on-surface uppercase">
+                    HALAL
+                  </span>
+                </div>
+
+                <div class="text-center md:text-left">
+                  <span class="block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                    FMCG &amp; PACKAGED FOOD
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface">
+                    Roasted Fox Nuts (Makhana) - Bulk Pack
+                  </h2>
+                </div>
+
+                <div class="grid grid-cols-2 border-y border-outline text-center md:text-left">
+                  <div class="p-3 border-b border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">HS CODE</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">2008.19</span>
+                  </div>
+                  <div class="p-3 border-b border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">PACK &amp; MOQ</span>
+                    <span class="spec-value font-mono text-body-sm text-on-surface tabular-nums">10kg Box · 500 kg</span>
+                  </div>
+                  <div class="p-3 border-r border-outline">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">SHELF LIFE</span>
+                    <span class="font-mono text-body-sm text-on-surface tabular-nums">12 Months</span>
+                  </div>
+                  <div class="p-3">
+                    <span class="block font-mono text-label-sm text-on-surface-muted uppercase">ORIGIN</span>
+                    <span class="font-mono text-body-sm text-on-surface">India</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#custom-rfq" data-quote-product="Roasted Fox Nuts (Makhana) - Bulk Pack (HS 2008.19)" class="quote-trigger w-full inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-primary text-primary hover:text-on-primary border border-primary px-gutter-md py-2.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Request Quote / Sample</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+          </div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty" hidden class="bg-surface border border-outline rounded-lg p-gutter-xl text-center">
+            <p class="font-body text-body-md text-on-surface-muted mb-gutter-md">
+              No catalog listings match that filter combination. Submit a custom RFQ below for 48-hour sourcing.
+            </p>
+            <button id="reset-filters-btn" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2 rounded border border-primary text-primary hover:bg-primary hover:text-on-primary font-body text-label-md transition-colors duration-state-change">
+              <span>Reset Filters</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Custom Sourcing Callout Strip -->
+      <section id="custom-rfq" class="bg-surface py-10 md:py-14 lg:py-section-md">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="bg-surface-alt border border-outline rounded-lg p-6 sm:p-8 lg:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg text-center md:text-left">
+            <div class="max-w-2xl">
+              <span class="inline-block font-mono text-label-sm text-secondary-muted uppercase mb-gutter-xs">
+                CUSTOM SOURCING &amp; PRIVATE LABEL
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">
+                Need a specific molecule, SKU, or private-label manufacturer not listed on the shelf?
+              </h2>
+              <p id="rfq-selected-note" hidden class="font-mono text-body-sm text-primary mt-gutter-sm"></p>
+            </div>
+            <div class="shrink-0 w-full sm:w-auto flex justify-center md:justify-start">
+              <button type="button" data-quote-product="Custom Sourcing / Private Label SKU" data-quote-specs="Custom HS Code  ·  Target MOQ &amp; Private-Label Specs" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="quote-trigger w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-3.5 rounded font-body text-label-lg transition-colors duration-state-change">
+                <span>Submit Custom RFQ (48-Hr Landed Cost)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Unified Executive Corporate Footer -->
+    <footer class="bg-surface-dark text-on-surface-dark pt-12 lg:pt-section-md border-t border-outline-dark overflow-hidden">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-gutter-xl pb-10 lg:pb-section-sm border-b border-outline-dark">
+
+          <div class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md">
+            <div class="inline-flex bg-surface rounded px-gutter-md py-gutter-sm w-fit">
+              <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-10 w-auto object-contain">
+            </div>
+            <p class="font-body text-body-sm text-on-dark-muted max-w-xs">
+              Cross-border business, trade, healthcare, and education bridge connecting India with Uzbekistan, Kyrgyzstan, and the wider CIS corridor.
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Tashkent</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Bishkek</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">New Delhi</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Verticals</span>
+            <a href="index.html?vertical=Business+%26+Market+Entry#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Market Entry</a>
+            <a href="index.html?vertical=Trade+%26+Supply+Chains#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Trade &amp; Supply</a>
+            <a href="pharma-healthcare.html" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Pharma &amp; Health</a>
+            <a href="index.html?vertical=Education+%26+Training#inquiry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">MBBS &amp; Travel</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Product Shelf</span>
+            <a href="product-shelf.html?category=pharma" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">WHO-GMP Generics</a>
+            <a href="product-shelf.html?category=nutra" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Nutraceuticals &amp; Protein</a>
+            <a href="product-shelf.html?category=spices" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Spices, Tea &amp; FMCG</a>
+            <a href="index.html#process" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">4-Step Execution Track</a>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Direct Desk</span>
+            <a href="https://wa.me/998507813955" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+            <a href="tel:+919311859133" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">call</span>
+              <span>+91 93118 59133</span>
+            </a>
+            <a href="mailto:info@gatewayofcis.com" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">mail</span>
+              <span>info@gatewayofcis.com</span>
+            </a>
+            <div class="pt-gutter-xs">
+              <a href="index.html?vertical=Trade+%26+Supply+Chains#inquiry" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors duration-state-change">
+                <span>Submit Inquiry</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md text-center md:text-left">
+          <p class="font-body text-body-sm text-on-dark-muted">
+            © 2026 Gateway of CIS (gatewayofcis.com). Verified B2B trade, WHO-GMP regulatory, and NMC/WDOMS-aligned advisory.
+          </p>
+          <span class="font-mono text-body-sm text-secondary tabular-nums">
+            2-Hr Desk Response · Zero Unsold Stock
+          </span>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-dark/80 pt-gutter-lg pb-gutter-xs select-none pointer-events-none" aria-hidden="true">
+        <div class="max-w-[1440px] mx-auto px-gutter-md">
+          <div class="footer-wordmark font-headline font-extrabold uppercase text-center text-on-surface-dark/[0.14]">
+            GATEWAY OF CIS
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive B2B RFQ Inquiry Modal Overlay -->
+  <div id="rfq-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rfq-modal-title" class="fixed inset-0 z-50 bg-surface-dark/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-gutter-md overflow-y-auto">
+    <div class="w-[680px] max-w-full bg-surface border border-outline rounded-lg overflow-hidden shadow-2xl my-auto">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="text-center sm:text-left flex-1 sm:flex-initial">
+            <span class="block font-mono text-label-sm text-secondary-muted uppercase tracking-wider mb-0.5">
+              GATEWAY OF CIS · B2B TRADE DESK
+            </span>
+            <h2 id="rfq-modal-title" class="font-headline text-headline-md text-on-surface">
+              Request Quote / Sample
+            </h2>
+          </div>
+
+          <button id="rfq-modal-close" type="button" aria-label="Close modal" class="w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Compact Product Summary Bar -->
+        <div class="bg-surface-alt border border-outline rounded-md px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm text-center sm:text-left">
+          <div class="min-w-0">
+            <div id="rfq-modal-product-name" class="font-headline text-label-lg text-on-surface truncate">
+              Atorvastatin 20mg Film-Coated Tablets
+            </div>
+            <div id="rfq-modal-product-specs" class="font-mono text-label-sm text-on-surface-muted tabular-nums mt-0.5">
+              HS 3004.90 &nbsp;·&nbsp; 10x10 Blister &nbsp;·&nbsp; MOQ 5,000 Boxes
+            </div>
+          </div>
+
+          <span class="shrink-0 mx-auto sm:mx-0 inline-flex items-center px-2.5 py-1 rounded bg-secondary-container border border-secondary/40 font-mono text-label-sm text-on-secondary-container tabular-nums uppercase">
+            2-HR REPLY · 48-HR LANDED COST
+          </span>
+        </div>
+      </div>
+
+      <!-- Clean 2-Column 5-Point Intake Form -->
+      <form id="rfq-modal-form" class="px-4 sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <!-- 1. Role Toggle -->
+        <div class="flex flex-col gap-1.5">
+          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
+            01 · Inquiry Role
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 p-1 bg-surface-alt border border-outline rounded-md gap-1" role="group" aria-label="Select Role">
+            <button type="button" data-role="buyer" class="role-toggle-btn py-2 px-gutter-md rounded bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change">
+              <span>Buyer / Importer</span>
+            </button>
+            <button type="button" data-role="supplier" class="role-toggle-btn py-2 px-gutter-md rounded bg-transparent text-on-surface-muted hover:text-on-surface font-body text-label-md transition-colors duration-state-change">
+              <span>Supplier / Manufacturer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Corridor & 3. Target Quantity + Incoterm -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
+              02 · Corridor / Destination City
+            </span>
+            <select id="rfq-corridor" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <option value="India to Tashkent, Uzbekistan">India → Tashkent, Uzbekistan</option>
+              <option value="India to Bishkek, Kyrgyzstan">India → Bishkek, Kyrgyzstan</option>
+              <option value="CIS to India">CIS → India</option>
+              <option value="Other CIS Market">Other CIS Market</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
+              03 · Target Quantity &amp; Incoterm
+            </span>
+            <div class="grid grid-cols-12 gap-gutter-xs">
+              <input id="rfq-quantity" type="text" placeholder="e.g. 10,000 Boxes" required class="col-span-7 rounded bg-surface border border-outline px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              <select id="rfq-incoterm" aria-label="Incoterm" class="col-span-5 rounded bg-surface border border-outline px-2 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                <option value="CIF">CIF</option>
+                <option value="FOB">FOB</option>
+                <option value="Sample First">Sample First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Urgency / Timeline -->
+        <div class="flex flex-col gap-1.5">
+          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
+            04 · Urgency / Timeline
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="group" aria-label="Select Timeline">
+            <button type="button" data-urgency="immediate" class="urgency-pill py-2 px-gutter-sm rounded-full border border-primary bg-primary-container text-on-primary-container font-body text-label-md transition-colors duration-state-change text-center">
+              <span>Immediate (&lt; 15 Days)</span>
+            </button>
+            <button type="button" data-urgency="30-60" class="urgency-pill py-2 px-gutter-sm rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change text-center">
+              <span>30–60 Days</span>
+            </button>
+            <button type="button" data-urgency="exploratory" class="urgency-pill py-2 px-gutter-sm rounded-full border border-outline bg-surface hover:border-primary text-on-surface font-body text-label-md transition-colors duration-state-change text-center">
+              <span>Exploratory</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Contact & Notes -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="mobile-center-label font-mono text-label-sm text-on-surface-muted uppercase">
+            05 · Contact &amp; Notes
+          </span>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <input type="text" required placeholder="Full Name" aria-label="Full Name" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+            <input type="text" required placeholder="Company Name" aria-label="Company Name" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+            <input type="tel" required placeholder="WhatsApp Number (+998 / +91)" aria-label="WhatsApp Number" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+            <input type="email" required placeholder="Business Email" aria-label="Business Email" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+          </div>
+
+          <textarea rows="2" placeholder="Optional notes: target registration market, COA/COPP dossier needs, or private-label specs..." aria-label="Additional Notes" class="w-full rounded bg-surface border border-outline px-gutter-md py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+        </div>
+
+        <!-- Confidentiality Reassurance Strip -->
+        <div class="bg-surface-alt border border-outline rounded-md px-gutter-md py-2.5 flex items-start gap-gutter-sm text-center sm:text-left">
+          <span class="material-symbols-outlined text-secondary-muted text-[16px] mt-0.5 shrink-0 hidden sm:inline-block" aria-hidden="true">lock</span>
+          <p class="font-body text-body-sm text-on-surface-muted w-full">
+            Non-confidential catalog inquiry only. Factory pricing, dossiers, and agreements are shared strictly under written terms / NDA.
+          </p>
+        </div>
+
+        <!-- Footer Action Bar -->
+        <div class="pt-gutter-xs border-t border-outline flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm">
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-2.5 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Submit RFQ Inquiry</span>
+          </button>
+
+          <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs bg-surface hover:bg-surface-alt text-on-surface border border-outline px-gutter-md py-2.5 rounded font-body text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">chat</span>
+            <span>Continue on WhatsApp Desk (+998 50 781 39 55)</span>
+          </a>
+        </div>
+
+        <p id="rfq-modal-feedback" hidden class="font-body text-body-sm text-success bg-primary-container px-gutter-md py-2 rounded border border-outline text-center sm:text-left">
+          RFQ logged for the Tashkent &amp; New Delhi trade desk. Expect a reply within 2 working hours.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

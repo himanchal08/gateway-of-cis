@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gateway of CIS | India &amp; CIS Cross-Border Corridor</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/gateway-of-cis-logo.png">
+  <meta name="description" content="Single-point operational entry for India-CIS cross-border B2B trade, market entry, WHO-GMP healthcare, corporate delegations, and NMC/WDOMS medical education.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Light Frosted Sticky Navbar -->
+    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-6 lg:px-10 xl:px-page-x h-16 md:h-20 flex items-center justify-between gap-3 lg:gap-4">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-9 lg:h-11 w-auto object-contain">
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center md:gap-3.5 lg:gap-6 xl:gap-gutter-xl">
+          <a href="#about" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>About</span>
+          </a>
+          <a href="#verticals" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Verticals</span>
+          </a>
+          <a href="pharma-healthcare.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Pharma &amp; Health</span>
+          </a>
+          <a href="product-shelf.html" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Product Shelf</span>
+          </a>
+          <a href="#process" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>CIS Corridor</span>
+          </a>
+          <a href="#inquiry" class="whitespace-nowrap font-body text-[13px] lg:text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span>Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3.5 sm:px-4 lg:px-gutter-lg py-2 md:py-2.5 rounded font-body text-[13px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Submit Inquiry</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer (< 768px) -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-surface border-t border-outline px-4 py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col items-center text-center gap-1">
+          <a href="#about" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">About</a>
+          <a href="#verticals" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Verticals</a>
+          <a href="pharma-healthcare.html" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Pharma &amp; Health</a>
+          <a href="product-shelf.html" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Product Shelf</a>
+          <a href="#process" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">CIS Corridor</a>
+          <a href="#inquiry" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Contact</a>
+          <div class="w-full pt-gutter-md mt-gutter-xs border-t border-outline flex flex-col items-center gap-gutter-sm">
+            <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs font-mono text-body-sm text-primary tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Full-Bleed Editorial Hero -->
+      <section class="relative bg-surface-dark overflow-hidden">
+        <img src="assets/images/home/hero-tashkent-skyline.png" alt="Tashkent business skyline and India-CIS trade logistics corridor" class="absolute inset-0 w-full h-full object-cover">
+        <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-scrim-vertical absolute inset-0" aria-hidden="true"></div>
+
+        <div class="relative max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-section-lg lg:pb-section-sm min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex flex-col justify-between gap-10 lg:gap-section-md">
+          <div class="max-w-3xl mx-auto md:mx-0 pt-2 sm:pt-4 lg:pt-gutter-lg text-center md:text-left">
+            <div class="mb-gutter-md">
+              <span class="font-mono text-label-md text-secondary uppercase tracking-wider">
+                INDIA ↔ UZBEKISTAN • KYRGYZSTAN
+              </span>
+            </div>
+
+            <h1 class="font-headline text-display-xl text-on-surface-dark uppercase text-balance mb-gutter-lg">
+              THE TRUSTED BRIDGE BETWEEN INDIA AND THE CIS CORRIDOR.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-dark-muted max-w-2xl mx-auto md:mx-0 text-pretty mb-gutter-xl">
+              A single-point operational entry for cross-border market expansion, verified B2B trade, WHO-GMP healthcare, corporate delegations, and medical education.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-md">
+              <a href="#verticals" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span>Explore Verticals</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="product-shelf.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-surface hover:bg-surface-alt text-on-surface border border-outline px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span>Browse Product Shelf</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Bottom Bar: Quick-Action Pills + Operational Hub Status Pill -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pt-gutter-lg border-t border-outline-dark/70 text-center md:text-left">
+            <div class="flex flex-col items-center md:items-start gap-gutter-sm">
+              <span class="font-mono text-label-sm text-on-dark-muted uppercase">
+                Quick-Action Desk
+              </span>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-sm">
+                <a href="#inquiry" data-quick-action="Find a Supplier" data-quick-vertical="Trade & Supply Chains" class="quick-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-dark-elevated hover:bg-primary border border-outline-dark text-on-surface-dark font-body text-body-sm transition-colors duration-state-change">
+                  <span>Find a Supplier</span>
+                </a>
+                <a href="#inquiry" data-quick-action="Find a Buyer" data-quick-vertical="Trade & Supply Chains" class="quick-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-dark-elevated hover:bg-primary border border-outline-dark text-on-surface-dark font-body text-body-sm transition-colors duration-state-change">
+                  <span>Find a Buyer</span>
+                </a>
+                <a href="#inquiry" data-quick-action="Enter a CIS Market" data-quick-vertical="Business & Market Entry" class="quick-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-dark-elevated hover:bg-primary border border-outline-dark text-on-surface-dark font-body text-body-sm transition-colors duration-state-change">
+                  <span>Enter a CIS Market</span>
+                </a>
+                <a href="#inquiry" data-quick-action="Plan a Business Trip" data-quick-vertical="Tourism & Hospitality" class="quick-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-dark-elevated hover:bg-primary border border-outline-dark text-on-surface-dark font-body text-body-sm transition-colors duration-state-change">
+                  <span>Plan a Business Trip</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="mx-auto md:mx-0 bg-surface-dark/75 backdrop-blur-md border border-outline-dark rounded-full px-gutter-lg py-2.5 shrink-0 w-fit max-w-full">
+              <div class="flex items-center justify-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-[18px] shrink-0" aria-hidden="true">schedule</span>
+                <span class="font-mono text-label-md text-on-surface-dark tabular-nums">
+                  Tashkent Operational Hub · 2-Hr Desk Response
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Section 01: Who We Are -->
+      <section id="about" class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-section-sm items-center">
+
+          <!-- Left Column: Architectural Corridor Photo + Floating Tag -->
+          <div class="lg:col-span-5 relative">
+            <div class="rounded-lg overflow-hidden border border-outline bg-surface-alt aspect-[4/3]">
+              <img src="assets/images/home/about-executive-desk.png" alt="Tashkent modern skyline and India-CIS executive coordination desk" class="w-full h-full object-cover">
+            </div>
+            <div class="mt-gutter-md sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 mx-auto sm:mx-0 w-fit bg-surface border border-outline rounded-md px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">verified_user</span>
+              <span class="font-mono text-label-sm text-on-surface uppercase">
+                Single Point of Coordination
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Monospace Eyebrow + Display Headline + 3 Stat Tiles -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg text-center md:text-left">
+            <div>
+              <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums mb-gutter-sm">
+                01 / WHO WE ARE
+              </span>
+              <h2 class="font-headline text-display-lg text-on-surface uppercase text-balance mb-gutter-md">
+                CROSS-BORDER EXECUTION, MADE CLEAR AND DEPENDABLE.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose mx-auto md:mx-0 text-pretty">
+                Gateway of CIS operates as a dedicated on-ground desk starting from Tashkent and Bishkek. We replace fragmented intermediaries with direct partner verification, structured commercial terms, and accountable local coordination across India and Central Asia.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-md p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-gutter-xs h-full transition-colors duration-state-change">
+                <span class="font-mono text-headline-lg text-primary tabular-nums font-bold">5</span>
+                <span class="font-body text-label-lg text-on-surface">Core Verticals</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Trade, pharma, entry, travel &amp; MBBS</span>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-md p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-gutter-xs h-full transition-colors duration-state-change">
+                <span class="font-mono text-headline-lg text-primary tabular-nums font-bold">2-Hr</span>
+                <span class="font-body text-label-lg text-on-surface">Desk Response</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Direct Tashkent &amp; India desk reply</span>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-md p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-gutter-xs h-full transition-colors duration-state-change">
+                <span class="font-mono text-headline-lg text-primary tabular-nums font-bold">48-Hr</span>
+                <span class="font-body text-label-lg text-on-surface">Quotes &amp; Medical Opinions</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Structured commercial &amp; clinical turnaround</span>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Section 02: Five Core Verticals & Product Shelf -->
+      <section id="verticals" class="bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8 lg:mb-section-sm text-center md:text-left">
+            <div>
+              <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums mb-gutter-sm">
+                02 / OPERATIONS &amp; TRADE DESK
+              </span>
+              <h2 class="font-headline text-display-lg text-on-surface uppercase text-balance">
+                FIVE CORE VERTICALS &amp; PRODUCT SHELF
+              </h2>
+            </div>
+            <a href="#inquiry" class="inline-flex items-center justify-center md:justify-start gap-gutter-xs font-body text-label-lg text-primary hover:text-primary-hover transition-colors duration-state-change shrink-0">
+              <span>Consult a Vertical Lead</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Responsive Bento Grid: 1 col mobile, 2 cols 768px & 1048px, 4 cols 1280px & 1440px -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md xl:min-h-[760px]">
+
+            <!-- Column 1: Trade & Supply Chains -->
+            <div class="flex flex-col h-full">
+              <a href="#inquiry" data-select-vertical="Trade & Supply Chains" data-component-id="card-bento-tall" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-dark h-full min-h-[340px] md:min-h-[420px]">
+                <img src="assets/images/home/vertical-trade-logistics.png" alt="Intermodal freight terminal and India-CIS trade logistics" class="absolute inset-0 w-full h-full object-cover transition-transform duration-accordion-toggle group-hover:scale-105">
+                <div class="bento-scrim absolute inset-0" aria-hidden="true"></div>
+
+                <div class="relative p-gutter-lg flex items-center justify-between gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-dark/80 border border-outline-dark font-mono text-label-sm text-secondary uppercase">
+                    01 / B2B Trade
+                  </span>
+                  <span class="w-9 h-9 rounded-full bg-surface text-on-surface flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+                  </span>
+                </div>
+
+                <div class="relative p-gutter-lg flex flex-col gap-gutter-sm text-center md:text-left">
+                  <h3 class="font-headline text-headline-md text-on-surface-dark">
+                    Trade &amp; Supply Chains
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    Verified Indian FMCG &amp; industrial sourcing with FOB/CIF India-CIS freight, customs, and 48-hr landed-cost quotes.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Column 2: Product Shelf + Business & Market Entry -->
+            <div class="flex flex-col gap-gutter-md h-full">
+              <div id="product-shelf" data-component-id="card-bento-emerald" data-component-type="card" data-component-variant="action" class="bg-primary text-on-primary rounded-lg border border-primary-deep p-gutter-lg flex flex-col justify-between gap-gutter-md xl:flex-[1.15] text-center md:text-left">
+                <div>
+                  <span class="inline-block font-mono text-label-sm text-secondary-container uppercase tabular-nums mb-gutter-xs">
+                    18+ VERIFIED SKUs · HS CODES · MOQs
+                  </span>
+                  <h3 class="font-headline text-headline-md text-on-primary mb-gutter-xs">
+                    Verified Export Product Shelf
+                  </h3>
+                  <p class="font-body text-body-sm text-on-primary/85">
+                    Live export catalog across spices, tea, WHO-GMP pharma &amp; nutraceuticals.
+                  </p>
+                </div>
+
+                <!-- 4 Linked Product Thumbnails -->
+                <div class="grid grid-cols-4 gap-gutter-sm">
+                  <a href="product-shelf.html?category=spices" class="aspect-square rounded-md overflow-hidden bg-surface border border-outline/30 hover:border-secondary transition-colors" title="Spices &amp; Agro">
+                    <img src="assets/images/products/malabar-black-pepper.png" alt="Whole Indian spices export sample" class="w-full h-full object-cover">
+                  </a>
+                  <a href="product-shelf.html?category=fmcg" class="aspect-square rounded-md overflow-hidden bg-surface border border-outline/30 hover:border-secondary transition-colors" title="FMCG &amp; Tea">
+                    <img src="assets/images/products/assam-ctc-tea.png" alt="Assam loose-leaf tea export tin" class="w-full h-full object-cover">
+                  </a>
+                  <a href="product-shelf.html?category=pharma" class="aspect-square rounded-md overflow-hidden bg-surface border border-outline/30 hover:border-secondary transition-colors" title="WHO-GMP Pharma">
+                    <img src="assets/images/products/pharma-blister-sample.png" alt="WHO-GMP pharmaceutical blister pack" class="w-full h-full object-cover">
+                  </a>
+                  <a href="product-shelf.html?category=nutra" class="aspect-square rounded-md overflow-hidden bg-surface border border-outline/30 hover:border-secondary transition-colors" title="Nutraceuticals">
+                    <img src="assets/images/products/fiziq-whey-blend.png" alt="Nutraceutical whey protein export tub" class="w-full h-full object-cover">
+                  </a>
+                </div>
+
+                <a href="product-shelf.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface hover:bg-surface-alt text-on-surface rounded-full px-gutter-md py-2.5 font-body text-label-lg transition-colors duration-state-change">
+                  <span>Browse Product Shelf</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <a href="#inquiry" data-select-vertical="Business & Market Entry" data-component-id="card-bento-photo" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-dark xl:flex-[1] min-h-[260px]">
+                <img src="assets/images/home/vertical-market-entry.png" alt="Contemporary corporate headquarters in Tashkent financial district" class="absolute inset-0 w-full h-full object-cover transition-transform duration-accordion-toggle group-hover:scale-105">
+                <div class="bento-scrim absolute inset-0" aria-hidden="true"></div>
+
+                <div class="relative p-gutter-lg flex items-center justify-between gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-dark/80 border border-outline-dark font-mono text-label-sm text-secondary uppercase">
+                    02 / Market Entry
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-surface text-on-surface flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                  </span>
+                </div>
+
+                <div class="relative p-gutter-lg flex flex-col gap-gutter-xs text-center md:text-left">
+                  <h3 class="font-headline text-headline-sm text-on-surface-dark">
+                    Business &amp; Market Entry
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    Market discovery, 3 to 5 vetted local partner shortlists, and guided Tashkent/Bishkek entry.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Column 3: SLA Benchmark + Pharma & Healthcare -->
+            <div class="flex flex-col gap-gutter-md h-full">
+              <div data-component-id="card-bento-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface-dark text-on-surface-dark rounded-lg border border-outline-dark p-gutter-lg flex flex-col justify-between gap-gutter-md xl:flex-[0.75] text-center md:text-left">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-secondary uppercase">
+                    SLA BENCHMARK
+                  </span>
+                  <span class="px-3 py-1 rounded-full border border-secondary/60 font-mono text-label-sm text-secondary tabular-nums">
+                    48 HRS
+                  </span>
+                </div>
+                <div class="w-16 h-16 mx-auto md:mx-0 rounded-full border-2 border-secondary/70 bg-surface-dark-elevated flex flex-col items-center justify-center shrink-0">
+                  <span class="font-mono text-headline-sm text-on-surface-dark tabular-nums leading-none">48</span>
+                  <span class="font-mono text-label-sm text-secondary uppercase leading-none mt-1">HRS</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-on-surface-dark mb-gutter-xs">
+                    Guaranteed Turnaround
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    Landed-cost trade estimates &amp; written Delhi/NCR hospital opinions delivered in 48 hours.
+                  </p>
+                </div>
+              </div>
+
+              <a href="pharma-healthcare.html" data-component-id="card-bento-tall" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-dark xl:flex-[1.4] min-h-[320px]">
+                <img src="assets/images/home/vertical-pharma-cleanroom.png" alt="WHO-GMP sterile pharmaceutical cleanroom and quality lab" class="absolute inset-0 w-full h-full object-cover transition-transform duration-accordion-toggle group-hover:scale-105">
+                <div class="bento-scrim absolute inset-0" aria-hidden="true"></div>
+
+                <div class="relative p-gutter-lg flex items-center justify-between gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-dark/80 border border-outline-dark font-mono text-label-sm text-secondary uppercase">
+                    03 / Dual-Track Desk
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-surface text-on-surface flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                  </span>
+                </div>
+
+                <div class="relative p-gutter-lg flex flex-col gap-gutter-xs text-center md:text-left">
+                  <h3 class="font-headline text-headline-md text-on-surface-dark">
+                    Pharma &amp; Healthcare
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    Dual-track desk: WHO-GMP registration &amp; CIS distributor matching + CIS-to-India medical tourism.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Column 4: Education + Tourism + Direct Desk -->
+            <div class="flex flex-col gap-gutter-md h-full">
+              <a href="#inquiry" data-select-vertical="Education & Training" data-component-id="card-bento-photo" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-dark xl:flex-[1] min-h-[220px]">
+                <img src="assets/images/home/vertical-education-campus.png" alt="Medical university lecture hall and NMC WDOMS-listed campus" class="absolute inset-0 w-full h-full object-cover transition-transform duration-accordion-toggle group-hover:scale-105">
+                <div class="bento-scrim absolute inset-0" aria-hidden="true"></div>
+
+                <div class="relative p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-dark/80 border border-outline-dark font-mono text-label-sm text-secondary uppercase">
+                    04 / Education
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-surface text-on-surface flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                  </span>
+                </div>
+
+                <div class="relative p-gutter-md flex flex-col gap-gutter-xs text-center md:text-left">
+                  <h3 class="font-headline text-headline-sm text-on-surface-dark">
+                    Education &amp; Training
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    NMC &amp; WDOMS-verified MBBS admissions in Uzbekistan &amp; Kyrgyzstan with Zero Hidden Fees.
+                  </p>
+                </div>
+              </a>
+
+              <a href="#inquiry" data-select-vertical="Tourism & Hospitality" data-component-id="card-bento-photo" data-component-type="card" data-component-variant="interactive" class="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-dark xl:flex-[0.85] min-h-[200px]">
+                <img src="assets/images/home/vertical-tourism-delegation.png" alt="Executive delegation hospitality and private transport in Uzbekistan" class="absolute inset-0 w-full h-full object-cover transition-transform duration-accordion-toggle group-hover:scale-105">
+                <div class="bento-scrim absolute inset-0" aria-hidden="true"></div>
+
+                <div class="relative p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-dark/80 border border-outline-dark font-mono text-label-sm text-secondary uppercase">
+                    05 / Delegations
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-surface text-on-surface flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                  </span>
+                </div>
+
+                <div class="relative p-gutter-md flex flex-col gap-gutter-xs text-center md:text-left">
+                  <h3 class="font-headline text-headline-sm text-on-surface-dark">
+                    Tourism &amp; Hospitality
+                  </h3>
+                  <p class="font-body text-body-sm text-on-dark-muted">
+                    Standard &amp; Executive corporate delegations, hotels, private cars &amp; bilingual coordinators.
+                  </p>
+                </div>
+              </a>
+
+              <a href="https://wa.me/998507813955" data-component-id="card-bento-desk" data-component-type="card" data-component-variant="action" class="bg-primary hover:bg-primary-hover text-on-primary rounded-lg border border-primary-deep p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change xl:flex-[0.5] text-center md:text-left">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">chat</span>
+                    <span class="material-symbols-outlined text-secondary-container text-[20px]" aria-hidden="true">call</span>
+                  </div>
+                  <span class="font-mono text-label-sm text-secondary-container uppercase">Direct Desk</span>
+                </div>
+                <div>
+                  <div class="font-mono text-headline-sm text-on-primary tabular-nums">
+                    +998 50 781 39 55
+                  </div>
+                  <div class="font-body text-body-sm text-on-primary/80">
+                    Direct Corridor Trade Desk
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Section 03: Shared Operational Process -->
+      <section id="process" class="bg-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+          <div class="max-w-3xl mx-auto md:mx-0 mb-8 lg:mb-section-sm text-center md:text-left">
+            <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums mb-gutter-sm">
+              03 / SHARED FOUNDATION
+            </span>
+            <h2 class="font-headline text-display-lg text-on-surface uppercase text-balance">
+              HOW EVERY INQUIRY MOVES FROM DESK TO EXECUTION.
+            </h2>
+          </div>
+
+          <!-- Hairline Progress Rail -->
+          <div class="hidden lg:grid grid-cols-4 gap-gutter-lg mb-gutter-md items-center" aria-hidden="true">
+            <div class="flex items-center"><span class="h-0.5 w-full bg-primary"></span></div>
+            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+            <div class="flex items-center"><span class="h-px w-full bg-outline"></span></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-primary-container/30 border border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full">
+              <span class="font-mono text-label-md text-primary uppercase tabular-nums">
+                01 / FIRST MESSAGE
+              </span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Immediate Triage</h3>
+                <p class="font-body text-body-md text-on-surface-muted">2-hr response during working hours &amp; 5-point routing.</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
+              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+                02 / QUICK SORTING
+              </span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Tailored Checklist</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Tailored checklist (specs, reports, dates, or marks).</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
+              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+                03 / SAFE SHARING
+              </span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">NDA &amp; Dossier Separation</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Public catalogs kept separate from dossiers, pricing &amp; passports.</p>
+              </div>
+            </article>
+
+            <article data-component-id="card-process" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline hover:border-primary rounded-lg p-5 xl:p-gutter-lg flex flex-col items-center md:items-start text-center md:text-left justify-between gap-8 lg:gap-gutter-xl h-full transition-colors duration-state-change">
+              <span class="font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+                04 / WRITTEN TERMS
+              </span>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-xs">Confirmed Milestones</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Transparent service fees confirmed before high-value introductions.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Section 04: FAQ Accordion -->
+      <section class="bg-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+
+          <!-- 2-Column FAQ Accordion -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-section-sm items-start">
+            <div class="lg:col-span-5 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md">
+              <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums">
+                04 / FREQUENTLY ASKED QUESTIONS
+              </span>
+              <h2 class="font-headline text-display-lg text-on-surface uppercase text-balance">
+                CLEAR ANSWERS BEFORE YOU COMMIT.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+                Need corridor-specific regulatory or commercial clarity? Our Tashkent and New Delhi desks respond within two working hours.
+              </p>
+              <div class="pt-gutter-xs w-full sm:w-auto">
+                <a href="#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change">
+                  <span>Message the Desk</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col border-t border-outline">
+                <details name="faq-cis" open class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Does Gateway of CIS hold unsold inventory or act as a broker?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">No. We maintain zero unsold stock. Every trade mandate is matched against verified Indian manufacturers and vetted CIS buyers under written FOB or CIF terms.</p>
+                  </div>
+                </details>
+
+                <details name="faq-cis" class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">How fast do you deliver trade quotes and medical opinions?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">Initial desk acknowledgment arrives within 2 working hours, and structured commercial quotes or specialist Delhi/NCR hospital opinions are delivered within 48 hours.</p>
+                  </div>
+                </details>
+
+                <details name="faq-cis" class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Which CIS markets are supported on the ground?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">Our primary operational hubs sit in Tashkent (Uzbekistan) and Bishkek (Kyrgyzstan), extending coordinated corridor support across neighboring CIS markets.</p>
+                  </div>
+                </details>
+
+                <details name="faq-cis" class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">Are MBBS admissions compliant with NMC and WDOMS guidelines?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">Yes. We exclusively place students into NMC and WDOMS-listed medical universities in Uzbekistan and Kyrgyzstan under a strict Zero Hidden Fees policy.</p>
+                  </div>
+                </details>
+
+                <details name="faq-cis" class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">How is confidential business documentation protected?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">Public product catalogs are kept strictly separate from dossiers, pricing sheets, and passport records, which are exchanged only after mutual NDA execution.</p>
+                  </div>
+                </details>
+
+                <details name="faq-cis" class="group border-b border-outline">
+                  <summary class="flex items-center justify-between gap-gutter-md py-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span class="flex-1 text-center md:text-left font-headline text-headline-sm text-on-surface">What is included in corporate delegation and hospitality packages?</span>
+                    <span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-accordion-toggle group-open:rotate-45 shrink-0" aria-hidden="true">add</span>
+                  </summary>
+                  <div class="pb-gutter-md md:pr-gutter-xl text-center md:text-left">
+                    <p class="font-body text-body-md text-on-surface-muted">Standard and Executive packages cover business hotel bookings, private airport and city transfers, pre-scheduled B2B meetings, and dedicated bilingual coordinators.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Deep Emerald Corporate Inquiry Band -->
+      <section id="inquiry" class="bg-primary text-on-primary py-12 md:py-16 lg:py-20 xl:py-section-lg scroll-mt-20">
+        <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-section-sm items-center">
+            <div class="lg:col-span-6 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-lg">
+              <span class="inline-block font-mono text-label-md text-secondary-container uppercase tabular-nums">
+                04 / CONTACT DESK
+              </span>
+              <h2 class="font-headline text-display-lg text-on-primary uppercase text-balance">
+                YOUR CIS EXPANSION STARTS WITH A CONVERSATION.
+              </h2>
+              <p class="font-body text-body-md text-on-primary/85 max-w-lg text-pretty">
+                Send your requirement directly to our Tashkent and New Delhi coordinators. Receive a clear checklist and written next steps.
+              </p>
+
+              <ul class="flex flex-col items-center md:items-start gap-gutter-md pt-gutter-sm">
+                <li class="flex items-center justify-center md:justify-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-primary">Zero Unsold Stock</span>
+                </li>
+                <li class="flex items-center justify-center md:justify-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-primary">Verified Local Partners</span>
+                </li>
+                <li class="flex items-center justify-center md:justify-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-primary">Direct WhatsApp &amp; Email Desk</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="bg-surface text-on-surface rounded-lg p-5 sm:p-gutter-lg lg:p-gutter-xl border border-outline">
+                <form id="cis-inquiry-form" class="flex flex-col gap-gutter-md">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                      <span class="mobile-center-label font-body text-label-md text-on-surface">Full Name</span>
+                      <input id="inquiry-name" type="text" required placeholder="Rajesh Sharma" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                    </label>
+
+                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                      <span class="mobile-center-label font-body text-label-md text-on-surface">Company</span>
+                      <input id="inquiry-company" type="text" required placeholder="Bharat Agro Exports" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                    <label class="flex flex-col gap-gutter-xs">
+                      <span class="mobile-center-label font-body text-label-md text-on-surface">Vertical</span>
+                      <select id="inquiry-vertical" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        <option value="Business & Market Entry">Business &amp; Market Entry</option>
+                        <option value="Trade & Supply Chains">Trade &amp; Supply Chains</option>
+                        <option value="Pharma & Healthcare">Pharma &amp; Healthcare</option>
+                        <option value="Tourism & Hospitality">Tourism &amp; Hospitality</option>
+                        <option value="Education & Training">Education &amp; Training</option>
+                      </select>
+                    </label>
+
+                    <label class="flex flex-col gap-gutter-xs">
+                      <span class="mobile-center-label font-body text-label-md text-on-surface">Corridor</span>
+                      <select id="inquiry-corridor" class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                        <option value="India to Uzbekistan">India → Uzbekistan</option>
+                        <option value="India to Kyrgyzstan">India → Kyrgyzstan</option>
+                        <option value="CIS to India">CIS → India</option>
+                        <option value="Wider CIS Corridor">Wider CIS Corridor</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="mobile-center-label font-body text-label-md text-on-surface">Requirement</span>
+                    <textarea id="inquiry-requirement" rows="3" required placeholder="Briefly describe product HS code, market entry scope, or delegation dates..." class="w-full rounded bg-surface border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
+                  </label>
+
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-3 rounded font-body text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                    <span>Submit Inquiry</span>
+                  </button>
+
+                  <p id="inquiry-feedback" hidden class="font-body text-body-sm text-success bg-primary-container px-gutter-md py-gutter-sm rounded border border-outline text-center md:text-left">
+                    Inquiry logged for the Tashkent operational desk. Expect a reply within 2 working hours.
+                  </p>
+                </form>
+              </div>
+            </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Executive Corporate Footer -->
+    <footer class="bg-surface-dark text-on-surface-dark pt-12 lg:pt-section-md border-t border-outline-dark overflow-hidden">
+      <div class="max-w-[1312px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-page-x">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-gutter-xl pb-10 lg:pb-section-sm border-b border-outline-dark">
+
+          <!-- Brand & Operational Hubs Column -->
+          <div class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md">
+            <div class="inline-flex bg-surface rounded px-gutter-md py-gutter-sm w-fit">
+              <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-10 w-auto object-contain">
+            </div>
+            <p class="font-body text-body-sm text-on-dark-muted max-w-xs">
+              Cross-border business, trade, healthcare, and education bridge connecting India with Uzbekistan, Kyrgyzstan, and the wider CIS corridor.
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Tashkent</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Bishkek</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">New Delhi</span>
+            </div>
+          </div>
+
+          <!-- Verticals Column -->
+          <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Verticals</span>
+            <a href="#inquiry" data-select-vertical="Business & Market Entry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Market Entry</a>
+            <a href="#inquiry" data-select-vertical="Trade & Supply Chains" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Trade &amp; Supply</a>
+            <a href="pharma-healthcare.html" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Pharma &amp; Health</a>
+            <a href="#inquiry" data-select-vertical="Education & Training" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">MBBS &amp; Travel</a>
+          </div>
+
+          <!-- Product Shelf Column -->
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Product Shelf</span>
+            <a href="product-shelf.html?category=pharma" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">WHO-GMP Generics</a>
+            <a href="product-shelf.html?category=nutra" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Nutraceuticals &amp; Protein</a>
+            <a href="product-shelf.html?category=spices" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Spices, Tea &amp; FMCG</a>
+            <a href="#process" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">4-Step Execution Track</a>
+          </div>
+
+          <!-- Direct Desk Column -->
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+            <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Direct Desk</span>
+            <a href="https://wa.me/998507813955" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">chat</span>
+              <span>+998 50 781 39 55</span>
+            </a>
+            <a href="tel:+919311859133" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">call</span>
+              <span>+91 93118 59133</span>
+            </a>
+            <a href="mailto:info@gatewayofcis.com" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">mail</span>
+              <span>info@gatewayofcis.com</span>
+            </a>
+            <div class="pt-gutter-xs">
+              <a href="#inquiry" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors duration-state-change">
+                <span>Submit Inquiry</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-gutter-lg flex flex-col md:flex-row items-center md:items-center justify-between gap-gutter-md text-center md:text-left">
+          <p class="font-body text-body-sm text-on-dark-muted">
+            © 2026 Gateway of CIS (gatewayofcis.com). Verified B2B trade, WHO-GMP regulatory, and NMC/WDOMS-aligned advisory.
+          </p>
+          <span class="font-mono text-body-sm text-secondary tabular-nums">
+            2-Hr Desk Response · Zero Unsold Stock
+          </span>
+        </div>
+      </div>
+
+      <!-- Subtle Oversized Tonal Architectural Wordmark -->
+      <div class="border-t border-outline-dark/80 pt-gutter-lg pb-gutter-xs select-none pointer-events-none" aria-hidden="true">
+        <div class="max-w-[1440px] mx-auto px-gutter-md">
+          <div class="footer-wordmark font-headline font-extrabold uppercase text-center text-on-surface-dark/[0.14]">
+            GATEWAY OF CIS
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
