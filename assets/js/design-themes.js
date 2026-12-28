@@ -146,7 +146,7 @@
         indexCol.className = 'lg:col-span-7 flex flex-col';
 
         var previewCol = document.createElement('div');
-        previewCol.className = 'lg:col-span-5 flex flex-col gap-6';
+        previewCol.className = 'lg:col-span-5 ed-dispatch-card border border-outline bg-surface p-5 flex flex-col gap-5';
 
         var previewFrame = document.createElement('div');
         previewFrame.className = 'relative aspect-[16/10] w-full overflow-hidden border border-outline bg-surface-dark';
@@ -247,15 +247,30 @@
         bentoGrid.parentNode.insertBefore(spreadEl, bentoGrid.nextSibling);
       }
 
-      /* B. Masked Upward Headline Reveals + Calm Image Scale-Settle (Once via IntersectionObserver) */
+      /* B. Masked Upward Headline Reveals + Calm Image Scale-Settle (Fast & Reload-Safe) */
       var headlines = Array.prototype.slice.call(document.querySelectorAll('main section:not(:first-child) h2'));
       var images = Array.prototype.slice.call(document.querySelectorAll('main section img:not(.product-cutout-figure img)'));
+      var safetyTimer = null;
 
       if (!reduced && 'IntersectionObserver' in window) {
         root.classList.add('ed-motion-ready');
 
         headlines.forEach(function (h) { h.classList.add('ed-headline-reveal'); });
         images.forEach(function (img) { img.classList.add('ed-image-settle'); });
+
+        function revealEditorialInView() {
+          var vh = window.innerHeight || 900;
+          headlines.forEach(function (h) {
+            if (!h.classList.contains('is-ed-revealed') && h.getBoundingClientRect().top <= vh * 1.15) {
+              h.classList.add('is-ed-revealed');
+            }
+          });
+          images.forEach(function (img) {
+            if (!img.classList.contains('is-ed-settled') && img.getBoundingClientRect().top <= vh * 1.15) {
+              img.classList.add('is-ed-settled');
+            }
+          });
+        }
 
         var revealObs = ctx.registerObserver(new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -268,26 +283,34 @@
             }
             revealObs.unobserve(entry.target);
           });
-        }, { threshold: 0.12 }));
+        }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }));
 
         var vh = window.innerHeight || 900;
         headlines.forEach(function (h) {
-          if (h.getBoundingClientRect().top <= vh * 0.92) {
+          if (h.getBoundingClientRect().top <= vh * 1.15) {
             h.classList.add('is-ed-revealed');
           } else {
             revealObs.observe(h);
           }
         });
         images.forEach(function (img) {
-          if (img.getBoundingClientRect().top <= vh * 0.95) {
+          if (img.getBoundingClientRect().top <= vh * 1.15) {
             img.classList.add('is-ed-settled');
           } else {
             revealObs.observe(img);
           }
         });
+
+        ctx.registerListener(window, 'scroll', revealEditorialInView, { passive: true });
+        ctx.registerListener(window, 'pageshow', revealEditorialInView);
+        safetyTimer = setTimeout(function () {
+          headlines.forEach(function (h) { h.classList.add('is-ed-revealed'); });
+          images.forEach(function (img) { img.classList.add('is-ed-settled'); });
+        }, 700);
       }
 
       ctx.onCleanup(function () {
+        if (safetyTimer) clearTimeout(safetyTimer);
         root.classList.remove('ed-motion-ready');
         if (bentoGrid) bentoGrid.hidden = false;
         if (spreadEl && spreadEl.parentNode) spreadEl.parentNode.removeChild(spreadEl);
@@ -486,21 +509,23 @@
         tickerEl.setAttribute('role', 'region');
         tickerEl.setAttribute('aria-label', 'India-CIS Operational Corridor Highlights');
         tickerEl.innerHTML =
-          '<div class="kinetic-ticker-track">' + segmentHtml + segmentHtml + '</div>';
+          '<div class="kinetic-ticker-scroll"><div class="kinetic-ticker-track">' + segmentHtml + segmentHtml + segmentHtml + segmentHtml + '</div></div>';
         heroSection.parentNode.insertBefore(tickerEl, heroSection.nextSibling);
       }
 
-      /* B. Full-Width Numbered Vertical Bands (01-05) replacing Bento Grid */
+      var tickerScrollEl = tickerEl ? tickerEl.querySelector('.kinetic-ticker-scroll') : null;
+
+      /* B. Full-Width Numbered Vertical Bands (01-05) with Full-Bleed Bar Photo Fill on Hover */
       var verticalsSection = document.getElementById('verticals');
       var bentoGrid = verticalsSection ? verticalsSection.querySelector('.xl\\:grid-cols-4') : null;
       var bandsWrap = null;
       if (verticalsSection && bentoGrid) {
         var bandsData = [
-          { num: '01', tag: 'B2B SOURCING', name: 'Trade & Supply Chains', desc: 'Verified Indian FMCG & industrial sourcing with FOB/CIF freight & 48-hr landed-cost quotes.', href: 'product-shelf.html' },
-          { num: '02', tag: 'ADVISORY', name: 'Business & Market Entry', desc: 'Market discovery, 3 to 5 vetted local partner shortlists & guided Tashkent/Bishkek entry.', href: '#inquiry', vertical: 'Business & Market Entry' },
-          { num: '03', tag: 'DUAL-TRACK DESK', name: 'Pharma & Healthcare', desc: 'WHO-GMP registration & CIS distributor matching + CIS-to-India medical tourism.', href: 'pharma-healthcare.html' },
-          { num: '04', tag: 'EDUCATION', name: 'Education & Training', desc: 'NMC & WDOMS-verified MBBS admissions in Uzbekistan & Kyrgyzstan with Zero Hidden Fees.', href: '#inquiry', vertical: 'Education & Training' },
-          { num: '05', tag: 'DELEGATIONS', name: 'Tourism & Hospitality', desc: 'Executive corporate delegations, hotels, private cars & bilingual coordinators.', href: '#inquiry', vertical: 'Tourism & Hospitality' }
+          { num: '01', tag: 'B2B SOURCING', name: 'Trade & Supply Chains', desc: 'Verified Indian FMCG & industrial sourcing with FOB/CIF freight & 48-hr landed-cost quotes.', href: 'product-shelf.html', img: 'assets/images/home/vertical-trade-logistics.webp' },
+          { num: '02', tag: 'ADVISORY', name: 'Business & Market Entry', desc: 'Market discovery, 3 to 5 vetted local partner shortlists & guided Tashkent/Bishkek entry.', href: '#inquiry', vertical: 'Business & Market Entry', img: 'assets/images/home/vertical-market-entry.webp' },
+          { num: '03', tag: 'DUAL-TRACK DESK', name: 'Pharma & Healthcare', desc: 'WHO-GMP registration & CIS distributor matching + CIS-to-India medical tourism.', href: 'pharma-healthcare.html', img: 'assets/images/home/vertical-pharma-cleanroom.webp' },
+          { num: '04', tag: 'EDUCATION', name: 'Education & Training', desc: 'NMC & WDOMS-verified MBBS admissions in Uzbekistan & Kyrgyzstan with Zero Hidden Fees.', href: '#inquiry', vertical: 'Education & Training', img: 'assets/images/home/vertical-education-campus.webp' },
+          { num: '05', tag: 'DELEGATIONS', name: 'Tourism & Hospitality', desc: 'Executive corporate delegations, hotels, private cars & bilingual coordinators.', href: '#inquiry', vertical: 'Tourism & Hospitality', img: 'assets/images/home/vertical-tourism-delegation.webp' }
         ];
 
         bentoGrid.hidden = true;
@@ -513,6 +538,17 @@
           row.href = item.href;
           row.className = 'kinetic-band-row group text-left';
           if (item.vertical) row.setAttribute('data-select-vertical', item.vertical);
+
+          var bgWrap = document.createElement('span');
+          bgWrap.className = 'kinetic-band-bg';
+          bgWrap.setAttribute('aria-hidden', 'true');
+          var bgImg = document.createElement('img');
+          bgImg.src = item.img;
+          bgImg.alt = '';
+          bgImg.loading = 'lazy';
+          bgImg.decoding = 'async';
+          bgWrap.appendChild(bgImg);
+          row.appendChild(bgWrap);
 
           var numSpan = document.createElement('span');
           numSpan.className = 'font-mono text-label-md text-secondary-muted tabular-nums font-semibold';
@@ -591,14 +627,19 @@
         });
       }
 
-      /* D. Scroll-Linked Transform-Only Scale/Shift Settle on Section Headings via rAF */
+      /* D. Scroll-Linked Marquee Motion + Heading Settle via rAF */
       var scrollHeadings = Array.prototype.slice.call(document.querySelectorAll('main section:not(:first-child) h2'));
-      if (!reduced && scrollHeadings.length) {
+      if (!reduced && (scrollHeadings.length || tickerScrollEl)) {
         scrollHeadings.forEach(function (h) { h.classList.add('kinetic-scroll-heading'); });
 
         var headingTicking = false;
         function updateHeadings() {
           headingTicking = false;
+          var sy = window.scrollY || document.documentElement.scrollTop || 0;
+          if (tickerScrollEl) {
+            var shiftPx = (sy * 0.24) % 420;
+            tickerScrollEl.style.transform = 'translate3d(' + (-shiftPx).toFixed(1) + 'px, 0, 0)';
+          }
           var vh = window.innerHeight || 900;
           scrollHeadings.forEach(function (h) {
             var rect = h.getBoundingClientRect();

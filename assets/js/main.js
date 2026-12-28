@@ -950,7 +950,7 @@
       revealTargets.forEach(function (el) {
         if (el.classList.contains('is-revealed')) return;
         var rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 0.96) {
+        if (rect.top <= vh * 1.15) {
           el.classList.add('is-revealed');
         }
       });
@@ -963,21 +963,33 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px 40px 0px' });
+    }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
 
     var vhInit = window.innerHeight || 900;
     revealTargets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top <= vhInit * 0.96) {
+      if (rect.top <= vhInit * 1.15) {
         el.classList.add('is-revealed');
       } else {
         observer.observe(el);
       }
     });
 
-    window.addEventListener('hashchange', function () {
-      setTimeout(revealVisibleTargets, 120);
+    window.addEventListener('scroll', revealVisibleTargets, { passive: true });
+    window.addEventListener('load', revealVisibleTargets);
+    window.addEventListener('pageshow', revealVisibleTargets);
+    document.addEventListener('cis:design-changed', function () {
+      requestAnimationFrame(revealVisibleTargets);
     });
+    window.addEventListener('hashchange', function () {
+      setTimeout(revealVisibleTargets, 80);
+    });
+    setTimeout(revealVisibleTargets, 400);
+    setTimeout(function () {
+      revealTargets.forEach(function (el) {
+        el.classList.add('is-revealed');
+      });
+    }, 1400);
   }
 
   /* 9. Count-Up Number Animation (Triggers 0 -> Target only once tile enters view) */

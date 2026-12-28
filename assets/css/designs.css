@@ -292,27 +292,38 @@ html[data-design="editorial"][data-mode="light"] {
 }
 
 html[data-design="editorial"][data-mode="dark"] {
-  --c-surface: 23 21 19;                   /* Warm Ink Charcoal #171513 */
-  --c-surface-alt: 32 29 26;               /* Warm Charcoal Band #201D1A */
-  --c-on-surface: 242 236 224;             /* Archival Cream Ink #F2ECE0 */
-  --c-on-surface-muted: 180 170 156;
-  --c-outline: 56 50 45;                   /* Warm Hairline Rule */
+  --c-surface: 22 20 18;                   /* Warm Ink Charcoal #161412 */
+  --c-surface-alt: 31 28 25;               /* Warm Charcoal Band #1F1C19 */
+  --c-on-surface: 244 239 229;             /* High-Contrast Archival Cream */
+  --c-on-surface-muted: 196 188 176;       /* Crisp AA Warm Ink Muted */
+  --c-outline: 62 56 50;                   /* Warm Hairline Rule */
 
-  --c-primary: 156 180 180;                /* Mist Teal Accent on Dark */
-  --c-on-primary: 23 21 19;
-  --c-primary-hover: 178 202 202;
-  --c-primary-deep: 14 26 26;
-  --c-primary-accent-dark: 204 168 96;     /* Logo Brass Accent */
-  --c-primary-border-dark: 142 114 68;
-  --c-primary-container: 42 38 33;
-  --c-on-primary-container: 242 236 224;
+  --c-primary: 22 78 78;                   /* Rich Deep Editorial Teal Button Fill */
+  --c-on-primary: 248 244 235;             /* Crisp Warm Cream on Deep Teal */
+  --c-primary-hover: 30 98 98;
+  --c-primary-deep: 12 48 48;
+  --c-primary-accent-dark: 174 206 202;    /* Crisp Mist Teal for Dark Links & Eyebrows */
+  --c-primary-border-dark: 162 132 76;
+  --c-primary-container: 36 46 44;
+  --c-on-primary-container: 228 238 234;
 
-  --c-secondary: 204 168 96;
-  --c-secondary-muted: 204 168 96;
+  --c-secondary: 212 174 102;
+  --c-secondary-muted: 212 174 102;
+  --c-secondary-container: 58 46 28;
+  --c-on-secondary-container: 244 226 186;
 
-  --c-surface-dark: 18 16 14;
-  --c-surface-dark-elevated: 28 25 22;
-  --c-outline-dark: 52 46 41;
+  --c-surface-dark: 17 15 13;
+  --c-surface-dark-elevated: 27 24 21;
+  --c-outline-dark: 56 50 44;
+}
+
+html[data-design="editorial"][data-mode="dark"] .bg-primary .text-secondary-container,
+html[data-design="editorial"][data-mode="dark"] .bg-primary .text-secondary-container\/90 {
+  color: rgb(246 226 182) !important;
+}
+
+html[data-design="editorial"][data-mode="dark"] .bg-primary .text-on-surface {
+  color: rgb(var(--c-on-surface)) !important;
 }
 
 /* Archival Typography: Authoritative Upright Optical Serif + Tracked Monospace */
@@ -382,36 +393,69 @@ html[data-design="editorial"] .ed-index-row {
   grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 14px;
-  padding: 20px 4px;
+  padding: 20px 14px;
   border-top: 1px solid rgb(var(--c-outline));
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  border-left: 3px solid transparent;
+  transition: background-color 200ms ease, border-left-color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-design="editorial"] .ed-index-row:last-child {
   border-bottom: 1px solid rgb(var(--c-outline));
 }
 
-html[data-design="editorial"] .ed-index-row::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background-color: rgb(var(--c-on-surface));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 html[data-design="editorial"] .ed-index-row:hover,
 html[data-design="editorial"] .ed-index-row.is-ed-active {
-  transform: translateX(4px);
+  background-color: rgb(var(--c-surface));
+  border-left-color: rgb(var(--c-primary));
+  transform: translateX(3px);
 }
 
-html[data-design="editorial"] .ed-index-row:hover::after,
-html[data-design="editorial"] .ed-index-row.is-ed-active::after {
-  transform: scaleX(1);
+html[data-design="editorial"][data-mode="dark"] .ed-index-row:hover,
+html[data-design="editorial"][data-mode="dark"] .ed-index-row.is-ed-active {
+  background-color: rgb(var(--c-surface-alt));
+  border-left-color: rgb(var(--c-secondary));
+}
+
+html[data-design="editorial"] .ed-dispatch-card {
+  border-radius: 2px;
+}
+
+/* Editorial FAQ & Dual-Track Spread Signature */
+html[data-design="editorial"] #faq-accordion details[data-faq-item] summary {
+  padding: 18px 12px;
+}
+
+html[data-design="editorial"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 0 12px 18px;
+}
+
+html[data-design="editorial"] .dual-track-centerpiece > div {
+  border-radius: 2px !important;
+}
+
+html[data-design="editorial"] .dual-track-centerpiece > div > div {
+  border-radius: 0 !important;
+}
+
+html[data-design="editorial"] .dual-orbit-ring {
+  opacity: 0.4;
+}
+
+html[data-design="editorial"] [data-component-id^="card-focus"] {
+  border-radius: 2px !important;
+}
+
+html[data-design="editorial"] #track-b > .w-full.rounded-lg {
+  background: transparent !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[data-design="editorial"] footer {
+  border-top: 1px solid rgb(var(--c-secondary) / 0.55);
 }
 
 html[data-design="editorial"] .ed-preview-img {
@@ -462,12 +506,12 @@ html[data-design="editorial"] .quote-trigger:hover {
   color: rgb(var(--c-surface)) !important;
 }
 
-/* Editorial Micro-Interactions: Masked Headline Reveal & Calm Image Scale-Settle (1.04 -> 1) */
+/* Editorial Micro-Interactions: Fast Masked Headline Reveal & Calm Image Scale-Settle */
 html[data-design="editorial"].ed-motion-ready .ed-headline-reveal {
   clip-path: inset(0 0 100% 0);
-  transform: translateY(14px);
+  transform: translateY(8px);
   opacity: 0;
-  transition: clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+  transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
   will-change: clip-path, transform, opacity;
 }
 
@@ -891,6 +935,37 @@ html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div {
   }
 }
 
+/* Liquid Glass: Dual-Track Halo Ring, Frosted Cards & Obsidian Glass Footer */
+html[data-design="glass"] .dual-track-centerpiece > div {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.25) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 18px 40px -16px rgba(0, 0, 0, 0.22);
+}
+
+html[data-design="glass"][data-mode="dark"] .dual-track-centerpiece > div {
+  background: linear-gradient(145deg, rgba(28, 46, 46, 0.66) 0%, rgba(14, 24, 24, 0.44) 100%) !important;
+  border-color: rgba(216, 228, 228, 0.22) !important;
+}
+
+html[data-design="glass"] #track-b > .w-full.rounded-lg {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-design="glass"][data-mode="dark"] #track-b > .w-full.rounded-lg {
+  background: linear-gradient(145deg, rgba(24, 40, 40, 0.62) 0%, rgba(14, 24, 24, 0.44) 100%) !important;
+  border-color: rgba(216, 228, 228, 0.2) !important;
+}
+
+html[data-design="glass"] footer {
+  background-color: rgba(10, 17, 17, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 /* Mobile (< 768px): Auto-degrade heavy card blur to crisp opaque-translucent surfaces for 60fps scroll */
 @media (max-width: 767.98px) {
   html[data-design="glass"] header,
@@ -1192,6 +1267,23 @@ html[data-design="tactile"] .product-card .quote-trigger:hover {
   background: linear-gradient(180deg, rgb(var(--c-primary-hover)) 0%, rgb(var(--c-primary)) 100%);
   border-color: rgb(var(--c-primary-deep));
   color: rgb(var(--c-on-primary));
+}
+
+/* Tactile Dual-Track Bezel, LCD Metric Plate & Anodized Chassis Footer */
+html[data-design="tactile"] .dual-track-centerpiece > div {
+  background: var(--tactile-panel-grad) !important;
+  border-color: rgb(var(--c-outline)) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.16), 0 12px 26px -10px rgba(0, 0, 0, 0.24);
+}
+
+html[data-design="tactile"] #track-b > .w-full.rounded-lg {
+  background: var(--tactile-panel-grad) !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+  box-shadow: inset 0 1px 0 var(--tactile-top-edge), 0 8px 18px -8px rgba(0, 0, 0, 0.2);
+}
+
+html[data-design="tactile"] footer {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06);
 }
 
 html[data-design="tactile"] [data-component-type="card"]:hover .tactile-led,
@@ -1498,15 +1590,15 @@ html[data-design="kinetic"] .kinetic-ticker-strip {
   user-select: none;
 }
 
+html[data-design="kinetic"] .kinetic-ticker-scroll {
+  will-change: transform;
+}
+
 html[data-design="kinetic"] .kinetic-ticker-track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: kineticTickerScroll 26s linear infinite;
-}
-
-html[data-design="kinetic"] .kinetic-ticker-strip:hover .kinetic-ticker-track {
-  animation-play-state: paused;
+  animation: kineticTickerScroll 32s linear infinite;
 }
 
 html[data-design="kinetic"] .kinetic-ticker-item {
@@ -1519,23 +1611,94 @@ html[data-design="kinetic"] .kinetic-ticker-item {
   white-space: nowrap;
 }
 
-/* Full-Width Numbered Vertical Bands (01-05) */
+/* Full-Width Numbered Vertical Bands (01-05) + Full-Bleed Documentary Photo Fill on Hover */
 html[data-design="kinetic"] .kinetic-bands-wrap {
   border-top: 1px solid rgb(var(--c-outline));
 }
 
 html[data-design="kinetic"] .kinetic-band-row {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  padding: 24px 12px;
+  padding: 26px 18px;
   border-bottom: 1px solid rgb(var(--c-outline));
-  transition: background-color 200ms ease, border-color 200ms ease;
+  transition: border-color 240ms ease;
 }
 
-html[data-design="kinetic"] .kinetic-band-row:hover {
-  background-color: rgb(var(--c-primary-container) / 0.45);
+html[data-design="kinetic"] .kinetic-band-row > *:not(.kinetic-band-bg) {
+  position: relative;
+  z-index: 2;
+  transition: color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-design="kinetic"] .kinetic-band-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+html[data-design="kinetic"] .kinetic-band-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 14, 14, 0.84) 0%, rgba(10, 14, 14, 0.68) 55%, rgba(12, 60, 60, 0.72) 100%);
+}
+
+html[data-design="kinetic"] .kinetic-band-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-design="kinetic"] .kinetic-band-row:hover .kinetic-band-bg,
+html[data-design="kinetic"] .kinetic-band-row:focus-visible .kinetic-band-bg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html[data-design="kinetic"] .kinetic-band-row:hover .kinetic-band-title,
+html[data-design="kinetic"] .kinetic-band-row:hover p,
+html[data-design="kinetic"] .kinetic-band-row:hover .material-symbols-outlined,
+html[data-design="kinetic"] .kinetic-band-row:focus-visible .kinetic-band-title,
+html[data-design="kinetic"] .kinetic-band-row:focus-visible p,
+html[data-design="kinetic"] .kinetic-band-row:focus-visible .material-symbols-outlined {
+  color: #F7F8F7 !important;
+}
+
+html[data-design="kinetic"] .kinetic-band-row:hover > span:first-of-type:not(.kinetic-band-bg),
+html[data-design="kinetic"] .kinetic-band-row:hover span.text-secondary-muted {
+  color: #CCA860 !important;
+}
+
+/* Kinetic FAQ, Dual-Track Architectural Block & Footer Signature */
+html[data-design="kinetic"] #faq-accordion details[data-faq-item] summary {
+  padding: 18px 10px;
+}
+
+html[data-design="kinetic"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 0 10px 18px;
+}
+
+html[data-design="kinetic"] #track-b > .w-full.rounded-lg {
+  border-radius: 2px !important;
+  border: 2px solid rgb(var(--c-on-surface)) !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+html[data-design="kinetic"] #track-b > .w-full.rounded-lg:hover {
+  background-color: rgb(var(--c-on-surface)) !important;
+  color: rgb(var(--c-surface)) !important;
+}
+
+html[data-design="kinetic"] #track-b > .w-full.rounded-lg:hover > span {
+  color: rgb(var(--c-surface)) !important;
 }
 
 html[data-design="kinetic"] .kinetic-band-title {
@@ -1898,6 +2061,43 @@ html[data-design="noir"] .stat-tile:hover::after {
   transform: scale(1);
 }
 
+/* Noir FAQ Modules, Dual-Track Telemetry HUD & Grid Footer */
+html[data-design="noir"] #faq-accordion {
+  border-top: none !important;
+  gap: 8px;
+}
+
+html[data-design="noir"] #faq-accordion details[data-faq-item] {
+  border: 1px solid rgb(var(--c-outline));
+  border-radius: 2px;
+  background-color: rgb(var(--c-surface));
+}
+
+html[data-design="noir"] #faq-accordion details[data-faq-item][open] {
+  border-left: 3px solid rgb(var(--c-secondary));
+}
+
+html[data-design="noir"] #faq-accordion details[data-faq-item] summary {
+  padding: 16px 18px;
+}
+
+html[data-design="noir"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 0 18px 16px;
+}
+
+html[data-design="noir"] #track-b > .w-full.rounded-lg {
+  border-radius: 2px !important;
+  border-left: 3px solid rgb(var(--c-secondary)) !important;
+}
+
+html[data-design="noir"] [data-component-id^="card-focus"] {
+  border-radius: 2px !important;
+}
+
+html[data-design="noir"] footer {
+  border-top: 1px solid rgb(var(--c-secondary) / 0.45);
+}
+
 /* Crisp 180ms Technical Snap Transitions on Modals & Dropdowns (Zero Blur) */
 html[data-design="noir"] #rfq-modal-backdrop,
 html[data-design="noir"] #rfq-modal-backdrop > div,
@@ -2168,6 +2368,70 @@ html[data-design="brutal"] .product-card .grid.grid-cols-2 > div.border-r {
   }
 }
 
+/* Neo-Brutalist FAQ Cards, Dual-Track Hub Signature & Heavy Rule Footer */
+html[data-design="brutal"] #faq-accordion {
+  border-top: none !important;
+  gap: 12px;
+  overflow: visible;
+}
+
+html[data-design="brutal"] #faq-accordion details[data-faq-item] {
+  background-color: rgb(var(--c-surface));
+  overflow: hidden;
+}
+
+html[data-design="brutal"] #faq-accordion details[data-faq-item][open] summary {
+  background-color: rgb(var(--c-primary-container));
+  color: rgb(var(--c-on-primary-container));
+}
+
+html[data-design="brutal"] #faq-accordion details[data-faq-item] summary {
+  padding: 16px 20px !important;
+}
+
+html[data-design="brutal"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 14px 20px 18px !important;
+  border-top: 2px solid rgb(var(--c-outline));
+}
+
+html[data-design="brutal"] .dual-track-centerpiece > div {
+  border: 2px solid rgb(var(--c-outline)) !important;
+  box-shadow: 5px 5px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] .dual-track-centerpiece + div {
+  border-radius: 0 !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+  background-color: rgb(var(--c-secondary)) !important;
+  color: rgb(var(--c-on-secondary)) !important;
+  box-shadow: 3px 3px 0 0 rgb(var(--brutal-shadow));
+}
+
+html[data-design="brutal"] #track-b > .w-full.rounded-lg,
+html[data-design="brutal"] #track-a > div:first-child,
+html[data-design="brutal"] #track-b > div:first-child {
+  border-radius: 0 !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+  box-shadow: 4px 4px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] main section .rounded-2xl,
+html[data-design="brutal"] [data-component-id^="card-focus"] {
+  border-radius: 2px !important;
+  border: 2px solid rgb(var(--c-outline)) !important;
+  box-shadow: 5px 5px 0 0 rgb(var(--brutal-shadow)) !important;
+}
+
+html[data-design="brutal"] footer {
+  border-top: 3px solid rgb(var(--c-secondary)) !important;
+}
+
+html[data-design="brutal"] footer .footer-hub-pill {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  box-shadow: 3px 3px 0 0 rgb(var(--c-secondary));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-design="brutal"] [data-component-type="card"],
   html[data-design="brutal"] .product-card,
@@ -2313,6 +2577,42 @@ html[data-design="organic"] .direct-desk-card {
 html[data-design="organic"] details[data-faq-item],
 html[data-design="organic"] #rfq-modal-backdrop > div {
   border-radius: 22px !important;
+}
+
+html[data-design="organic"] #faq-accordion {
+  border-top: none !important;
+  gap: 10px;
+}
+
+html[data-design="organic"] #faq-accordion details[data-faq-item] {
+  border: 1px solid rgb(var(--c-outline));
+  background-color: rgb(var(--c-surface));
+  overflow: hidden;
+}
+
+html[data-design="organic"] #faq-accordion details[data-faq-item] summary {
+  padding: 16px 20px;
+}
+
+html[data-design="organic"] #faq-accordion details[data-faq-item] .faq-content > div {
+  padding: 0 20px 18px;
+}
+
+html[data-design="organic"] .dual-track-centerpiece > div {
+  box-shadow: 0 0 0 12px rgba(0, 0, 0, 0.045), 0 16px 36px -18px rgba(0, 0, 0, 0.18);
+}
+
+html[data-design="organic"][data-mode="dark"] .dual-track-centerpiece > div {
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.055), 0 16px 36px -18px rgba(0, 0, 0, 0.48);
+}
+
+html[data-design="organic"] #track-b > .w-full.rounded-lg,
+html[data-design="organic"] [data-component-id^="card-focus"] {
+  border-radius: 24px !important;
+}
+
+html[data-design="organic"] footer {
+  border-top: 1px solid rgb(var(--c-outline-dark));
 }
 
 html[data-design="organic"] .product-stage {
