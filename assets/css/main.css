@@ -505,7 +505,7 @@ html.dark .process-card.is-touched {
 /* Fluid footer architectural wordmark + vibrant hover polish */
 .site-footer {
   position: relative;
-  background-color: rgba(16, 18, 22, 0.94);
+  background-color: #121418;
 }
 
 .footer-top-accent {
