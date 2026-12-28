@@ -274,14 +274,258 @@ html[data-design="bento"][data-mode="dark"] .bento-rail-progress {
   }
 }
 
-/* 2. Expressive Editorial */
+/* 2. Expressive Editorial (Monocle / FT Weekend / Swiss Print) */
 html[data-design="editorial"] {
   --font-display: var(--font-newsreader);
   --font-body: var(--font-plex);
   --font-mono: var(--font-ibm-mono);
+  --r-sm: 0px;
+  --r-default: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 4px;
 }
-html[data-design="editorial"][data-mode="light"] { /* Editorial Light placeholder */ }
-html[data-design="editorial"][data-mode="dark"] { /* Editorial Dark placeholder */ }
+
+html[data-design="editorial"][data-mode="light"] {
+  --c-surface: 249 245 236;                /* Warm Archival Paper #F9F5EC */
+  --c-surface-alt: 241 236 225;            /* Warm Linen Band #F1ECE1 */
+  --c-on-surface: 27 25 23;                /* Editorial Ink #1B1917 */
+  --c-on-surface-muted: 92 84 76;          /* Warm Taupe Charcoal */
+  --c-outline: 214 206 192;                /* 1px Fine Print Rule */
+
+  --c-primary: 12 60 60;                   /* Restrained Logo Deep Teal */
+  --c-on-primary: 252 249 242;
+  --c-primary-hover: 20 82 82;
+  --c-primary-deep: 7 43 43;
+  --c-primary-container: 232 238 232;
+  --c-on-primary-container: 12 60 60;
+
+  --c-secondary: 180 132 60;               /* Sampled Brass Rule */
+  --c-secondary-muted: 136 94 32;
+  --c-secondary-container: 243 233 214;
+  --c-on-secondary-container: 64 42 12;
+
+  --c-surface-dark: 27 24 22;
+  --c-surface-dark-elevated: 37 33 30;
+  --c-on-dark-muted: 194 184 172;
+  --c-outline-dark: 64 57 52;
+}
+
+html[data-design="editorial"][data-mode="dark"] {
+  --c-surface: 23 21 19;                   /* Warm Ink Charcoal #171513 */
+  --c-surface-alt: 32 29 26;               /* Warm Charcoal Band #201D1A */
+  --c-on-surface: 242 236 224;             /* Archival Cream Ink #F2ECE0 */
+  --c-on-surface-muted: 180 170 156;
+  --c-outline: 56 50 45;                   /* Warm Hairline Rule */
+
+  --c-primary: 156 180 180;                /* Mist Teal Accent on Dark */
+  --c-on-primary: 23 21 19;
+  --c-primary-hover: 178 202 202;
+  --c-primary-deep: 14 26 26;
+  --c-primary-accent-dark: 204 168 96;     /* Logo Brass Accent */
+  --c-primary-border-dark: 142 114 68;
+  --c-primary-container: 42 38 33;
+  --c-on-primary-container: 242 236 224;
+
+  --c-secondary: 204 168 96;
+  --c-secondary-muted: 204 168 96;
+
+  --c-surface-dark: 18 16 14;
+  --c-surface-dark-elevated: 28 25 22;
+  --c-outline-dark: 52 46 41;
+}
+
+/* Archival Typography: Authoritative Upright Optical Serif + Tracked Monospace */
+html[data-design="editorial"] h1,
+html[data-design="editorial"] h2,
+html[data-design="editorial"] .font-headline,
+html[data-design="editorial"] .font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.02em;
+}
+
+html[data-design="editorial"] .editorial-serif {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+}
+
+html[data-design="editorial"] .font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+html[data-design="editorial"] #theme-hex-backdrop::before {
+  background-size: 72px 72px;
+  background-image: linear-gradient(to bottom, rgba(27, 25, 23, 0.045) 1px, transparent 1px);
+}
+
+html[data-design="editorial"][data-mode="dark"] #theme-hex-backdrop::after {
+  background-size: 72px 72px;
+  background-image: linear-gradient(to bottom, rgba(242, 236, 224, 0.04) 1px, transparent 1px);
+}
+
+/* Layout Shift 1: Stat Tiles -> Open, Unboxed Hairline-Divided Columns + Oversized Numerals */
+html[data-design="editorial"] .stat-tile {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgb(var(--c-outline)) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 12px 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@media (min-width: 640px) {
+  html[data-design="editorial"] .stat-tile + .stat-tile {
+    border-left: 1px solid rgb(var(--c-outline)) !important;
+    padding-left: 22px !important;
+  }
+}
+
+html[data-design="editorial"] .stat-tile > span:first-child {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.35rem, 3.4vw, 3.4rem);
+  line-height: 0.95;
+  font-weight: 500;
+  color: rgb(var(--c-on-surface)) !important;
+  margin-bottom: 10px;
+}
+
+/* Layout Shift 2: Editorial Index Rows (01-05) + Documentary Spread */
+html[data-design="editorial"] .ed-index-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 20px 4px;
+  border-top: 1px solid rgb(var(--c-outline));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+}
+
+html[data-design="editorial"] .ed-index-row:last-child {
+  border-bottom: 1px solid rgb(var(--c-outline));
+}
+
+html[data-design="editorial"] .ed-index-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: rgb(var(--c-on-surface));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-design="editorial"] .ed-index-row:hover,
+html[data-design="editorial"] .ed-index-row.is-ed-active {
+  transform: translateX(4px);
+}
+
+html[data-design="editorial"] .ed-index-row:hover::after,
+html[data-design="editorial"] .ed-index-row.is-ed-active::after {
+  transform: scaleX(1);
+}
+
+html[data-design="editorial"] .ed-preview-img {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 380ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-design="editorial"] .ed-preview-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Layout Shift 3: Product Shelf Open Typographic Spec Cards & Sharp Crisp Ink Buttons */
+html[data-design="editorial"] .product-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgb(var(--c-on-surface) / 0.25) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-design="editorial"] .product-card:hover {
+  transform: none !important;
+  border-top-color: rgb(var(--c-on-surface)) !important;
+}
+
+html[data-design="editorial"] .product-stage {
+  border-radius: 2px !important;
+  border: 1px solid rgb(var(--c-outline)) !important;
+}
+
+html[data-design="editorial"] .product-cert-badge {
+  border-radius: 0 !important;
+  border-color: rgb(var(--c-outline));
+}
+
+html[data-design="editorial"] .quote-trigger {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: rgb(var(--c-on-surface)) !important;
+  border: 1px solid rgb(var(--c-on-surface)) !important;
+}
+
+html[data-design="editorial"] .quote-trigger:hover {
+  background: rgb(var(--c-on-surface)) !important;
+  color: rgb(var(--c-surface)) !important;
+}
+
+/* Editorial Micro-Interactions: Masked Headline Reveal & Calm Image Scale-Settle (1.04 -> 1) */
+html[data-design="editorial"].ed-motion-ready .ed-headline-reveal {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(14px);
+  opacity: 0;
+  transition: clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+  will-change: clip-path, transform, opacity;
+}
+
+html[data-design="editorial"].ed-motion-ready .ed-headline-reveal.is-ed-revealed {
+  clip-path: inset(0 0 0% 0);
+  transform: translateY(0);
+  opacity: 1;
+}
+
+html[data-design="editorial"].ed-motion-ready .ed-image-settle {
+  transform: scale(1.04);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+html[data-design="editorial"].ed-motion-ready .ed-image-settle.is-ed-settled {
+  transform: scale(1);
+}
+
+/* Left-to-Right Hairline Underline Draw on Nav & Links */
+html[data-design="editorial"] header nav a::after,
+html[data-design="editorial"] .link-underline::after {
+  height: 1px;
+  background-color: rgb(var(--c-on-surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="editorial"] .ed-index-row,
+  html[data-design="editorial"] .ed-index-row::after,
+  html[data-design="editorial"] .ed-preview-img,
+  html[data-design="editorial"].ed-motion-ready .ed-headline-reveal,
+  html[data-design="editorial"].ed-motion-ready .ed-image-settle {
+    transition: none;
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+  }
+}
 
 /* 3. Liquid Glass (Glassmorphism 2.0) */
 html[data-design="glass"] {

@@ -129,4 +129,199 @@
       });
     }
   });
+
+  /* ========================================================================
+     2. EXPRESSIVE EDITORIAL LIFECYCLE (Monocle/FT Vertical Index + Headline & Image Reveals)
+     ======================================================================== */
+  engine.registerDesign('editorial', {
+    mount: function (ctx) {
+      var root = document.documentElement;
+      var reduced = ctx.reducedMotion();
+      var cis = globalThis.CISData || {};
+
+      /* A. Transform #verticals Bento Grid into Numbered Editorial Index (01-05) + Documentary Spread */
+      var verticalsSection = document.getElementById('verticals');
+      var bentoGrid = verticalsSection ? verticalsSection.querySelector('.xl\\:grid-cols-4') : null;
+      var spreadEl = null;
+
+      if (verticalsSection && bentoGrid) {
+        var previewImages = [
+          { src: 'assets/images/home/vertical-trade-logistics.webp', alt: 'Intermodal freight terminal and India-CIS trade logistics', caption: '01 / Freight, customs & 48-hr FOB/CIF quotes' },
+          { src: 'assets/images/home/vertical-market-entry.webp', alt: 'Contemporary corporate headquarters in Tashkent financial district', caption: '02 / Tashkent & Bishkek partner shortlists' },
+          { src: 'assets/images/home/vertical-pharma-cleanroom.webp', alt: 'WHO-GMP sterile pharmaceutical cleanroom and quality lab', caption: '03 / WHO-GMP dossiers & clinical referrals' },
+          { src: 'assets/images/home/vertical-education-campus.webp', alt: 'Medical university lecture hall and NMC WDOMS-listed campus', caption: '04 / NMC & WDOMS MBBS corridor admissions' },
+          { src: 'assets/images/home/vertical-tourism-delegation.webp', alt: 'Executive delegation hospitality and private transport in Uzbekistan', caption: '05 / Executive delegations & bilingual logistics' }
+        ];
+
+        var rowsData = [
+          { id: '01', name: 'Trade & Supply Chains', tag: 'B2B Sourcing', summary: 'Verified Indian FMCG & industrial sourcing with FOB/CIF freight and 48-hr landed-cost quotes.', href: '#inquiry', vertical: 'Trade & Supply Chains' },
+          { id: '02', name: 'Business & Market Entry', tag: 'Advisory', summary: 'Market discovery, 3 to 5 vetted local partner shortlists, and guided Tashkent/Bishkek entry.', href: '#inquiry', vertical: 'Business & Market Entry' },
+          { id: '03', name: 'Pharma & Healthcare', tag: 'Dual-Track', summary: 'WHO-GMP registration & CIS distributor matching alongside CIS-to-India medical tourism.', href: 'pharma-healthcare.html' },
+          { id: '04', name: 'Education & Training', tag: 'MBBS', summary: 'NMC & WDOMS-verified MBBS admissions in Uzbekistan & Kyrgyzstan with Zero Hidden Fees.', href: '#inquiry', vertical: 'Education & Training' },
+          { id: '05', name: 'Tourism & Hospitality', tag: 'Delegations', summary: 'Standard & Executive corporate delegations, hotels, private cars & bilingual coordinators.', href: '#inquiry', vertical: 'Tourism & Hospitality' }
+        ];
+
+        bentoGrid.hidden = true;
+        spreadEl = document.createElement('div');
+        spreadEl.id = 'editorial-verticals-spread';
+        spreadEl.className = 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start';
+
+        var indexCol = document.createElement('div');
+        indexCol.className = 'lg:col-span-7 flex flex-col';
+
+        var previewCol = document.createElement('div');
+        previewCol.className = 'lg:col-span-5 flex flex-col gap-6';
+
+        var previewFrame = document.createElement('div');
+        previewFrame.className = 'relative aspect-[16/10] w-full overflow-hidden border border-outline bg-surface-dark';
+
+        var previewImgEls = previewImages.map(function (item, idx) {
+          var img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.alt;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'ed-preview-img absolute inset-0 w-full h-full object-cover' + (idx === 0 ? ' is-active' : '');
+          previewFrame.appendChild(img);
+          return img;
+        });
+
+        var previewCaption = document.createElement('p');
+        previewCaption.className = 'font-mono text-label-sm text-secondary-muted uppercase mt-2';
+        previewCaption.textContent = previewImages[0].caption;
+
+        function setActivePreview(idx) {
+          previewImgEls.forEach(function (img, i) {
+            img.classList.toggle('is-active', i === idx);
+          });
+          previewCaption.textContent = previewImages[idx] ? previewImages[idx].caption : '';
+          Array.prototype.forEach.call(indexCol.querySelectorAll('.ed-index-row'), function (r, i) {
+            r.classList.toggle('is-ed-active', i === idx);
+          });
+        }
+
+        rowsData.forEach(function (row, idx) {
+          var link = document.createElement('a');
+          link.href = row.href;
+          link.className = 'ed-index-row group text-left';
+          if (row.vertical) link.setAttribute('data-select-vertical', row.vertical);
+
+          var numSpan = document.createElement('span');
+          numSpan.className = 'font-mono text-label-md text-secondary-muted tabular-nums';
+          numSpan.textContent = row.id;
+
+          var bodyDiv = document.createElement('div');
+          var titleRow = document.createElement('div');
+          titleRow.className = 'flex items-baseline gap-3 flex-wrap';
+          var titleEl = document.createElement('h3');
+          titleEl.className = 'font-headline text-headline-md text-on-surface';
+          titleEl.textContent = row.name;
+          var tagEl = document.createElement('span');
+          tagEl.className = 'font-mono text-[11px] uppercase text-secondary-muted';
+          tagEl.textContent = row.tag;
+          titleRow.appendChild(titleEl);
+          titleRow.appendChild(tagEl);
+
+          var descEl = document.createElement('p');
+          descEl.className = 'font-body text-body-sm text-on-surface-muted mt-1';
+          descEl.textContent = row.summary;
+
+          bodyDiv.appendChild(titleRow);
+          bodyDiv.appendChild(descEl);
+
+          var arrowEl = document.createElement('span');
+          arrowEl.className = 'arrow-diag-icon material-symbols-outlined text-[18px] text-on-surface-muted group-hover:text-on-surface transition-transform';
+          arrowEl.setAttribute('aria-hidden', 'true');
+          arrowEl.textContent = 'north_east';
+
+          link.appendChild(numSpan);
+          link.appendChild(bodyDiv);
+          link.appendChild(arrowEl);
+
+          ctx.registerListener(link, 'mouseenter', function () { setActivePreview(idx); });
+          ctx.registerListener(link, 'focus', function () { setActivePreview(idx); });
+          if (row.vertical) {
+            ctx.registerListener(link, 'click', function () {
+              var sel = document.getElementById('inquiry-vertical');
+              if (sel) sel.value = row.vertical;
+            });
+          }
+
+          indexCol.appendChild(link);
+        });
+
+        /* Editorial Product Shelf Feature Spread */
+        var featureBox = document.createElement('div');
+        featureBox.className = 'border-t border-b border-outline py-5 flex flex-col gap-3';
+        featureBox.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+          '  <span class="font-mono text-[11px] uppercase tracking-wider text-secondary-muted">EXPORT CATALOG FEATURE · ' + (cis.productShelfCount || '18+') + ' VERIFIED SKUs</span>' +
+          '  <span class="font-mono text-[11px] text-on-surface-muted">HS · MOQ</span>' +
+          '</div>' +
+          '<h3 class="font-headline text-headline-md text-on-surface">Verified Export Product Shelf</h3>' +
+          '<p class="font-body text-body-sm text-on-surface-muted">Structured Indian spices, CTC tea, WHO-GMP tablets, and FiziQ nutraceutical formulations ready for 48-hr FOB/CIF quotes.</p>' +
+          '<a href="product-shelf.html?design=editorial&mode=' + engine.getMode() + '" class="inline-flex items-center gap-2 font-mono text-xs uppercase text-on-surface border border-on-surface px-4 py-2.5 w-fit hover:bg-on-surface hover:text-surface transition-colors">Open Product Shelf Spread \u2192</a>';
+
+        previewCol.appendChild(previewFrame);
+        previewCol.appendChild(previewCaption);
+        previewCol.appendChild(featureBox);
+
+        spreadEl.appendChild(indexCol);
+        spreadEl.appendChild(previewCol);
+        bentoGrid.parentNode.insertBefore(spreadEl, bentoGrid.nextSibling);
+      }
+
+      /* B. Masked Upward Headline Reveals + Calm Image Scale-Settle (Once via IntersectionObserver) */
+      var headlines = Array.prototype.slice.call(document.querySelectorAll('main section:not(:first-child) h2'));
+      var images = Array.prototype.slice.call(document.querySelectorAll('main section img:not(.product-cutout-figure img)'));
+
+      if (!reduced && 'IntersectionObserver' in window) {
+        root.classList.add('ed-motion-ready');
+
+        headlines.forEach(function (h) { h.classList.add('ed-headline-reveal'); });
+        images.forEach(function (img) { img.classList.add('ed-image-settle'); });
+
+        var revealObs = ctx.registerObserver(new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            if (entry.target.classList.contains('ed-headline-reveal')) {
+              entry.target.classList.add('is-ed-revealed');
+            }
+            if (entry.target.classList.contains('ed-image-settle')) {
+              entry.target.classList.add('is-ed-settled');
+            }
+            revealObs.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 }));
+
+        var vh = window.innerHeight || 900;
+        headlines.forEach(function (h) {
+          if (h.getBoundingClientRect().top <= vh * 0.92) {
+            h.classList.add('is-ed-revealed');
+          } else {
+            revealObs.observe(h);
+          }
+        });
+        images.forEach(function (img) {
+          if (img.getBoundingClientRect().top <= vh * 0.95) {
+            img.classList.add('is-ed-settled');
+          } else {
+            revealObs.observe(img);
+          }
+        });
+      }
+
+      ctx.onCleanup(function () {
+        root.classList.remove('ed-motion-ready');
+        if (bentoGrid) bentoGrid.hidden = false;
+        if (spreadEl && spreadEl.parentNode) spreadEl.parentNode.removeChild(spreadEl);
+        headlines.forEach(function (h) {
+          h.classList.remove('ed-headline-reveal', 'is-ed-revealed');
+        });
+        images.forEach(function (img) {
+          img.classList.remove('ed-image-settle', 'is-ed-settled');
+        });
+      });
+    }
+  });
 })();
