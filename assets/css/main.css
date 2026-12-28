@@ -859,32 +859,37 @@ html.reveal-ready .footer-col.is-revealed {
   transform: scale(1.06);
 }
 
-.footer-wordmark-wrap {
-  --tx: 0px;
-  --ty: 0px;
-  cursor: default;
+.footer-wordmark {
+  font-size: clamp(2.1rem, 9.2vw, 9.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
 }
 
-.footer-wordmark-svg {
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+.footer-wordmark-primary {
+  color: rgba(255, 255, 255, 0.14);
 }
 
-.footer-wordmark-wrap:hover .footer-wordmark-svg {
-  transform: translateY(-3px) scale(1.01);
+.footer-wordmark-hover {
+  position: absolute;
+  inset: 0;
+  color: #C8A260;
+  transform: translate3d(0, 105%, 0);
 }
 
-.fw-main-group {
-  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
-  transition: transform 150ms ease-out;
+.footer-wordmark-link:hover .footer-wordmark-primary,
+.footer-wordmark-link.is-touched .footer-wordmark-primary,
+.footer-wordmark-link:focus-visible .footer-wordmark-primary {
+  transform: translate3d(0, -105%, 0);
+  letter-spacing: -0.015em;
 }
 
-.fw-spot-layer {
-  opacity: 0;
-  transition: opacity 220ms ease-out;
-}
-
-.footer-wordmark-wrap:hover .fw-spot-layer {
-  opacity: 1;
+.footer-wordmark-link:hover .footer-wordmark-hover,
+.footer-wordmark-link.is-touched .footer-wordmark-hover,
+.footer-wordmark-link:focus-visible .footer-wordmark-hover {
+  transform: translate3d(0, 0, 0);
+  letter-spacing: -0.015em;
 }
 
 @keyframes pulseDot {
@@ -1104,9 +1109,7 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   .footer-link::after,
   .footer-contact-item,
   .footer-contact-icon,
-  .footer-wordmark-svg,
-  .fw-main-group,
-  .fw-spot-layer,
+  .footer-wordmark,
   .hub-live-dot,
   .hub-live-dot::after,
   #process-rail-indicator,

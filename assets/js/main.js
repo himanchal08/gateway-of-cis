@@ -1046,44 +1046,9 @@
     }
   }
 
-  /* 10. Interactive Metallic Footer Wordmark Pointer Spotlight (justremovebg style) */
-  function initFooterWordmark() {
-    var wraps = Array.prototype.slice.call(document.querySelectorAll('[data-footer-wordmark]'));
-    if (!wraps.length) return;
-
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
-    wraps.forEach(function (wrap) {
-      var spot = wrap.querySelector('#footer-wordmark-spot');
-      wrap.addEventListener('pointermove', function (e) {
-        if (e.pointerType && e.pointerType !== 'mouse') return;
-        var r = wrap.getBoundingClientRect();
-        if (r.width <= 0 || r.height <= 0) return;
-        var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-        wrap.style.setProperty('--tx', ((nx - 0.5) * 10).toFixed(2) + 'px');
-        wrap.style.setProperty('--ty', ((ny - 0.5) * -6).toFixed(2) + 'px');
-        if (spot) {
-          spot.setAttribute('cx', (nx * 100).toFixed(1) + '%');
-          spot.setAttribute('cy', (ny * 100).toFixed(1) + '%');
-        }
-      });
-
-      wrap.addEventListener('pointerleave', function () {
-        wrap.style.setProperty('--tx', '0px');
-        wrap.style.setProperty('--ty', '0px');
-        if (spot) {
-          spot.setAttribute('cx', '50%');
-          spot.setAttribute('cy', '50%');
-        }
-      });
-    });
-  }
-
-  /* 11. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
+  /* 10. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
   function initTouchHoverFeedback() {
-    var selector = '.brand-logo-link, .theme-toggle-btn, .link-underline, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, #back-to-top, .custom-dropdown-trigger';
+    var selector = '.brand-logo-link, .theme-toggle-btn, .link-underline, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, .footer-wordmark-link, #back-to-top, .custom-dropdown-trigger';
 
     document.addEventListener('touchstart', function (e) {
       var target = e.target && e.target.closest ? e.target.closest(selector) : null;
@@ -1114,7 +1079,6 @@
     initSmoothAccordions();
     initScrollAndRevealAnimations();
     initCountUps();
-    initFooterWordmark();
     initTouchHoverFeedback();
   });
 })();
