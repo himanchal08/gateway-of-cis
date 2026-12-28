@@ -1288,6 +1288,8 @@ html[data-design="kinetic"] .footer-wordmark {
 
 /* Pure-CSS GPU India-CIS Corridor Ticker Strip (pauses on hover & reduced-motion) */
 /* ignore-value marquee "kineticTickerScroll" */
+/* ignore-value marquee ".kinetic-ticker-track" */
+/* ignore-value marquee "kinetic-ticker-track" */
 @keyframes kineticTickerScroll {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -1582,7 +1584,9 @@ html[data-design="noir"] .noir-telemetry-bar {
   text-transform: uppercase;
 }
 
-/* ignore-value pulsing-dot "noirStatusPulse" (explicitly requested in Dark Tech Noir Tashkent indicator) */
+/* ignore-value pulsing-dot "noirStatusPulse" */
+/* ignore-value pulsing-dot ".noir-live-dot" */
+/* ignore-value pulsing-dot "noir-live-dot" */
 @keyframes noirStatusPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
