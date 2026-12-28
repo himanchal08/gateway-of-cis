@@ -904,7 +904,7 @@
       }
     });
 
-    document.querySelectorAll('[data-reveal-side], .dual-checklist, [data-footer-col], .footer-wordmark').forEach(function (el) {
+    document.querySelectorAll('[data-reveal-side], .dual-checklist, [data-footer-col]').forEach(function (el) {
       revealTargets.push(el);
     });
 
@@ -951,7 +951,7 @@
     });
   }
 
-  /* 9. Count-Up Number Animation (0 -> Target on Scroll Reveal) */
+  /* 9. Count-Up Number Animation (Triggers 0 -> Target only once tile enters view) */
   function initCountUps() {
     var els = Array.prototype.slice.call(document.querySelectorAll('[data-count-to]'));
     if (!els.length) return;
@@ -970,12 +970,12 @@
       var target = parseInt(el.getAttribute('data-count-to'), 10);
       if (isNaN(target) || target <= 0) return;
 
-      var duration = target >= 20 ? 720 : 480;
+      var duration = target >= 20 ? 1100 : 680;
       var startTime = performance.now();
       el.textContent = '0';
 
       function step(now) {
-        var elapsed = now - startTime;
+        var elapsed = Math.max(0, now - startTime);
         var t = Math.min(1, elapsed / duration);
         var eased = 1 - Math.pow(1 - t, 3);
         el.textContent = String(Math.round(eased * target));
@@ -988,74 +988,96 @@
       requestAnimationFrame(step);
     }
 
+    var pending = [];
+
+    function tryTriggerVisible() {
+      var vh = window.innerHeight || 900;
+      pending = pending.filter(function (item) {
+        var rect = item.box.getBoundingClientRect();
+        if (rect.top <= vh - 16 && rect.bottom >= 16) {
+          animateCount(item.el);
+          return false;
+        }
+        return true;
+      });
+      if (!pending.length) {
+        window.removeEventListener('scroll', onCountScroll);
+      }
+    }
+
+    var countRaf = false;
+    function onCountScroll() {
+      if (!countRaf) {
+        countRaf = true;
+        requestAnimationFrame(function () {
+          countRaf = false;
+          tryTriggerVisible();
+        });
+      }
+    }
+
     var countObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          animateCount(entry.target);
+          var countEls = entry.target.matches && entry.target.matches('[data-count-to]')
+            ? [entry.target]
+            : Array.prototype.slice.call(entry.target.querySelectorAll('[data-count-to]'));
+          countEls.forEach(animateCount);
           countObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.15, rootMargin: '0px 0px -16px 0px' });
 
     els.forEach(function (el) {
-      countObserver.observe(el);
+      var triggerBox = el.closest('.stat-tile, .sla-benchmark-card, .rounded-lg') || el;
+      var rect = triggerBox.getBoundingClientRect();
+      var vh = window.innerHeight || 900;
+      if (rect.top >= 0 && rect.top <= vh - 16) {
+        animateCount(el);
+      } else {
+        el.textContent = '0';
+        pending.push({ el: el, box: triggerBox });
+        countObserver.observe(triggerBox);
+      }
     });
+
+    if (pending.length) {
+      window.addEventListener('scroll', onCountScroll, { passive: true });
+    }
   }
 
-  /* 10. 3D Perspective Tilt + Behind-Card Color Spotlight on Product Shelf Cards */
-  function initProductCard3D() {
-    var grid = document.getElementById('product-grid');
-    if (!grid) return;
+  /* 10. Interactive Metallic Footer Wordmark Pointer Spotlight (justremovebg style) */
+  function initFooterWordmark() {
+    var wraps = Array.prototype.slice.call(document.querySelectorAll('[data-footer-wordmark]'));
+    if (!wraps.length) return;
 
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-    if (reducedMotion || !finePointer) return;
+    if (reducedMotion) return;
 
-    var activeCard = null;
-    var rafId = null;
-    var latestEvent = null;
-
-    function updateTilt() {
-      rafId = null;
-      if (!activeCard || !latestEvent) return;
-      var rect = activeCard.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      var px = Math.min(1, Math.max(0, (latestEvent.clientX - rect.left) / rect.width));
-      var py = Math.min(1, Math.max(0, (latestEvent.clientY - rect.top) / rect.height));
-      var tiltY = ((px - 0.5) * 6.5).toFixed(2);
-      var tiltX = ((0.5 - py) * 6.5).toFixed(2);
-
-      activeCard.style.setProperty('--rx', tiltX + 'deg');
-      activeCard.style.setProperty('--ry', tiltY + 'deg');
-      activeCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      activeCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-    }
-
-    grid.addEventListener('pointermove', function (e) {
-      var card = e.target && e.target.closest ? e.target.closest('.product-card') : null;
-      if (card !== activeCard) {
-        if (activeCard) {
-          activeCard.style.removeProperty('--rx');
-          activeCard.style.removeProperty('--ry');
+    wraps.forEach(function (wrap) {
+      var spot = wrap.querySelector('#footer-wordmark-spot');
+      wrap.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        var r = wrap.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        wrap.style.setProperty('--tx', ((nx - 0.5) * 10).toFixed(2) + 'px');
+        wrap.style.setProperty('--ty', ((ny - 0.5) * -6).toFixed(2) + 'px');
+        if (spot) {
+          spot.setAttribute('cx', (nx * 100).toFixed(1) + '%');
+          spot.setAttribute('cy', (ny * 100).toFixed(1) + '%');
         }
-        activeCard = card;
-      }
-      if (!activeCard) return;
-      latestEvent = e;
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateTilt);
-      }
-    }, { passive: true });
+      });
 
-    grid.addEventListener('pointerleave', function () {
-      if (activeCard) {
-        activeCard.style.removeProperty('--rx');
-        activeCard.style.removeProperty('--ry');
-        activeCard.style.removeProperty('--mx');
-        activeCard.style.removeProperty('--my');
-        activeCard = null;
-      }
+      wrap.addEventListener('pointerleave', function () {
+        wrap.style.setProperty('--tx', '0px');
+        wrap.style.setProperty('--ty', '0px');
+        if (spot) {
+          spot.setAttribute('cx', '50%');
+          spot.setAttribute('cy', '50%');
+        }
+      });
     });
   }
 
@@ -1092,7 +1114,7 @@
     initSmoothAccordions();
     initScrollAndRevealAnimations();
     initCountUps();
-    initProductCard3D();
+    initFooterWordmark();
     initTouchHoverFeedback();
   });
 })();
