@@ -37,6 +37,8 @@ html.dark {
 html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-on-surface));
 }
 
 body {
@@ -83,73 +85,80 @@ html.dark select option {
   color: #F3F4F6;
 }
 
-/* Subtle Connected Honeycomb Background (Small Interlocking Hexagons + Gentle Flip) */
+/* Subtle Connected Honeycomb Background (Lightweight 2-Layer SVG Pattern + Smooth Cross-Dissolve) */
 #theme-hex-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  perspective: 1100px;
   contain: layout style paint;
 }
 
-.hex-tile {
-  position: absolute;
-  width: 52px;
-  height: 60px;
-  perspective: 460px;
-}
-
-.hex-tile-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--hex-delay, 0ms);
-  will-change: transform;
-}
-
-html.dark .hex-tile-inner {
-  transform: rotateY(180deg);
-}
-
-.hex-face {
+#theme-hex-backdrop::before,
+#theme-hex-backdrop::after {
+  content: "";
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  background-repeat: repeat;
+  background-size: 52px 90px;
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hex-face svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+#theme-hex-backdrop::before {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpolygon points='26,0 52,15 52,45 26,60 0,45 0,15' fill='rgba(255,255,255,0.42)' stroke='rgba(8,74,74,0.09)' stroke-width='0.9'/%3E%3Cpolygon points='0,45 26,60 26,90 0,105 -26,90 -26,60' fill='rgba(246,247,244,0.52)' stroke='rgba(8,74,74,0.09)' stroke-width='0.9'/%3E%3Cpolygon points='52,45 78,60 78,90 52,105 26,90 26,60' fill='rgba(246,247,244,0.52)' stroke='rgba(8,74,74,0.09)' stroke-width='0.9'/%3E%3Cpolygon points='26,30 52,45 52,75 26,90 0,75 0,45' fill='none' stroke='rgba(8,74,74,0.06)' stroke-width='0.75'/%3E%3C/svg%3E");
 }
 
-.hex-face-front polygon {
-  fill: rgba(246, 247, 244, 0.65);
-  stroke: rgba(8, 74, 74, 0.11);
-  stroke-width: 0.9;
+#theme-hex-backdrop::after {
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpolygon points='26,0 52,15 52,45 26,60 0,45 0,15' fill='rgba(21,24,30,0.45)' stroke='rgba(82,209,198,0.11)' stroke-width='0.9'/%3E%3Cpolygon points='0,45 26,60 26,90 0,105 -26,90 -26,60' fill='rgba(15,18,22,0.55)' stroke='rgba(82,209,198,0.11)' stroke-width='0.9'/%3E%3Cpolygon points='52,45 78,60 78,90 52,105 26,90 26,60' fill='rgba(15,18,22,0.55)' stroke='rgba(82,209,198,0.11)' stroke-width='0.9'/%3E%3Cpolygon points='26,30 52,45 52,75 26,90 0,75 0,45' fill='none' stroke='rgba(82,209,198,0.07)' stroke-width='0.75'/%3E%3C/svg%3E");
 }
 
-.hex-tile.is-alt .hex-face-front polygon {
-  fill: rgba(255, 255, 255, 0.78);
+html.dark #theme-hex-backdrop::before {
+  opacity: 0;
 }
 
-.hex-face-back {
-  transform: rotateY(180deg);
+html.dark #theme-hex-backdrop::after {
+  opacity: 1;
 }
 
-.hex-face-back polygon {
-  fill: rgba(21, 24, 30, 0.72);
-  stroke: rgba(82, 209, 198, 0.13);
-  stroke-width: 0.9;
+/* Button-Origin Circular Reveal (Dark emerges from toggle; Light shrinks Dark back in) */
+::view-transition {
+  pointer-events: none;
 }
 
-.hex-tile.is-alt .hex-face-back polygon {
-  fill: rgba(15, 18, 22, 0.80);
+::view-transition-group(root) {
+  z-index: 1;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.is-theme-shrinking::view-transition-old(root) {
+  z-index: 2;
+}
+
+html.is-theme-shrinking::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-group(theme-toggle-thumb) {
+  z-index: 10;
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Main content sits above hex backdrop; subtle translucent bands keep honeycomb gently visible */
@@ -159,12 +168,12 @@ html.dark .hex-tile-inner {
 }
 
 .band-surface {
-  background-color: rgb(var(--c-surface) / 0.78);
+  background-color: rgb(var(--c-surface) / 0.84);
   transition: background-color 360ms ease, border-color 280ms ease;
 }
 
 .band-surface-alt {
-  background-color: rgb(var(--c-surface-alt) / 0.80);
+  background-color: rgb(var(--c-surface-alt) / 0.86);
   transition: background-color 360ms ease, border-color 280ms ease;
 }
 
@@ -179,29 +188,6 @@ header.is-scrolled {
 
 html.dark header.is-scrolled {
   box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
-}
-
-.scroll-progress-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-#scroll-progress-bar {
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #084A4A 0%, #C8A260 100%);
-  will-change: transform;
-}
-
-html.dark #scroll-progress-bar {
-  background: linear-gradient(90deg, #52D1C6 0%, #C8A260 100%);
 }
 
 /* Brand Logo Hover & Touch Micro-Interaction */
@@ -260,8 +246,9 @@ header nav a[aria-current="page"]::after {
 /* Sliding Light / Dark Toggle Switch */
 .theme-toggle-btn {
   position: relative;
-  width: 56px;
-  height: 32px;
+  box-sizing: border-box;
+  width: 60px;
+  height: 34px;
   border-radius: 9999px;
   padding: 3px;
   display: inline-flex;
@@ -294,7 +281,7 @@ html.dark .theme-toggle-btn.is-touched {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 5px;
+  padding: 0 6px;
   pointer-events: none;
 }
 
@@ -302,8 +289,8 @@ html.dark .theme-toggle-btn.is-touched {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
   background-color: #084A4A;
   color: #FFFFFF;
@@ -316,7 +303,7 @@ html.dark .theme-toggle-btn.is-touched {
 }
 
 html.dark .theme-toggle-thumb {
-  transform: translateX(24px);
+  transform: translateX(26px);
   background-color: #C8A260;
   color: #141517;
 }
@@ -380,13 +367,19 @@ summary::-webkit-details-marker {
   background: linear-gradient(0deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.68) 48%, rgba(20, 21, 23, 0.14) 100%);
 }
 
-/* Scroll Reveal Animations (below-the-fold only; hero stays visible on initial paint) */
+/* Smooth Reveal Animations (below-the-fold only; hero stays visible on initial paint) */
+html.is-theme-dissolving *,
+html.is-theme-dissolving *::before,
+html.is-theme-dissolving *::after {
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+}
+
 html.reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 html.reveal-ready [data-reveal].is-revealed {

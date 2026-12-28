@@ -20,7 +20,7 @@
   <div class="page-shell min-h-screen flex flex-col">
 
     <!-- 1. Light Frosted Sticky Navbar -->
-    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline">
       <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 lg:gap-4">
         <a href="index.html" class="brand-logo-link flex items-center gap-gutter-sm shrink-0 rounded px-1.5 py-1 dark:bg-white/95 dark:px-2 dark:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-8 md:h-9 lg:h-10 w-auto object-contain">
@@ -47,8 +47,14 @@
           </a>
         </nav>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="theme-toggle-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3 lg:px-gutter-lg py-2 rounded font-body text-[12.5px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span>Submit Inquiry</span>
+          </a>
+
+          <span class="hidden md:block h-5 w-px bg-outline" aria-hidden="true"></span>
+
+          <button id="theme-toggle" data-theme-toggle type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="hidden md:inline-flex theme-toggle-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <span class="theme-toggle-track-icons" aria-hidden="true">
               <span class="material-symbols-outlined text-[14px] text-secondary-muted">light_mode</span>
               <span class="material-symbols-outlined text-[14px] text-on-surface-muted">dark_mode</span>
@@ -58,11 +64,7 @@
             </span>
           </button>
 
-          <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-hover text-on-primary px-3 lg:px-gutter-lg py-2 md:py-2 rounded font-body text-[12.5px] lg:text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-            <span>Submit Inquiry</span>
-          </a>
-
-          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-alt text-on-surface inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <span class="hamburger-box" aria-hidden="true">
               <span class="hamburger-line"></span>
               <span class="hamburger-line"></span>
@@ -82,15 +84,24 @@
           <a href="index.html#process" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">CIS Corridor</a>
           <a href="index.html?vertical=Pharma+%26+Healthcare#inquiry" class="w-full py-2.5 font-body text-label-lg text-on-surface hover:text-primary transition-colors">Contact</a>
           <div class="w-full pt-gutter-md mt-gutter-xs border-t border-outline flex flex-col items-center gap-gutter-sm">
+            <div class="w-full max-w-[260px] flex items-center justify-between px-3 py-2 rounded-lg bg-surface-alt border border-outline">
+              <span class="font-body text-label-md text-on-surface">Appearance</span>
+              <button id="theme-toggle-mobile" data-theme-toggle type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="theme-toggle-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="theme-toggle-track-icons" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[14px] text-secondary-muted">light_mode</span>
+                  <span class="material-symbols-outlined text-[14px] text-on-surface-muted">dark_mode</span>
+                </span>
+                <span class="theme-toggle-thumb" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[14px]">light_mode</span>
+                </span>
+              </button>
+            </div>
             <a href="https://wa.me/998507813955" class="inline-flex items-center justify-center gap-gutter-xs font-mono text-body-sm text-primary tabular-nums">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
               <span>+998 50 781 39 55</span>
             </a>
           </div>
         </nav>
-      </div>
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div id="scroll-progress-bar"></div>
       </div>
     </header>
 
@@ -133,15 +144,15 @@
 
           <!-- Realistic Cleanroom Architectural Photograph -->
           <div class="relative rounded-xl overflow-hidden border border-outline bg-surface-alt">
-            <img src="assets/images/pharma/hero-who-gmp-cleanroom.png" alt="Modern WHO-GMP certified pharmaceutical cleanroom and quality control facility in India" class="w-full h-[240px] sm:h-[340px] lg:h-[440px] object-cover">
+            <img src="assets/images/pharma/hero-who-gmp-cleanroom.webp" alt="Modern WHO-GMP certified pharmaceutical cleanroom and quality control facility in India" decoding="async" fetchpriority="high" class="w-full h-[240px] sm:h-[340px] lg:h-[440px] object-cover">
             <div class="sm:absolute sm:bottom-gutter-lg sm:left-gutter-lg sm:right-gutter-lg p-3 sm:p-0 bg-surface-alt sm:bg-transparent border-t sm:border-t-0 border-outline flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-gutter-md text-center sm:text-left">
-              <div class="bg-surface/95 backdrop-blur-md border border-outline rounded-md px-3 sm:px-gutter-md py-2 flex items-center justify-center gap-gutter-sm">
+              <div class="bg-surface/95 border border-outline rounded-md px-3 sm:px-gutter-md py-2 flex items-center justify-center gap-gutter-sm">
                 <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
                 <span class="font-mono text-label-sm text-on-surface uppercase">
                   B2B Dossier &amp; Export Desk + Delhi NCR Hospital Coordination
                 </span>
               </div>
-              <div class="bg-surface-dark/90 backdrop-blur-md border border-outline-dark rounded-md px-3 sm:px-gutter-md py-2">
+              <div class="bg-surface-dark/95 border border-outline-dark rounded-md px-3 sm:px-gutter-md py-2">
                 <span class="font-mono text-label-sm text-on-surface-dark tabular-nums">
                   TASHKENT • BISHKEK • NEW DELHI
                 </span>
@@ -213,11 +224,11 @@
             <!-- Card 1: WHO-GMP Formulations -->
             <a href="#track-a" data-component-id="card-focus-1" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
-                <img src="assets/images/pharma/focus-who-gmp-formulations.png" alt="WHO-GMP sterile vials and blister-packed pharmaceutical formulations" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <img src="assets/images/pharma/focus-who-gmp-formulations.webp" alt="WHO-GMP sterile vials and blister-packed pharmaceutical formulations" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 <span class="arrow-diag-circle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary" aria-hidden="true">
                   <span class="arrow-diag-icon material-symbols-outlined text-[18px]">north_east</span>
                 </span>
-                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/95 border border-outline font-mono text-label-sm text-on-surface uppercase">
                   TRACK A
                 </span>
               </div>
@@ -234,11 +245,11 @@
             <!-- Card 2: Nutraceuticals & Wellness -->
             <a href="product-shelf.html?category=nutra" data-component-id="card-focus-2" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
-                <img src="assets/images/products/vitamin-d3-k2-softgels.png" alt="Clinical-grade nutraceutical supplements and vitamin formulations" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <img src="assets/images/products/vitamin-d3-k2-softgels.webp" alt="Clinical-grade nutraceutical supplements and vitamin formulations" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 <span class="arrow-diag-circle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary" aria-hidden="true">
                   <span class="arrow-diag-icon material-symbols-outlined text-[18px]">north_east</span>
                 </span>
-                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/95 border border-outline font-mono text-label-sm text-on-surface uppercase">
                   TRACK A
                 </span>
               </div>
@@ -255,11 +266,11 @@
             <!-- Card 3: Cardiology & Oncology -->
             <a href="#track-b" data-component-id="card-focus-3" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
-                <img src="assets/images/pharma/focus-cardiology-oncology.png" alt="Accredited cardiology and oncology consultation suite in New Delhi" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <img src="assets/images/pharma/focus-cardiology-oncology.webp" alt="Accredited cardiology and oncology consultation suite in New Delhi" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 <span class="arrow-diag-circle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary" aria-hidden="true">
                   <span class="arrow-diag-icon material-symbols-outlined text-[18px]">north_east</span>
                 </span>
-                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/95 border border-outline font-mono text-label-sm text-on-surface uppercase">
                   TRACK B
                 </span>
               </div>
@@ -276,11 +287,11 @@
             <!-- Card 4: Orthopedics, Spine & IVF -->
             <a href="#track-b" data-component-id="card-focus-4" data-component-type="card" data-component-variant="focus-tall" class="group relative flex flex-col rounded-xl overflow-hidden border border-outline bg-surface transition-all duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <div class="relative h-[260px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-surface-alt">
-                <img src="assets/images/pharma/focus-orthopedics-spine-ivf.png" alt="Modern orthopedic spine and fertility clinical center" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <img src="assets/images/pharma/focus-orthopedics-spine-ivf.webp" alt="Modern orthopedic spine and fertility clinical center" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 <span class="arrow-diag-circle absolute top-gutter-md right-gutter-md w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary" aria-hidden="true">
                   <span class="arrow-diag-icon material-symbols-outlined text-[18px]">north_east</span>
                 </span>
-                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/90 backdrop-blur-sm border border-outline font-mono text-label-sm text-on-surface uppercase">
+                <span class="absolute top-gutter-md left-gutter-md px-2.5 py-1 rounded bg-surface/95 border border-outline font-mono text-label-sm text-on-surface uppercase">
                   TRACK B
                 </span>
               </div>
@@ -340,7 +351,7 @@
             <div class="lg:col-span-4 flex flex-col items-center justify-center">
               <div class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-64 lg:h-64 xl:w-[320px] xl:h-[320px] max-w-full aspect-square rounded-full overflow-hidden border border-outline p-2 bg-surface-alt">
                 <div class="w-full h-full rounded-full overflow-hidden">
-                  <img src="assets/images/pharma/dual-track-coordination.png" alt="Specialist physician and bilingual medical coordinator reviewing international patient and clinical dossiers" class="w-full h-full object-cover">
+                  <img src="assets/images/pharma/dual-track-coordination.webp" alt="Specialist physician and bilingual medical coordinator reviewing international patient and clinical dossiers" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
               </div>
               <div class="mt-gutter-md px-gutter-md py-1.5 rounded-full bg-surface-alt border border-outline font-mono text-label-sm text-on-surface-muted uppercase tracking-wider text-center max-w-full">
@@ -397,7 +408,7 @@
           <div class="rounded-2xl lg:rounded-[40px] overflow-hidden border border-outline grid grid-cols-1 lg:grid-cols-12">
 
             <div class="lg:col-span-5 bg-surface-alt min-h-[240px] sm:min-h-[280px] lg:min-h-[340px] relative">
-              <img src="assets/images/pharma/cta-pharma-dossier.png" alt="Sealed pharmaceutical glass bottles and clinical registration dossier" class="w-full h-full object-cover">
+              <img src="assets/images/pharma/cta-pharma-dossier.webp" alt="Sealed pharmaceutical glass bottles and clinical registration dossier" loading="lazy" decoding="async" class="w-full h-full object-cover">
             </div>
 
             <div class="lg:col-span-7 bg-primary text-on-primary p-6 sm:p-8 lg:p-10 xl:p-section-md flex flex-col items-center md:items-start text-center md:text-left justify-center gap-gutter-lg">
