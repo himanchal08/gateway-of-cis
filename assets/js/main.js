@@ -696,6 +696,7 @@
     }
 
     function applyTheme(nextDark) {
+      targetDark = !!nextDark;
       if (nextDark) {
         root.classList.add('dark');
       } else {
@@ -705,81 +706,101 @@
       try {
         localStorage.setItem('cis-theme', nextDark ? 'dark' : 'light');
       } catch (err) {}
+      document.dispatchEvent(new CustomEvent('cis:theme-changed', { detail: { dark: nextDark } }));
     }
+
+    function runThemeTransition(originEl, nextDark) {
+      targetDark = !!nextDark;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reducedMotion && typeof document.startViewTransition === 'function') {
+        var rect = originEl ? originEl.getBoundingClientRect() : { width: 0, height: 0, left: 0, top: 0 };
+        var vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0) || 1440;
+        var vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0) || 900;
+        var cx = (rect.width > 0 && rect.height > 0) ? (rect.left + rect.width / 2) : (vw - 48);
+        var cy = (rect.width > 0 && rect.height > 0) ? (rect.top + rect.height / 2) : 32;
+        var endRadius = Math.ceil(Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy))) + 12;
+        var durationMs = vw < 768 ? 420 : 500;
+
+        clearTransitionState();
+        var seq = ++transitionSeq;
+        root.classList.toggle('is-theme-shrinking', !nextDark);
+
+        var thumbEl = originEl ? originEl.querySelector('.theme-toggle-thumb') : null;
+        if (thumbEl) {
+          activeThumb = thumbEl;
+          thumbEl.style.viewTransitionName = 'theme-toggle-thumb';
+        }
+
+        safetyTimer = setTimeout(function () {
+          clearTransitionState(seq);
+        }, durationMs + 350);
+
+        try {
+          var vt = document.startViewTransition(function () {
+            root.classList.add('is-theme-dissolving');
+            applyTheme(nextDark);
+          });
+
+          vt.ready.then(
+            function () {
+              if (seq !== transitionSeq) return;
+              root.classList.remove('is-theme-dissolving');
+              var clipZero = 'circle(0px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
+              var clipFull = 'circle(' + endRadius + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
+              try {
+                document.documentElement.animate(
+                  {
+                    clipPath: nextDark ? [clipZero, clipFull] : [clipFull, clipZero]
+                  },
+                  {
+                    duration: durationMs,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    fill: 'both',
+                    pseudoElement: nextDark ? '::view-transition-new(root)' : '::view-transition-old(root)'
+                  }
+                );
+              } catch (err) {}
+            },
+            function () {
+              clearTransitionState(seq);
+            }
+          );
+
+          vt.finished.then(
+            function () { clearTransitionState(seq); },
+            function () { clearTransitionState(seq); }
+          );
+          return;
+        } catch (err) {
+          clearTransitionState(seq);
+        }
+      }
+
+      applyTheme(nextDark);
+    }
+
+    document.addEventListener('cis:set-theme', function (e) {
+      var wantDark = !!(e && e.detail && e.detail.dark);
+      var origin = e && e.detail && e.detail.originEl ? e.detail.originEl : null;
+      var instant = !!(e && e.detail && e.detail.instant);
+      if (wantDark !== root.classList.contains('dark')) {
+        if (instant) {
+          clearTransitionState();
+          applyTheme(wantDark);
+        } else {
+          runThemeTransition(origin, wantDark);
+        }
+      } else {
+        syncToggleUI(wantDark);
+      }
+    });
 
     syncToggleUI(targetDark);
 
     toggles.forEach(function (toggle) {
       toggle.addEventListener('click', function () {
-        targetDark = !targetDark;
-        var nextDark = targetDark;
-        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (!reducedMotion && typeof document.startViewTransition === 'function') {
-          var rect = toggle.getBoundingClientRect();
-          var vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0) || 1440;
-          var vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0) || 900;
-          var cx = (rect.width > 0 && rect.height > 0) ? (rect.left + rect.width / 2) : (vw - 48);
-          var cy = (rect.width > 0 && rect.height > 0) ? (rect.top + rect.height / 2) : 32;
-          var endRadius = Math.ceil(Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy))) + 12;
-          var durationMs = vw < 768 ? 420 : 500;
-
-          clearTransitionState();
-          var seq = ++transitionSeq;
-          root.classList.toggle('is-theme-shrinking', !nextDark);
-
-          var thumbEl = toggle.querySelector('.theme-toggle-thumb');
-          if (thumbEl) {
-            activeThumb = thumbEl;
-            thumbEl.style.viewTransitionName = 'theme-toggle-thumb';
-          }
-
-          safetyTimer = setTimeout(function () {
-            clearTransitionState(seq);
-          }, durationMs + 350);
-
-          try {
-            var vt = document.startViewTransition(function () {
-              root.classList.add('is-theme-dissolving');
-              applyTheme(nextDark);
-            });
-
-            vt.ready.then(
-              function () {
-                if (seq !== transitionSeq) return;
-                root.classList.remove('is-theme-dissolving');
-                var clipZero = 'circle(0px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
-                var clipFull = 'circle(' + endRadius + 'px at ' + cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px)';
-                try {
-                  document.documentElement.animate(
-                    {
-                      clipPath: nextDark ? [clipZero, clipFull] : [clipFull, clipZero]
-                    },
-                    {
-                      duration: durationMs,
-                      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                      fill: 'both',
-                      pseudoElement: nextDark ? '::view-transition-new(root)' : '::view-transition-old(root)'
-                    }
-                  );
-                } catch (err) {}
-              },
-              function () {
-                clearTransitionState(seq);
-              }
-            );
-
-            vt.finished.then(
-              function () { clearTransitionState(seq); },
-              function () { clearTransitionState(seq); }
-            );
-            return;
-          } catch (err) {
-            clearTransitionState(seq);
-          }
-        }
-
-        applyTheme(nextDark);
+        runThemeTransition(toggle, !targetDark);
       });
     });
   }
@@ -1069,8 +1090,297 @@
     }, { passive: true });
   }
 
+  /* 11. Client 8-Design Selector Studio */
+  function initDesignSwitcher() {
+    var DESIGNS = [
+      {
+        id: 'modern-bento',
+        name: 'Modern Bento',
+        short: 'Bento',
+        meta: 'Schibsted + IBM Plex · Swiss Grid',
+        accent: '#084A4A',
+        accentAlt: '#C8A260'
+      },
+      {
+        id: 'expressive-editorial',
+        name: 'Expressive Editorial',
+        short: 'Editorial',
+        meta: 'Instrument Serif + Jakarta · Print',
+        accent: '#6D1E2A',
+        accentAlt: '#B0843E'
+      },
+      {
+        id: 'liquid-glass',
+        name: 'Liquid Glass (Glassmorphism 2.0)',
+        short: 'Liquid Glass',
+        meta: 'Jakarta + Frost Blur · Prism UI',
+        accent: '#0B5E72',
+        accentAlt: '#38BDF8'
+      },
+      {
+        id: 'tactile-ui',
+        name: 'Tactile UI (Light Skeuomorphism)',
+        short: 'Tactile UI',
+        meta: 'Bricolage · Machined Bevels & Press',
+        accent: '#145C52',
+        accentAlt: '#C48A34'
+      },
+      {
+        id: 'kinetic-type',
+        name: 'Kinetic Typography',
+        short: 'Kinetic Type',
+        meta: 'Syne + Space Grotesk · Motion Type',
+        accent: '#CC361C',
+        accentAlt: '#101012'
+      },
+      {
+        id: 'dark-tech-noir',
+        name: 'Dark Tech Noir',
+        short: 'Tech Noir',
+        meta: 'Space Grotesk · Cyber HUD Dark',
+        accent: '#2EE6C5',
+        accentAlt: '#E2A93B',
+        preferDark: true
+      },
+      {
+        id: 'neo-brutalism',
+        name: 'Neo-Brutalism',
+        short: 'Neo-Brutal',
+        meta: 'Space Mono · 2px Hard Offset Ink',
+        accent: '#0D6B68',
+        accentAlt: '#F5C43D'
+      },
+      {
+        id: 'organic-minimalism',
+        name: 'Organic Minimalism',
+        short: 'Organic',
+        meta: 'Fraunces · Moss & Clay Pebble',
+        accent: '#2F5D50',
+        accentAlt: '#B86F4C'
+      }
+    ];
+
+    var root = document.documentElement;
+    var validIds = DESIGNS.map(function (d) { return d.id; });
+    var currentDesign = root.getAttribute('data-design') || 'modern-bento';
+    if (validIds.indexOf(currentDesign) === -1) currentDesign = 'modern-bento';
+    root.setAttribute('data-design', currentDesign);
+
+    var container = document.createElement('div');
+    container.id = 'design-switcher-root';
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = 'design-switcher-trigger';
+    trigger.className = 'design-switcher-pill';
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', 'design-switcher-panel');
+    trigger.setAttribute('aria-label', 'Switch Visual Design Style');
+
+    var swatchEl = document.createElement('span');
+    swatchEl.className = 'design-switcher-swatch';
+    swatchEl.setAttribute('aria-hidden', 'true');
+
+    var labelWrap = document.createElement('span');
+    labelWrap.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wide truncate';
+
+    var prefixSpan = document.createElement('span');
+    prefixSpan.className = 'hidden sm:inline opacity-65 uppercase';
+    prefixSpan.textContent = 'Design:';
+
+    var nameSpan = document.createElement('span');
+    nameSpan.id = 'design-switcher-current-name';
+    nameSpan.className = 'truncate';
+
+    labelWrap.appendChild(prefixSpan);
+    labelWrap.appendChild(nameSpan);
+
+    var chevronEl = document.createElement('span');
+    chevronEl.className = 'material-symbols-outlined text-[17px] opacity-75 shrink-0';
+    chevronEl.setAttribute('aria-hidden', 'true');
+    chevronEl.textContent = 'palette';
+
+    trigger.appendChild(swatchEl);
+    trigger.appendChild(labelWrap);
+    trigger.appendChild(chevronEl);
+
+    var panel = document.createElement('div');
+    panel.id = 'design-switcher-panel';
+    panel.className = 'design-switcher-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', 'Design Direction Selector');
+
+    // Panel Header with synced Light/Dark quick switch
+    var headerRow = document.createElement('div');
+    headerRow.className = 'flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-outline';
+
+    var titleGroup = document.createElement('div');
+    var heading = document.createElement('span');
+    heading.className = 'block font-mono text-[11px] uppercase tracking-wider text-on-surface-muted';
+    heading.textContent = 'Design System Studio (8)';
+    titleGroup.appendChild(heading);
+
+    var modeBtn = document.createElement('button');
+    modeBtn.type = 'button';
+    modeBtn.id = 'design-panel-theme-btn';
+    modeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-outline bg-surface-alt font-mono text-[11px] text-on-surface hover:border-secondary transition-colors';
+
+    headerRow.appendChild(titleGroup);
+    headerRow.appendChild(modeBtn);
+    panel.appendChild(headerRow);
+
+    var list = document.createElement('div');
+    list.className = 'flex flex-col gap-1';
+    panel.appendChild(list);
+
+    function syncModeButton() {
+      var isDark = root.classList.contains('dark');
+      modeBtn.innerHTML =
+        '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' +
+        (isDark ? 'dark_mode' : 'light_mode') +
+        '</span><span>' +
+        (isDark ? 'Dark Mode' : 'Light Mode') +
+        '</span>';
+    }
+
+    function updateTriggerAndOptions() {
+      var activeObj = DESIGNS.filter(function (d) { return d.id === currentDesign; })[0] || DESIGNS[0];
+      swatchEl.style.background = 'linear-gradient(135deg, ' + activeObj.accent + ' 50%, ' + activeObj.accentAlt + ' 50%)';
+      nameSpan.textContent = window.innerWidth < 640 ? activeObj.short : activeObj.name;
+
+      Array.prototype.forEach.call(list.querySelectorAll('.design-option-btn'), function (btn) {
+        var isSel = btn.getAttribute('data-design-id') === currentDesign;
+        btn.classList.toggle('is-active', isSel);
+        btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        var chk = btn.querySelector('.design-opt-check');
+        if (chk) chk.style.opacity = isSel ? '1' : '0';
+      });
+    }
+
+    function setDesign(nextId, fromUser) {
+      if (validIds.indexOf(nextId) === -1) return;
+      currentDesign = nextId;
+      root.setAttribute('data-design', nextId);
+      try {
+        localStorage.setItem('cis-design', nextId);
+      } catch (err) {}
+
+      var selected = DESIGNS.filter(function (d) { return d.id === nextId; })[0];
+      if (fromUser && selected && selected.preferDark && !root.classList.contains('dark')) {
+        document.dispatchEvent(new CustomEvent('cis:set-theme', { detail: { dark: true, instant: true } }));
+      }
+      updateTriggerAndOptions();
+      syncModeButton();
+    }
+
+    DESIGNS.forEach(function (d) {
+      var opt = document.createElement('button');
+      opt.type = 'button';
+      opt.className = 'design-option-btn';
+      opt.setAttribute('data-design-id', d.id);
+
+      var left = document.createElement('span');
+      left.className = 'flex items-center gap-2.5 min-w-0';
+
+      var dots = document.createElement('span');
+      dots.className = 'w-5 h-5 rounded-full shrink-0 border border-black/15 dark:border-white/20';
+      dots.style.background = 'linear-gradient(135deg, ' + d.accent + ' 52%, ' + d.accentAlt + ' 52%)';
+
+      var textCol = document.createElement('span');
+      textCol.className = 'min-w-0';
+
+      var title = document.createElement('span');
+      title.className = 'block font-body text-[13px] font-semibold text-on-surface truncate';
+      title.textContent = d.name;
+
+      var sub = document.createElement('span');
+      sub.className = 'block font-mono text-[10.5px] text-on-surface-muted truncate';
+      sub.textContent = d.meta;
+
+      textCol.appendChild(title);
+      textCol.appendChild(sub);
+      left.appendChild(dots);
+      left.appendChild(textCol);
+
+      var check = document.createElement('span');
+      check.className = 'design-opt-check material-symbols-outlined text-[17px] text-primary shrink-0 transition-opacity';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = 'check_circle';
+
+      opt.appendChild(left);
+      opt.appendChild(check);
+      opt.addEventListener('click', function () {
+        setDesign(d.id, true);
+      });
+      list.appendChild(opt);
+    });
+
+    modeBtn.addEventListener('click', function () {
+      document.dispatchEvent(new CustomEvent('cis:set-theme', {
+        detail: {
+          dark: !root.classList.contains('dark'),
+          originEl: modeBtn
+        }
+      }));
+    });
+
+    var closeTimer = null;
+    function openPanel() {
+      if (closeTimer) clearTimeout(closeTimer);
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.getBoundingClientRect();
+      panel.classList.add('is-open');
+    }
+
+    function closePanel() {
+      if (panel.hidden) return;
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('is-open');
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        if (!panel.classList.contains('is-open')) panel.hidden = true;
+      }, 210);
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (panel.hidden || !panel.classList.contains('is-open')) {
+        openPanel();
+      } else {
+        closePanel();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !container.contains(e.target)) {
+        closePanel();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) {
+        closePanel();
+        trigger.focus();
+      }
+    });
+
+    document.addEventListener('cis:theme-changed', syncModeButton);
+    window.addEventListener('resize', updateTriggerAndOptions, { passive: true });
+
+    container.appendChild(panel);
+    container.appendChild(trigger);
+    document.body.appendChild(container);
+
+    updateTriggerAndOptions();
+    syncModeButton();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeAndHexBackdrop();
+    initDesignSwitcher();
     initMobileNav();
     initHomepageInquiry();
     initRfqModal();

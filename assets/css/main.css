@@ -1,34 +1,5 @@
 /* Gateway of CIS — Typography, Theme Variables, Honeycomb Backdrop, Animations & Responsive Styles */
 
-:root {
-  --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-serif: 'Newsreader', Georgia, serif;
-
-  /* Light Mode Color Channels */
-  --c-surface: 255 255 255;
-  --c-surface-alt: 247 247 245;
-  --c-on-surface: 20 21 23;
-  --c-on-surface-muted: 85 88 94;
-  --c-outline: 228 228 224;
-  --c-primary-container: 233 243 242;
-  --c-on-primary-container: 8 74 74;
-  --c-secondary-muted: 138 106 46;
-}
-
-html.dark {
-  color-scheme: dark;
-  --c-surface: 18 20 24;
-  --c-surface-alt: 25 28 34;
-  --c-on-surface: 243 244 246;
-  --c-on-surface-muted: 168 175 186;
-  --c-outline: 44 48 56;
-  --c-primary-container: 13 59 59;
-  --c-on-primary-container: 212 243 239;
-  --c-secondary-muted: 200 162 96;
-}
-
 /* Remove mobile browser blue tap highlight everywhere */
 *, *::before, *::after {
   -webkit-tap-highlight-color: transparent;
@@ -49,40 +20,40 @@ body {
   transition: background-color 340ms ease, color 280ms ease;
 }
 
-/* Dark mode accent contrast refinements */
+/* Dark mode accent contrast refinements (driven by active design CSS variables) */
 html.dark .text-primary {
-  color: #52D1C6;
+  color: rgb(var(--c-primary-accent-dark, 82 209 198));
 }
 
 html.dark .hover\:text-primary:hover {
-  color: #52D1C6;
+  color: rgb(var(--c-primary-accent-dark, 82 209 198));
 }
 
 html.dark .border-primary {
-  border-color: #2E8B83;
+  border-color: rgb(var(--c-primary-border-dark, 46 139 131));
 }
 
 html.dark .hover\:border-primary:hover {
-  border-color: #52D1C6;
+  border-color: rgb(var(--c-primary-accent-dark, 82 209 198));
 }
 
 html.dark .bg-surface.text-primary:hover,
 html.dark .hover\:bg-primary:hover {
-  background-color: #084A4A;
-  color: #FFFFFF;
+  background-color: rgb(var(--c-primary, 8 74 74));
+  color: rgb(var(--c-on-primary, 255 255 255));
 }
 
-html.dark input,
+html.dark input:not([type="hidden"]),
 html.dark select,
 html.dark textarea {
-  background-color: #16191F;
-  color: #F3F4F6;
-  border-color: #2C3038;
+  background-color: rgb(var(--c-surface-alt, 25 28 34));
+  color: rgb(var(--c-on-surface, 243 244 246));
+  border-color: rgb(var(--c-outline, 44 48 56));
 }
 
 html.dark select option {
-  background-color: #16191F;
-  color: #F3F4F6;
+  background-color: rgb(var(--c-surface-alt, 25 28 34));
+  color: rgb(var(--c-on-surface, 243 244 246));
 }
 
 /* Subtle Connected Honeycomb Background (Lightweight 2-Layer SVG Pattern + Smooth Cross-Dissolve) */
@@ -227,14 +198,14 @@ header nav a::after {
   bottom: -4px;
   height: 2px;
   border-radius: 9999px;
-  background-color: #084A4A;
+  background-color: rgb(var(--c-primary, 8 74 74));
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.dark header nav a::after {
-  background-color: #52D1C6;
+  background-color: rgb(var(--c-primary-accent-dark, 82 209 198));
 }
 
 header nav a:hover::after,
@@ -263,7 +234,7 @@ header nav a[aria-current="page"]::after {
 
 .theme-toggle-btn:hover,
 .theme-toggle-btn.is-touched {
-  border-color: #084A4A;
+  border-color: rgb(var(--c-primary, 8 74 74));
   transform: translateY(-1px);
 }
 
@@ -273,7 +244,7 @@ header nav a[aria-current="page"]::after {
 
 html.dark .theme-toggle-btn:hover,
 html.dark .theme-toggle-btn.is-touched {
-  border-color: #52D1C6;
+  border-color: rgb(var(--c-primary-accent-dark, 82 209 198));
 }
 
 .theme-toggle-track-icons {
@@ -292,8 +263,8 @@ html.dark .theme-toggle-btn.is-touched {
   width: 26px;
   height: 26px;
   border-radius: 9999px;
-  background-color: #084A4A;
-  color: #FFFFFF;
+  background-color: rgb(var(--c-primary, 8 74 74));
+  color: rgb(var(--c-on-primary, 255 255 255));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -304,8 +275,8 @@ html.dark .theme-toggle-btn.is-touched {
 
 html.dark .theme-toggle-thumb {
   transform: translateX(26px);
-  background-color: #C8A260;
-  color: #141517;
+  background-color: rgb(var(--c-secondary, 200 162 96));
+  color: rgb(var(--c-on-secondary, 20 21 23));
 }
 
 h1, h2, h3, h4, .font-headline, .font-display {
@@ -741,56 +712,6 @@ html.dark .stage-wipe {
   border-radius: 0;
 }
 
-/* Specular Radial + Diagonal Shine Across Product & Stage */
-.stage-shine {
-  position: absolute;
-  inset: 0;
-  z-index: 13;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  background: radial-gradient(
-    circle 210px at var(--gx, 50%) var(--gy, 42%),
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.14) 45%,
-    transparent 72%
-  );
-  transition: opacity 280ms ease-out;
-}
-
-.stage-shine::after {
-  content: "";
-  position: absolute;
-  inset: -25% -40%;
-  background: linear-gradient(
-    114deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.36) 50%,
-    transparent 66%
-  );
-  transform: translateX(-85%);
-  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.product-card:hover .stage-shine,
-.product-card.is-touched .stage-shine {
-  opacity: 1;
-}
-
-.product-card:hover .stage-shine::after,
-.product-card.is-touched .stage-shine::after {
-  transform: translateX(85%);
-}
-
-.product-stage:has(.hover-3d > div:nth-of-type(1):hover) .stage-shine { --gx: 18%; --gy: 18%; }
-.product-stage:has(.hover-3d > div:nth-of-type(2):hover) .stage-shine { --gx: 50%; --gy: 18%; }
-.product-stage:has(.hover-3d > div:nth-of-type(3):hover) .stage-shine { --gx: 82%; --gy: 18%; }
-.product-stage:has(.hover-3d > div:nth-of-type(4):hover) .stage-shine { --gx: 18%; --gy: 50%; }
-.product-stage:has(.hover-3d > div:nth-of-type(5):hover) .stage-shine { --gx: 82%; --gy: 50%; }
-.product-stage:has(.hover-3d > div:nth-of-type(6):hover) .stage-shine { --gx: 18%; --gy: 82%; }
-.product-stage:has(.hover-3d > div:nth-of-type(7):hover) .stage-shine { --gx: 50%; --gy: 82%; }
-.product-stage:has(.hover-3d > div:nth-of-type(8):hover) .stage-shine { --gx: 82%; --gy: 82%; }
-
 .product-stage img {
   position: relative;
   z-index: 3;
@@ -804,7 +725,7 @@ html.dark .stage-wipe {
 .product-card:hover .product-stage img,
 .product-card.is-touched .product-stage img {
   transform: translateY(-4px) scale(1.04);
-  filter: drop-shadow(0 22px 32px rgba(20, 21, 23, 0.28)) brightness(1.04);
+  filter: drop-shadow(0 22px 32px rgba(20, 21, 23, 0.28));
 }
 
 .product-cert-badge {
@@ -1060,7 +981,7 @@ html.reveal-ready .footer-col.is-revealed {
 .footer-wordmark-fill {
   position: absolute;
   inset: 0;
-  color: rgba(200, 162, 96, 0.62);
+  color: rgb(var(--c-secondary, 200 162 96) / 0.68);
   clip-path: inset(100% 0 0 0);
   transition: clip-path 820ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   pointer-events: none;
@@ -1266,8 +1187,6 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   .hover-3d > .product-cutout-figure,
   .product-stage,
   .stage-wipe,
-  .stage-shine,
-  .stage-shine::after,
   .product-stage img,
   .product-cert-badge,
   .footer-wordmark-fill,
