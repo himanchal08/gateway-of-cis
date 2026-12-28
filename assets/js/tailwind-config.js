@@ -54,7 +54,7 @@ globalThis.tailwind.config = {
         'section-sm': '48px',
         'section-md': '72px',
         'section-lg': '96px',
-        'page-x': '64px',
+        'page-x': '32px',
       },
       fontFamily: {
         'display': ['"Schibsted Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],

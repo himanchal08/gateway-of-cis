@@ -348,7 +348,6 @@
       cards.forEach(function (card, i) {
         var isActive = i === index;
         var eyebrow = card.querySelector('.process-eyebrow');
-        var mobileLine = card.querySelector('.process-mobile-line');
 
         card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
 
@@ -359,20 +358,12 @@
             eyebrow.classList.remove('text-secondary-muted');
             eyebrow.classList.add('text-primary');
           }
-          if (mobileLine) {
-            mobileLine.classList.remove('h-px', 'bg-outline');
-            mobileLine.classList.add('h-0.5', 'bg-primary');
-          }
         } else {
           card.classList.remove('bg-primary-container/30', 'border-primary');
           card.classList.add('bg-surface', 'border-outline');
           if (eyebrow) {
             eyebrow.classList.remove('text-primary');
             eyebrow.classList.add('text-secondary-muted');
-          }
-          if (mobileLine) {
-            mobileLine.classList.remove('h-0.5', 'bg-primary');
-            mobileLine.classList.add('h-px', 'bg-outline');
           }
         }
       });
@@ -408,11 +399,89 @@
     });
   }
 
+  /* 6. Smooth FAQ Accordion Opening & Closing */
+  function initSmoothAccordions() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('details[name="faq-cis"]'));
+    if (!items.length) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateClose(details) {
+      var content = details.querySelector('.faq-content');
+      if (!details.open) return;
+      if (!content || reducedMotion) {
+        details.open = false;
+        return;
+      }
+
+      if (details._faqTimer) clearTimeout(details._faqTimer);
+      content.style.height = content.scrollHeight + 'px';
+      content.style.opacity = '1';
+      content.getBoundingClientRect();
+
+      requestAnimationFrame(function () {
+        content.style.height = '0px';
+        content.style.opacity = '0';
+      });
+
+      details._faqTimer = setTimeout(function () {
+        details.open = false;
+        content.style.height = '';
+        content.style.opacity = '';
+      }, 290);
+    }
+
+    function animateOpen(details) {
+      var content = details.querySelector('.faq-content');
+      if (!content || reducedMotion) {
+        details.open = true;
+        return;
+      }
+
+      if (details._faqTimer) clearTimeout(details._faqTimer);
+      details.open = true;
+      var targetHeight = content.scrollHeight;
+      content.style.height = '0px';
+      content.style.opacity = '0';
+      content.getBoundingClientRect();
+
+      requestAnimationFrame(function () {
+        content.style.height = targetHeight + 'px';
+        content.style.opacity = '1';
+      });
+
+      details._faqTimer = setTimeout(function () {
+        content.style.height = '';
+        content.style.opacity = '';
+      }, 290);
+    }
+
+    items.forEach(function (details) {
+      var summary = details.querySelector('summary');
+      if (!summary) return;
+
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (details.open) {
+          animateClose(details);
+        } else {
+          items.forEach(function (other) {
+            if (other !== details && other.open) {
+              animateClose(other);
+            }
+          });
+          animateOpen(details);
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMobileNav();
     initHomepageInquiry();
     initRfqModal();
     initProductCatalog();
     initProcessStepTrack();
+    initSmoothAccordions();
   });
 })();
