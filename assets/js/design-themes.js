@@ -379,4 +379,101 @@
       });
     }
   });
+
+  /* ========================================================================
+     4. TACTILE UI LIFECYCLE (Recessed Track Gliding Thumb + Hardware LED Indicators)
+     ======================================================================== */
+  engine.registerDesign('tactile', {
+    mount: function (ctx) {
+      /* A. Product Shelf Recessed Segmented Track + Gliding Raised Thumb */
+      var tablist = document.querySelector('[role="tablist"][aria-label="Product Categories"]');
+      var thumbEl = null;
+
+      function syncTrackThumb() {
+        if (!tablist || !thumbEl) return;
+        var activePill = tablist.querySelector('.filter-pill.bg-primary') || tablist.querySelector('.filter-pill');
+        if (!activePill) {
+          thumbEl.style.opacity = '0';
+          return;
+        }
+        var x = activePill.offsetLeft;
+        var y = activePill.offsetTop;
+        var w = activePill.offsetWidth;
+        var h = activePill.offsetHeight;
+        if (w > 0 && h > 0) {
+          thumbEl.style.opacity = '1';
+          thumbEl.style.transform =
+            'translate3d(' + x + 'px, ' + y + 'px, 0) scaleX(' + (w / 100).toFixed(4) + ') scaleY(' + (h / 36).toFixed(4) + ')';
+        }
+      }
+
+      if (tablist) {
+        tablist.classList.add('tactile-recess-track');
+        thumbEl = document.createElement('span');
+        thumbEl.className = 'tactile-track-thumb';
+        thumbEl.setAttribute('aria-hidden', 'true');
+        tablist.insertBefore(thumbEl, tablist.firstChild);
+
+        var prevTr = thumbEl.style.transition;
+        thumbEl.style.transition = 'none';
+        syncTrackThumb();
+        thumbEl.getBoundingClientRect();
+        thumbEl.style.transition = prevTr;
+
+        ctx.registerListener(tablist, 'click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('.filter-pill')) {
+            ctx.registerRaf(requestAnimationFrame(syncTrackThumb));
+          }
+        });
+
+        var resetBtn = document.getElementById('reset-filters-btn');
+        if (resetBtn) {
+          ctx.registerListener(resetBtn, 'click', function () {
+            ctx.registerRaf(requestAnimationFrame(syncTrackThumb));
+          });
+        }
+
+        if ('ResizeObserver' in window) {
+          var ro = ctx.registerObserver(new ResizeObserver(syncTrackThumb));
+          ro.observe(tablist);
+        } else {
+          ctx.registerListener(window, 'resize', syncTrackThumb, { passive: true });
+        }
+      }
+
+      /* B. Tactile LED Indicator Dots on Hardware Cards (.stat-tile, .process-card, .product-card) */
+      var leds = [];
+      document.querySelectorAll('.stat-tile, .process-card, .product-card').forEach(function (card) {
+        var dot = document.createElement('span');
+        dot.className = 'tactile-led';
+        dot.setAttribute('aria-hidden', 'true');
+        card.appendChild(dot);
+        leds.push(dot);
+      });
+
+      /* C. Tactile Brass Status Indicator Dot on Tashkent Hub Pill */
+      var hubPill = null;
+      var hubDot = null;
+      document.querySelectorAll('main > section:first-child .material-symbols-outlined').forEach(function (icon) {
+        if (icon.textContent && icon.textContent.trim() === 'schedule' && icon.parentElement) {
+          hubPill = icon.parentElement;
+        }
+      });
+      if (hubPill) {
+        hubDot = document.createElement('span');
+        hubDot.className = 'tactile-hub-dot';
+        hubDot.setAttribute('aria-hidden', 'true');
+        hubPill.insertBefore(hubDot, hubPill.firstChild);
+      }
+
+      ctx.onCleanup(function () {
+        if (tablist) tablist.classList.remove('tactile-recess-track');
+        if (thumbEl && thumbEl.parentNode) thumbEl.parentNode.removeChild(thumbEl);
+        leds.forEach(function (dot) {
+          if (dot.parentNode) dot.parentNode.removeChild(dot);
+        });
+        if (hubDot && hubDot.parentNode) hubDot.parentNode.removeChild(hubDot);
+      });
+    }
+  });
 })();
