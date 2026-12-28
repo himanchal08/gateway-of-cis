@@ -659,4 +659,58 @@
       });
     }
   });
+
+  /* ========================================================================
+     6. DARK TECH NOIR LIFECYCLE (Telemetry Bar + Tashkent Pulse + Terminal HS Prefixes)
+     ======================================================================== */
+  engine.registerDesign('noir', {
+    mount: function () {
+      /* A. Hero Telemetry Strip */
+      var heroSection = document.querySelector('main > section:first-child');
+      var telemetryEl = null;
+      if (heroSection && heroSection.parentNode) {
+        telemetryEl = document.createElement('div');
+        telemetryEl.id = 'noir-telemetry-bar';
+        telemetryEl.className = 'noir-telemetry-bar px-4 sm:px-6 lg:px-8 py-2.5';
+        telemetryEl.innerHTML =
+          '<div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-on-surface">' +
+          '  <span class="inline-flex items-center gap-2"><span class="noir-live-dot" aria-hidden="true"></span><span>ACTIVE HUB::TASHKENT</span></span>' +
+          '  <span class="text-on-surface-muted">CORRIDOR::IND\u2194UZB/KGZ</span>' +
+          '  <span class="text-on-surface-muted">DESK_SLA::&lt;2H</span>' +
+          '  <span class="text-on-surface-muted">QUOTE_SLA::48H</span>' +
+          '  <span class="text-secondary">VERIFY::WHO-GMP / NMC / ISO</span>' +
+          '</div>';
+        heroSection.parentNode.insertBefore(telemetryEl, heroSection.nextSibling);
+      }
+
+      /* B. Pulsing Status Dot on Hero Tashkent Pill */
+      var hubDot = null;
+      document.querySelectorAll('main > section:first-child .material-symbols-outlined').forEach(function (icon) {
+        if (icon.textContent && icon.textContent.trim() === 'schedule' && icon.parentElement) {
+          hubDot = document.createElement('span');
+          hubDot.className = 'noir-live-dot';
+          hubDot.setAttribute('aria-hidden', 'true');
+          icon.parentElement.insertBefore(hubDot, icon.parentElement.firstChild);
+        }
+      });
+
+      /* C. Terminal Telemetry Prefixes on Spec Values (HS::3004.90) */
+      var prefixedNodes = [];
+      document.querySelectorAll('.product-card .spec-value').forEach(function (el) {
+        var txt = el.textContent ? el.textContent.trim() : '';
+        if (/^\d{4}\.\d{2}$/.test(txt)) {
+          prefixedNodes.push({ el: el, original: el.textContent });
+          el.textContent = 'HS::' + txt;
+        }
+      });
+
+      return function () {
+        if (telemetryEl && telemetryEl.parentNode) telemetryEl.parentNode.removeChild(telemetryEl);
+        if (hubDot && hubDot.parentNode) hubDot.parentNode.removeChild(hubDot);
+        prefixedNodes.forEach(function (item) {
+          item.el.textContent = item.original;
+        });
+      };
+    }
+  });
 })();

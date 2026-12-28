@@ -1452,14 +1452,277 @@ html[data-design="kinetic"] .kinetic-scroll-heading {
   }
 }
 
-/* 6. Dark Tech Noir (Auto-defaults to dark on first selection; toggleable) */
+/* 6. Dark Tech Noir (Precision Cross-Border Trade Terminal — Zero Purple/Cyan Clichés) */
 html[data-design="noir"] {
   --font-display: var(--font-archivo);
   --font-body: var(--font-plex);
   --font-mono: var(--font-ibm-mono);
+  --r-sm: 1px;
+  --r-default: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 3px;
 }
-html[data-design="noir"][data-mode="light"] { /* Noir Light placeholder */ }
-html[data-design="noir"][data-mode="dark"] { /* Noir Dark placeholder */ }
+
+/* Crisp Daylight Terminal Light Companion */
+html[data-design="noir"][data-mode="light"] {
+  --c-surface: 239 242 240;                /* Technical Cool-Alabaster Instrument Panel */
+  --c-surface-alt: 228 233 230;            /* Recessed Console Surface */
+  --c-on-surface: 14 19 19;                /* Stark Terminal Carbon Ink */
+  --c-on-surface-muted: 70 82 80;
+  --c-outline: 188 198 194;                /* Crisp Blueprint Hairline */
+
+  --c-primary: 12 60 60;                   /* Logo Deep Teal */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 20 82 82;
+  --c-primary-deep: 7 43 43;
+  --c-primary-container: 210 222 220;
+  --c-on-primary-container: 12 60 60;
+
+  --c-secondary: 180 132 60;               /* Sampled Brass Signal */
+  --c-secondary-muted: 136 92 26;
+  --c-secondary-container: 242 232 212;
+  --c-on-secondary-container: 66 44 12;
+
+  --c-surface-dark: 12 16 16;
+  --c-surface-dark-elevated: 19 25 25;
+  --c-on-dark-muted: 174 188 186;
+  --c-outline-dark: 38 48 48;
+}
+
+/* Signature Dark Terminal Obsidian */
+html[data-design="noir"][data-mode="dark"] {
+  --c-surface: 11 14 14;                   /* #0B0E0E Deep Matte Carbon */
+  --c-surface-alt: 18 22 22;               /* #121616 Terminal Bay Surface */
+  --c-on-surface: 240 244 242;             /* Crisp Signal White */
+  --c-on-surface-muted: 158 172 170;
+  --c-outline: 38 48 47;                   /* Subtle Structural Grid Border */
+
+  --c-primary: 20 82 82;                   /* Deep Logo Teal Command Fill */
+  --c-on-primary: 255 255 255;
+  --c-primary-hover: 28 102 102;
+  --c-primary-deep: 7 43 43;
+  --c-primary-accent-dark: 204 168 96;     /* #CCA860 Warm Logo Brass Signal */
+  --c-primary-border-dark: 160 130 74;
+  --c-primary-container: 24 42 40;
+  --c-on-primary-container: 216 228 228;
+
+  --c-secondary: 204 168 96;
+  --c-secondary-muted: 204 168 96;
+
+  --c-surface-dark: 8 11 11;
+  --c-surface-dark-elevated: 15 20 20;
+  --c-outline-dark: 34 44 43;
+}
+
+html[data-design="noir"] h1,
+html[data-design="noir"] h2,
+html[data-design="noir"] h3,
+html[data-design="noir"] .font-headline {
+  font-family: var(--font-display);
+  letter-spacing: -0.024em;
+  font-weight: 700;
+}
+
+html[data-design="noir"] .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* Ultra-Subtle Architectural Coordinate Gridlines */
+html[data-design="noir"] #theme-hex-backdrop::before {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(12, 60, 60, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 60, 60, 0.06) 1px, transparent 1px);
+}
+
+html[data-design="noir"][data-mode="dark"] #theme-hex-backdrop::after {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(216, 228, 228, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 228, 228, 0.045) 1px, transparent 1px);
+}
+
+/* Section Corner Crosshairs (+) at Key Section Intersections */
+html[data-design="noir"] main > section:not(:first-child) > .max-w-\[1400px\] {
+  position: relative;
+}
+
+html[data-design="noir"] main > section:not(:first-child) > .max-w-\[1400px\]::before,
+html[data-design="noir"] main > section:not(:first-child) > .max-w-\[1400px\]::after {
+  content: "+";
+  position: absolute;
+  top: -12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: rgb(var(--c-secondary));
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+html[data-design="noir"] main > section:not(:first-child) > .max-w-\[1400px\]::before {
+  left: -4px;
+}
+
+html[data-design="noir"] main > section:not(:first-child) > .max-w-\[1400px\]::after {
+  right: -4px;
+}
+
+/* Structured Hero Telemetry Strip */
+html[data-design="noir"] .noir-telemetry-bar {
+  border-top: 1px solid rgb(var(--c-outline));
+  border-bottom: 1px solid rgb(var(--c-outline));
+  background-color: rgb(var(--c-surface-alt));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes noirStatusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+html[data-design="noir"] .noir-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: rgb(var(--c-secondary));
+  animation: noirStatusPulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* High-Density Trade Terminal Product Cards + Sharp Active Borders */
+html[data-design="noir"] [data-component-type="card"]:not(.bg-primary),
+html[data-design="noir"] .product-card,
+html[data-design="noir"] .process-card,
+html[data-design="noir"] .spotlight-card {
+  position: relative;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-design="noir"] .product-card {
+  padding: 16px !important;
+  gap: 12px !important;
+}
+
+html[data-design="noir"] .product-stage {
+  border-radius: 2px !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="noir"] .product-cert-badge,
+html[data-design="noir"] .filter-pill,
+html[data-design="noir"] .quick-pill,
+html[data-design="noir"] [data-component-type="button"],
+html[data-design="noir"] .quote-trigger {
+  border-radius: 2px !important;
+}
+
+/* Left-to-Right Background Sweep (scaleX) & Corner-Bracket Highlight on Hover (Zero Glow) */
+html[data-design="noir"] .quote-trigger,
+html[data-design="noir"] .quick-pill,
+html[data-design="noir"] .filter-pill:not(.bg-primary) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-design="noir"] .quote-trigger > *,
+html[data-design="noir"] .quick-pill > *,
+html[data-design="noir"] .filter-pill:not(.bg-primary) > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-design="noir"] .quote-trigger::before,
+html[data-design="noir"] .quick-pill::before,
+html[data-design="noir"] .filter-pill:not(.bg-primary)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--c-primary-container));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html[data-design="noir"] .quote-trigger:hover::before,
+html[data-design="noir"] .quick-pill:hover::before,
+html[data-design="noir"] .filter-pill:not(.bg-primary):hover::before {
+  transform: scaleX(1);
+}
+
+html[data-design="noir"] .quote-trigger:hover {
+  color: rgb(var(--c-on-surface)) !important;
+  border-color: rgb(var(--c-secondary)) !important;
+}
+
+/* Corner-Bracket Framing on Card Hover */
+html[data-design="noir"] .product-card::after,
+html[data-design="noir"] .process-card::after,
+html[data-design="noir"] .stat-tile::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-top: 2px solid rgb(var(--c-secondary));
+  border-left: 2px solid rgb(var(--c-secondary));
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+  pointer-events: none;
+  z-index: 5;
+}
+
+html[data-design="noir"] .product-card:hover,
+html[data-design="noir"] .process-card:hover,
+html[data-design="noir"] .stat-tile:hover {
+  transform: none !important;
+  border-color: rgb(var(--c-secondary)) !important;
+  box-shadow: none !important;
+}
+
+html[data-design="noir"] .product-card:hover::after,
+html[data-design="noir"] .process-card:hover::after,
+html[data-design="noir"] .stat-tile:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Crisp 180ms Technical Snap Transitions on Modals & Dropdowns (Zero Blur) */
+html[data-design="noir"] #rfq-modal-backdrop,
+html[data-design="noir"] #rfq-modal-backdrop > div,
+html[data-design="noir"] .custom-dropdown-menu {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="noir"] .noir-live-dot {
+    animation: none;
+  }
+
+  html[data-design="noir"] .quote-trigger::before,
+  html[data-design="noir"] .quick-pill::before,
+  html[data-design="noir"] .filter-pill::before,
+  html[data-design="noir"] .product-card::after,
+  html[data-design="noir"] .process-card::after,
+  html[data-design="noir"] .stat-tile::after {
+    transition: none;
+  }
+}
 
 /* 7. Neo-Brutalism */
 html[data-design="brutal"] {
