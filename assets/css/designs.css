@@ -645,7 +645,7 @@ html[data-design="glass"] .band-surface-alt {
     background-color: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(14px) saturate(145%);
     -webkit-backdrop-filter: blur(14px) saturate(145%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 30px -16px rgba(12, 60, 60, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 30px -16px rgba(0, 0, 0, 0.16);
   }
 
   html[data-design="glass"][data-mode="dark"] header {
@@ -682,7 +682,7 @@ html[data-design="glass"] details[data-faq-item] {
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 14px 34px -18px rgba(12, 60, 60, 0.16);
+    0 14px 34px -18px rgba(0, 0, 0, 0.16);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
@@ -707,7 +707,7 @@ html[data-design="glass"] .spotlight-card:hover {
   border-color: rgba(180, 132, 60, 0.55);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 20px 42px -16px rgba(12, 60, 60, 0.22);
+    0 20px 42px -16px rgba(0, 0, 0, 0.22);
 }
 
 html[data-design="glass"][data-mode="dark"] [data-component-type="card"]:not(.bg-primary):not(.bg-surface-dark):hover,

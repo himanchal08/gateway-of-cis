@@ -1122,13 +1122,15 @@ button.is-touched > .arrow-fwd-icon {
 }
 
 .custom-dropdown-trigger[aria-expanded="true"] {
-  border-color: #084A4A;
-  box-shadow: 0 0 0 1px #084A4A;
+  border-color: rgb(var(--c-primary, 12 60 60));
+  outline: 1px solid rgb(var(--c-primary, 12 60 60));
+  outline-offset: 0;
 }
 
 html.dark .custom-dropdown-trigger[aria-expanded="true"] {
-  border-color: #52D1C6;
-  box-shadow: 0 0 0 1px #52D1C6;
+  border-color: rgb(var(--c-primary-accent-dark, 156 180 180));
+  outline: 1px solid rgb(var(--c-primary-accent-dark, 156 180 180));
+  outline-offset: 0;
 }
 
 .custom-dropdown-chevron {
