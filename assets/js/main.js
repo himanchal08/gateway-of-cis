@@ -1048,7 +1048,7 @@
 
   /* 10. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
   function initTouchHoverFeedback() {
-    var selector = '.brand-logo-link, .theme-toggle-btn, .link-underline, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, .footer-word-item, #back-to-top, .custom-dropdown-trigger';
+    var selector = '.brand-logo-link, .theme-toggle-btn, .link-underline, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, .footer-wordmark-wrap, #back-to-top, .custom-dropdown-trigger';
 
     document.addEventListener('touchstart', function (e) {
       var target = e.target && e.target.closest ? e.target.closest(selector) : null;

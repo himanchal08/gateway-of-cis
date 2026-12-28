@@ -593,7 +593,95 @@ html.reveal-ready .dual-checklist.is-revealed .dual-check-item {
   animation: cardFilterEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Svarn-Inspired Cutout Product Stage + Curved Liquid Wipe Hover */
+/* Global Pointer Cursor on All Interactive & Hoverable Elements */
+a,
+button:not(:disabled),
+summary,
+select,
+[role="button"],
+[role="tab"],
+[role="option"],
+[data-component-type="button"],
+[data-component-type="card"],
+.product-card,
+.hover-3d,
+.hover-3d > div,
+.process-card,
+.spotlight-card,
+.stat-tile,
+.bento-photo-card,
+.bento-shelf-card,
+.bento-thumb,
+.sla-benchmark-card,
+.faq-trigger,
+.quick-pill,
+.filter-pill,
+.urgency-pill,
+.quote-trigger,
+.theme-toggle-btn,
+.footer-hub-pill,
+.footer-link,
+.footer-contact-item,
+.footer-wordmark-wrap,
+.custom-dropdown-trigger,
+#back-to-top {
+  cursor: pointer;
+}
+
+/* DaisyUI-Style 8-Zone 3D Tilt + Svarn Cutout Product Stage */
+.hover-3d {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.hover-3d > :first-child {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  margin: 0;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+  will-change: transform;
+}
+
+.hover-3d > div {
+  position: relative;
+  z-index: 12;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.hover-3d > div:nth-of-type(1) { grid-column: 1 / 2; grid-row: 1 / 2; }
+.hover-3d > div:nth-of-type(2) { grid-column: 2 / 3; grid-row: 1 / 2; }
+.hover-3d > div:nth-of-type(3) { grid-column: 3 / 4; grid-row: 1 / 2; }
+.hover-3d > div:nth-of-type(4) { grid-column: 1 / 2; grid-row: 2 / 3; }
+.hover-3d > div:nth-of-type(5) { grid-column: 3 / 4; grid-row: 2 / 3; }
+.hover-3d > div:nth-of-type(6) { grid-column: 1 / 2; grid-row: 3 / 4; }
+.hover-3d > div:nth-of-type(7) { grid-column: 2 / 3; grid-row: 3 / 4; }
+.hover-3d > div:nth-of-type(8) { grid-column: 3 / 4; grid-row: 3 / 4; }
+
+.hover-3d:hover > :first-child {
+  --s: 1.025;
+  border-color: rgba(200, 162, 96, 0.85);
+  box-shadow: 0 22px 42px -16px rgba(20, 21, 23, 0.28);
+}
+
+.hover-3d:has(> div:nth-of-type(1):hover) > :first-child { --rx: 10deg; --ry: -10deg; }
+.hover-3d:has(> div:nth-of-type(2):hover) > :first-child { --rx: 11deg; --ry: 0deg; }
+.hover-3d:has(> div:nth-of-type(3):hover) > :first-child { --rx: 10deg; --ry: 10deg; }
+.hover-3d:has(> div:nth-of-type(4):hover) > :first-child { --rx: 0deg;  --ry: -11deg; }
+.hover-3d:has(> div:nth-of-type(5):hover) > :first-child { --rx: 0deg;  --ry: 11deg; }
+.hover-3d:has(> div:nth-of-type(6):hover) > :first-child { --rx: -10deg; --ry: -10deg; }
+.hover-3d:has(> div:nth-of-type(7):hover) > :first-child { --rx: -11deg; --ry: 0deg; }
+.hover-3d:has(> div:nth-of-type(8):hover) > :first-child { --rx: -10deg; --ry: 10deg; }
+
 .product-card {
   position: relative;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease-out, box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -638,7 +726,7 @@ html.dark .product-stage {
   right: -12%;
   bottom: -4%;
   height: 112%;
-  background: var(--stage-tint, #D7C39B);
+  background: var(--stage-tint, #DFC690);
   border-radius: 44% 48% 0 0 / 16% 18% 0 0;
   transform: translateY(104%);
   transition:
@@ -649,11 +737,12 @@ html.dark .product-stage {
 }
 
 html.dark .stage-wipe {
-  background: color-mix(in srgb, var(--stage-tint, #D7C39B) 36%, #132A29);
+  background: color-mix(in srgb, var(--stage-tint, #DFC690) 52%, #122322);
 }
 
 .product-card:hover .stage-wipe,
-.product-card.is-touched .stage-wipe {
+.product-card.is-touched .stage-wipe,
+.hover-3d:hover .stage-wipe {
   transform: translateY(0%);
   border-radius: 0;
 }
@@ -669,9 +758,10 @@ html.dark .stage-wipe {
 }
 
 .product-card:hover .product-stage img,
-.product-card.is-touched .product-stage img {
-  transform: translateY(-4px) scale(1.06);
-  filter: drop-shadow(0 18px 28px rgba(20, 21, 23, 0.24));
+.product-card.is-touched .product-stage img,
+.hover-3d:hover .product-stage img {
+  transform: translateY(-6px) scale(1.07);
+  filter: drop-shadow(0 20px 30px rgba(20, 21, 23, 0.28));
 }
 
 .product-cert-badge {
@@ -907,8 +997,8 @@ html.reveal-ready .footer-col.is-revealed {
   transform: scale(1.06);
 }
 
-.footer-wordmark-row {
-  font-size: clamp(2.05rem, 9vw, 9rem);
+.footer-wordmark-wrap {
+  font-size: clamp(2.15rem, 9.2vw, 9.25rem);
   line-height: 0.94;
 }
 
@@ -916,6 +1006,7 @@ html.reveal-ready .footer-col.is-revealed {
   font-size: inherit;
   line-height: 0.94;
   letter-spacing: -0.025em;
+  word-spacing: -0.08em;
   white-space: nowrap;
 }
 
@@ -932,8 +1023,8 @@ html.reveal-ready .footer-col.is-revealed {
   pointer-events: none;
 }
 
-.footer-word-item:hover .footer-wordmark-fill,
-.footer-word-item.is-touched .footer-wordmark-fill {
+.footer-wordmark-wrap:hover .footer-wordmark-fill,
+.footer-wordmark-wrap.is-touched .footer-wordmark-fill {
   clip-path: inset(0% 0 0 0);
 }
 
@@ -1129,6 +1220,7 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   .dual-check-icon,
   .search-field-wrap::after,
   .spotlight-thumb,
+  .hover-3d > :first-child,
   .product-stage,
   .stage-wipe,
   .product-stage img,

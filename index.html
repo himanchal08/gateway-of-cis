@@ -13,7 +13,7 @@
   <script>try{if(localStorage.getItem('cis-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="assets/js/tailwind-config.js"></script>
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261230">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div id="theme-hex-backdrop" aria-hidden="true"></div>
@@ -811,22 +811,12 @@
         </div>
       </div>
 
-      <!-- Subtle Word-by-Word Liquid-Fill Footer Wordmark -->
+      <!-- Subtle Liquid-Fill Footer Wordmark -->
       <div class="border-t border-outline-dark/80 pt-gutter-lg pb-gutter-xs select-none">
         <div class="max-w-[1440px] mx-auto px-gutter-md text-center">
-          <div class="footer-wordmark-row inline-flex items-baseline justify-center gap-[0.26em] max-w-full">
-            <span class="footer-word-item relative inline-block leading-none cursor-default">
-              <span class="footer-wordmark footer-wordmark-base block font-headline font-extrabold uppercase">GATEWAY</span>
-              <span aria-hidden="true" class="footer-wordmark footer-wordmark-fill block font-headline font-extrabold uppercase">GATEWAY</span>
-            </span>
-            <span class="footer-word-item relative inline-block leading-none cursor-default">
-              <span class="footer-wordmark footer-wordmark-base block font-headline font-extrabold uppercase">OF</span>
-              <span aria-hidden="true" class="footer-wordmark footer-wordmark-fill block font-headline font-extrabold uppercase">OF</span>
-            </span>
-            <span class="footer-word-item relative inline-block leading-none cursor-default">
-              <span class="footer-wordmark footer-wordmark-base block font-headline font-extrabold uppercase">CIS</span>
-              <span aria-hidden="true" class="footer-wordmark footer-wordmark-fill block font-headline font-extrabold uppercase">CIS</span>
-            </span>
+          <div class="footer-wordmark-wrap relative inline-block max-w-full cursor-pointer">
+            <span class="footer-wordmark footer-wordmark-base block font-headline font-extrabold uppercase">GATEWAY OF CIS</span>
+            <span aria-hidden="true" class="footer-wordmark footer-wordmark-fill absolute inset-0 block font-headline font-extrabold uppercase pointer-events-none">GATEWAY OF CIS</span>
           </div>
         </div>
       </div>
@@ -838,6 +828,6 @@
     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
   </button>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261230"></script>
 </body>
 </html>
