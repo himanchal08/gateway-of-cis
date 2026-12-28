@@ -1987,11 +1987,217 @@ html[data-design="brutal"] .product-card .grid.grid-cols-2 > div.border-r {
   }
 }
 
-/* 8. Organic Minimalism */
+/* 8. Organic Minimalism (Calm Hospitality Trust — Warm Oat, Moss & Forest Earth) */
 html[data-design="organic"] {
   --font-display: var(--font-newsreader);
-  --font-body: var(--font-bricolage);
+  --font-body: var(--font-plex);
   --font-mono: var(--font-ibm-mono);
+  --r-sm: 12px;
+  --r-default: 16px;
+  --r-md: 20px;
+  --r-lg: 24px;
+  --r-xl: 28px;
 }
-html[data-design="organic"][data-mode="light"] { /* Organic Light placeholder */ }
-html[data-design="organic"][data-mode="dark"] { /* Organic Dark placeholder */ }
+
+html[data-design="organic"][data-mode="light"] {
+  --c-surface: 245 241 232;                /* Warm Oat Linen #F5F1E8 */
+  --c-surface-alt: 236 230 216;            /* Soft Natural Stone #ECE6D8 */
+  --c-on-surface: 34 41 37;                /* Deep Forest Moss Ink #222925 */
+  --c-on-surface-muted: 92 98 92;
+  --c-outline: 221 214 199;                /* Quiet Low-Contrast 1px Stone Divider */
+
+  --c-primary: 28 74 63;                   /* Calm Logo Forest Sage #1C4A3F */
+  --c-on-primary: 252 250 245;
+  --c-primary-hover: 38 93 80;
+  --c-primary-deep: 19 54 46;
+  --c-primary-container: 222 232 225;
+  --c-on-primary-container: 28 74 63;
+
+  --c-secondary: 180 132 60;               /* Sampled Brass Ochre #B4843C */
+  --c-secondary-muted: 138 96 34;
+  --c-secondary-container: 244 235 218;
+  --c-on-secondary-container: 72 48 16;
+
+  --c-surface-dark: 22 28 25;
+  --c-surface-dark-elevated: 32 40 36;
+  --c-on-dark-muted: 186 194 188;
+  --c-outline-dark: 48 60 54;
+}
+
+html[data-design="organic"][data-mode="dark"] {
+  --c-surface: 20 26 23;                   /* Serene Deep Forest-Earth #141A17 */
+  --c-surface-alt: 28 36 32;               /* Soft Earth Stone #1C2420 */
+  --c-on-surface: 236 232 223;             /* Warm Oat Ink #ECE8DF */
+  --c-on-surface-muted: 170 180 174;
+  --c-outline: 46 58 52;                   /* Quiet Earth Divider */
+
+  --c-primary: 34 86 74;                   /* Deep Botanical Sage */
+  --c-on-primary: 245 243 238;
+  --c-primary-hover: 44 106 91;
+  --c-primary-deep: 16 44 38;
+  --c-primary-accent-dark: 156 180 180;
+  --c-primary-border-dark: 74 110 98;
+  --c-primary-container: 30 50 43;
+  --c-on-primary-container: 218 232 224;
+
+  --c-secondary: 204 168 96;
+  --c-secondary-muted: 204 168 96;
+
+  --c-surface-dark: 16 21 19;
+  --c-surface-dark-elevated: 25 33 29;
+  --c-outline-dark: 42 54 48;
+}
+
+/* Open Humanist Sans (line-height 1.62) + Warm Approachable Serif Headings & Mission Copy */
+html[data-design="organic"] body {
+  font-family: var(--font-body);
+  line-height: 1.62;
+}
+
+html[data-design="organic"] h1,
+html[data-design="organic"] h2,
+html[data-design="organic"] .font-headline,
+html[data-design="organic"] #about .text-body-md {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+html[data-design="organic"] p {
+  line-height: 1.64;
+}
+
+html[data-design="organic"] .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.88;
+}
+
+/* Subtle Paper/Linen Grain (opacity <= 0.03, pointer-events: none) */
+html[data-design="organic"] #theme-hex-backdrop::before {
+  opacity: 0.025;
+  background-size: 140px 140px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-design="organic"][data-mode="dark"] #theme-hex-backdrop::after {
+  opacity: 0.028;
+  background-size: 140px 140px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Expansive Breathing Room Between Sections + Softly Inset Framed Hero Media */
+html[data-design="organic"] main > section:not(:first-child) {
+  padding-top: clamp(56px, 6.5vw, 104px);
+  padding-bottom: clamp(56px, 6.5vw, 104px);
+}
+
+@media (min-width: 768px) {
+  html[data-design="organic"] main > section:first-child {
+    width: min(1368px, calc(100% - 32px));
+    margin: 18px auto 0;
+    border-radius: 28px;
+    overflow: hidden;
+  }
+}
+
+/* Generous Squircle Card Radii (20px-28px) & Full-Pill Controls */
+html[data-design="organic"] [data-component-type="card"],
+html[data-design="organic"] .product-card,
+html[data-design="organic"] .process-card,
+html[data-design="organic"] .spotlight-card,
+html[data-design="organic"] .bento-photo-card,
+html[data-design="organic"] .bento-shelf-card,
+html[data-design="organic"] .sla-benchmark-card,
+html[data-design="organic"] .direct-desk-card {
+  border-radius: 24px !important;
+  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.14);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 420ms ease;
+}
+
+html[data-design="organic"] details[data-faq-item],
+html[data-design="organic"] #rfq-modal-backdrop > div {
+  border-radius: 22px !important;
+}
+
+html[data-design="organic"] .product-stage {
+  background: #F2EDE0 !important;
+  border-radius: 20px !important;
+  border-color: rgb(var(--c-outline)) !important;
+}
+
+html[data-design="organic"][data-mode="dark"] .product-stage {
+  background: #1A221E !important;
+}
+
+html[data-design="organic"] .product-cert-badge,
+html[data-design="organic"] [data-component-type="button"],
+html[data-design="organic"] .quote-trigger,
+html[data-design="organic"] .filter-pill,
+html[data-design="organic"] .quick-pill,
+html[data-design="organic"] .urgency-pill,
+html[data-design="organic"] .role-toggle-btn {
+  border-radius: 9999px !important;
+}
+
+/* Gentle Fluid Hover Lift (-4px), Subtle Image Breath (1.025), and +4px Pill Arrow Glide */
+html[data-design="organic"] [data-component-type="card"]:hover,
+html[data-design="organic"] .product-card:hover,
+html[data-design="organic"] .process-card:hover,
+html[data-design="organic"] .spotlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px -20px rgba(0, 0, 0, 0.22);
+}
+
+html[data-design="organic"] .bento-photo-card img,
+html[data-design="organic"] .bento-thumb img,
+html[data-design="organic"] .spotlight-thumb,
+html[data-design="organic"] .product-stage img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-design="organic"] .bento-photo-card:hover img,
+html[data-design="organic"] .bento-thumb:hover img,
+html[data-design="organic"] .spotlight-card:hover .spotlight-thumb,
+html[data-design="organic"] .product-card:hover .product-stage img {
+  transform: scale(1.025);
+}
+
+html[data-design="organic"] .quote-trigger .arrow-fwd-icon,
+html[data-design="organic"] [data-component-type="button"] .arrow-fwd-icon {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-design="organic"] .quote-trigger:hover .arrow-fwd-icon,
+html[data-design="organic"] [data-component-type="button"]:hover .arrow-fwd-icon {
+  transform: translateX(4px);
+}
+
+/* Unhurried Upward Fade-In Reveals (y: 18px -> 0, 550ms) via IntersectionObserver */
+html[data-design="organic"].organic-motion-ready .organic-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html[data-design="organic"].organic-motion-ready .organic-reveal-item.is-organic-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="organic"] [data-component-type="card"],
+  html[data-design="organic"] .product-card,
+  html[data-design="organic"] .bento-photo-card img,
+  html[data-design="organic"] .bento-thumb img,
+  html[data-design="organic"] .spotlight-thumb,
+  html[data-design="organic"] .product-stage img,
+  html[data-design="organic"] .arrow-fwd-icon,
+  html[data-design="organic"].organic-motion-ready .organic-reveal-item {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -735,4 +735,49 @@
       };
     }
   });
+
+  /* ========================================================================
+     8. ORGANIC MINIMALISM LIFECYCLE (Unhurried 550ms Upward Fade-In Reveals)
+     ======================================================================== */
+  engine.registerDesign('organic', {
+    mount: function (ctx) {
+      var root = document.documentElement;
+      if (ctx.reducedMotion() || !('IntersectionObserver' in window)) return;
+
+      var items = Array.prototype.slice.call(
+        document.querySelectorAll('main section:not(:first-child) [data-component-type="card"], main section:not(:first-child) .product-card, main section:not(:first-child) details[data-faq-item]')
+      );
+      if (!items.length) return;
+
+      root.classList.add('organic-motion-ready');
+      items.forEach(function (el) {
+        el.classList.add('organic-reveal-item');
+      });
+
+      var obs = ctx.registerObserver(new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-organic-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 }));
+
+      var vh = window.innerHeight || 900;
+      items.forEach(function (el) {
+        if (el.getBoundingClientRect().top <= vh * 0.94) {
+          el.classList.add('is-organic-visible');
+        } else {
+          obs.observe(el);
+        }
+      });
+
+      return function () {
+        root.classList.remove('organic-motion-ready');
+        items.forEach(function (el) {
+          el.classList.remove('organic-reveal-item', 'is-organic-visible');
+        });
+      };
+    }
+  });
 })();
