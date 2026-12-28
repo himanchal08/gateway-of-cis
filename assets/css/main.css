@@ -1,4 +1,4 @@
-/* Gateway of CIS — Shared Typography, Theme Variables, Hex Tile Backdrop & Responsive Styles */
+/* Gateway of CIS — Typography, Theme Variables, Honeycomb Backdrop, Animations & Responsive Styles */
 
 :root {
   --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
@@ -29,6 +29,11 @@ html.dark {
   --c-secondary-muted: 200 162 96;
 }
 
+/* Remove mobile browser blue tap highlight everywhere */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
@@ -39,10 +44,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  transition: background-color 360ms ease, color 300ms ease;
+  transition: background-color 340ms ease, color 280ms ease;
 }
 
-/* Dark mode accent contrast refinements (for teal text/borders on dark surfaces) */
+/* Dark mode accent contrast refinements */
 html.dark .text-primary {
   color: #52D1C6;
 }
@@ -78,22 +83,22 @@ html.dark select option {
   color: #F3F4F6;
 }
 
-/* Connected Hexagon Background Grid (3D Flipping Tiles) */
+/* Subtle Connected Honeycomb Background (Small Interlocking Hexagons + Gentle Flip) */
 #theme-hex-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  perspective: 1200px;
+  perspective: 1100px;
   contain: layout style paint;
 }
 
 .hex-tile {
   position: absolute;
-  width: 97px;
-  height: 112px;
-  perspective: 700px;
+  width: 52px;
+  height: 60px;
+  perspective: 460px;
 }
 
 .hex-tile-inner {
@@ -101,7 +106,7 @@ html.dark select option {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--hex-delay, 0ms);
   will-change: transform;
 }
@@ -124,13 +129,13 @@ html.dark .hex-tile-inner {
 }
 
 .hex-face-front polygon {
-  fill: rgba(244, 245, 242, 0.88);
-  stroke: rgba(8, 74, 74, 0.14);
-  stroke-width: 1;
+  fill: rgba(246, 247, 244, 0.65);
+  stroke: rgba(8, 74, 74, 0.11);
+  stroke-width: 0.9;
 }
 
 .hex-tile.is-alt .hex-face-front polygon {
-  fill: rgba(255, 255, 255, 0.94);
+  fill: rgba(255, 255, 255, 0.78);
 }
 
 .hex-face-back {
@@ -138,16 +143,16 @@ html.dark .hex-tile-inner {
 }
 
 .hex-face-back polygon {
-  fill: rgba(22, 26, 32, 0.94);
-  stroke: rgba(82, 209, 198, 0.20);
-  stroke-width: 1;
+  fill: rgba(21, 24, 30, 0.72);
+  stroke: rgba(82, 209, 198, 0.13);
+  stroke-width: 0.9;
 }
 
 .hex-tile.is-alt .hex-face-back polygon {
-  fill: rgba(15, 18, 22, 0.96);
+  fill: rgba(15, 18, 22, 0.80);
 }
 
-/* Main content sits above hex backdrop; light/dark tonal bands reveal subtle hex lattice */
+/* Main content sits above hex backdrop; subtle translucent bands keep honeycomb gently visible */
 .page-shell {
   position: relative;
   z-index: 1;
@@ -157,6 +162,7 @@ html.dark .hex-tile-inner {
 .band-surface-alt {
   padding-left: 1rem;
   padding-right: 1rem;
+  transition: background-color 360ms ease, border-color 280ms ease;
 }
 
 @media (min-width: 640px) {
@@ -184,22 +190,101 @@ html.dark .hex-tile-inner {
 }
 
 .band-surface {
-  background-color: rgb(var(--c-surface) / 0.74);
-  transition: background-color 420ms ease, border-color 300ms ease;
+  background-color: rgb(var(--c-surface) / 0.76);
 }
 
 .band-surface-alt {
-  background-color: rgb(var(--c-surface-alt) / 0.76);
-  transition: background-color 420ms ease, border-color 300ms ease;
+  background-color: rgb(var(--c-surface-alt) / 0.78);
 }
 
-/* During flip animation, reveal the flipping hex wave slightly more clearly */
-html.theme-flipping .band-surface {
-  background-color: rgb(var(--c-surface) / 0.48);
+/* Header scroll progress bar & sticky elevation */
+header {
+  transition: box-shadow 220ms ease, background-color 300ms ease, border-color 260ms ease;
 }
 
-html.theme-flipping .band-surface-alt {
-  background-color: rgb(var(--c-surface-alt) / 0.50);
+header.is-scrolled {
+  box-shadow: 0 8px 24px -12px rgba(20, 21, 23, 0.14);
+}
+
+html.dark header.is-scrolled {
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #084A4A 0%, #C8A260 100%);
+  will-change: transform;
+}
+
+html.dark #scroll-progress-bar {
+  background: linear-gradient(90deg, #52D1C6 0%, #C8A260 100%);
+}
+
+/* Brand Logo Hover & Touch Micro-Interaction */
+.brand-logo-link {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.brand-logo-link img {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.brand-logo-link:hover,
+.brand-logo-link.is-touched {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 18px -6px rgba(8, 74, 74, 0.25);
+}
+
+.brand-logo-link:hover img,
+.brand-logo-link.is-touched img {
+  transform: scale(1.02);
+  filter: drop-shadow(0 2px 6px rgba(200, 162, 96, 0.25));
+}
+
+.brand-logo-link:active {
+  transform: scale(0.97);
+}
+
+/* Navbar animated underline */
+header nav a {
+  position: relative;
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #084A4A;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark header nav a::after {
+  background-color: #52D1C6;
+}
+
+header nav a:hover::after,
+header nav a.is-nav-active::after,
+header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* Sliding Light / Dark Toggle Switch */
@@ -215,15 +300,22 @@ html.theme-flipping .band-surface-alt {
   border: 1px solid rgb(var(--c-outline));
   background-color: rgb(var(--c-surface-alt));
   cursor: pointer;
-  transition: background-color 240ms ease, border-color 240ms ease;
+  transition: background-color 240ms ease, border-color 240ms ease, transform 160ms ease;
   flex-shrink: 0;
 }
 
-.theme-toggle-btn:hover {
+.theme-toggle-btn:hover,
+.theme-toggle-btn.is-touched {
   border-color: #084A4A;
+  transform: translateY(-1px);
 }
 
-html.dark .theme-toggle-btn:hover {
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+html.dark .theme-toggle-btn:hover,
+html.dark .theme-toggle-btn.is-touched {
   border-color: #52D1C6;
 }
 
@@ -318,12 +410,209 @@ summary::-webkit-details-marker {
   background: linear-gradient(0deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.68) 48%, rgba(20, 21, 23, 0.14) 100%);
 }
 
-/* Fluid footer architectural wordmark across all viewports (320px -> 1440px+) */
+/* Scroll Reveal Animations (below-the-fold only; hero stays visible on initial paint) */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Card, Button & Pill Hover + Mobile Touch Micro-Interactions */
+[data-component-type="card"],
+.product-card,
+.process-card {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, box-shadow 240ms ease-out, background-color 180ms ease-out;
+}
+
+[data-component-type="card"]:hover,
+[data-component-type="card"].is-touched,
+.product-card:hover,
+.product-card.is-touched,
+.process-card:hover,
+.process-card.is-touched {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -14px rgba(8, 74, 74, 0.18);
+}
+
+html.dark [data-component-type="card"]:hover,
+html.dark [data-component-type="card"].is-touched,
+html.dark .product-card:hover,
+html.dark .product-card.is-touched,
+html.dark .process-card:hover,
+html.dark .process-card.is-touched {
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.product-card img {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover img,
+.product-card.is-touched img {
+  transform: scale(1.04);
+}
+
+[data-component-type="button"],
+.quick-pill,
+.filter-pill,
+.urgency-pill,
+.quote-trigger {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out, box-shadow 180ms ease-out;
+}
+
+[data-component-type="button"]:hover,
+[data-component-type="button"].is-touched,
+.quick-pill:hover,
+.quick-pill.is-touched,
+.filter-pill:hover,
+.filter-pill.is-touched,
+.urgency-pill:hover,
+.urgency-pill.is-touched,
+.quote-trigger:hover,
+.quote-trigger.is-touched {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(8, 74, 74, 0.28);
+}
+
+[data-component-type="button"]:active,
+.quick-pill:active,
+.filter-pill:active,
+.urgency-pill:active,
+.quote-trigger:active,
+.process-card:active {
+  transform: scale(0.98);
+}
+
+/* Modal Backdrop & Dialog Smooth Entrance */
+#rfq-modal-backdrop {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+#rfq-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+#rfq-modal-backdrop > div {
+  transform: translateY(12px) scale(0.98);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#rfq-modal-backdrop.is-open > div {
+  transform: translateY(0) scale(1);
+}
+
+/* Floating Back-to-Top Button */
+#back-to-top {
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 220ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#back-to-top:hover,
+#back-to-top.is-touched {
+  transform: translateY(-3px);
+}
+
+#back-to-top:active {
+  transform: scale(0.94);
+}
+
+/* Fluid footer architectural wordmark + vibrant hover polish */
+.site-footer {
+  position: relative;
+  background-color: rgba(16, 18, 22, 0.94);
+}
+
+.footer-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(8, 74, 74, 0.4) 0%, #C8A260 50%, rgba(8, 74, 74, 0.4) 100%);
+}
+
+.footer-hub-pill {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.footer-hub-pill:hover,
+.footer-hub-pill.is-touched {
+  transform: translateY(-2px);
+  border-color: rgba(200, 162, 96, 0.75);
+  background-color: #25282E;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 160ms ease-out, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link:hover,
+.footer-link.is-touched {
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.footer-contact-item {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.footer-contact-item:hover,
+.footer-contact-item.is-touched {
+  transform: translateX(3px);
+  border-color: rgba(200, 162, 96, 0.55);
+  background-color: rgba(30, 32, 36, 0.9);
+}
+
+.footer-contact-icon {
+  transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out;
+}
+
+.footer-contact-item:hover .footer-contact-icon,
+.footer-contact-item.is-touched .footer-contact-icon {
+  background-color: #C8A260;
+  color: #141517;
+  transform: scale(1.06);
+}
+
 .footer-wordmark {
   font-size: clamp(2.1rem, 9.2vw, 9.25rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
   white-space: nowrap;
+  transition: color 360ms ease, letter-spacing 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-footer:hover .footer-wordmark {
+  color: rgba(255, 255, 255, 0.22);
+  letter-spacing: -0.015em;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.hub-live-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
 }
 
 /* Sliding process progress rail indicator */
@@ -353,12 +642,14 @@ summary::-webkit-details-marker {
 }
 
 .group:hover .arrow-diag-circle,
+.group.is-touched .arrow-diag-circle,
 .group:focus-visible .arrow-diag-circle {
   transform: scale(1.08);
   box-shadow: 0 4px 12px rgba(8, 74, 74, 0.22);
 }
 
 .group:hover .arrow-diag-icon,
+.group.is-touched .arrow-diag-icon,
 .group:focus-visible .arrow-diag-icon {
   transform: translate(2px, -2px);
 }
@@ -372,9 +663,12 @@ summary::-webkit-details-marker {
 }
 
 .group:hover .arrow-fwd-icon,
+.group.is-touched .arrow-fwd-icon,
 .group:focus-visible .arrow-fwd-icon,
 a:hover > .arrow-fwd-icon,
-button:hover > .arrow-fwd-icon {
+a.is-touched > .arrow-fwd-icon,
+button:hover > .arrow-fwd-icon,
+button.is-touched > .arrow-fwd-icon {
   transform: translateX(3px);
 }
 
@@ -423,7 +717,12 @@ button:hover > .arrow-fwd-icon {
 
 /* Custom accessible dropdown menu */
 .custom-dropdown-trigger {
-  transition: border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.custom-dropdown-trigger:hover,
+.custom-dropdown-trigger.is-touched {
+  transform: translateY(-1px);
 }
 
 .custom-dropdown-trigger[aria-expanded="true"] {
@@ -462,6 +761,28 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   .band-surface,
   .band-surface-alt,
   .theme-toggle-thumb,
+  .brand-logo-link,
+  .brand-logo-link img,
+  header nav a::after,
+  html.reveal-ready [data-reveal],
+  [data-component-type="card"],
+  .product-card,
+  .product-card img,
+  .process-card,
+  [data-component-type="button"],
+  .quick-pill,
+  .filter-pill,
+  .urgency-pill,
+  .quote-trigger,
+  #rfq-modal-backdrop,
+  #rfq-modal-backdrop > div,
+  #back-to-top,
+  .footer-hub-pill,
+  .footer-link,
+  .footer-contact-item,
+  .footer-contact-icon,
+  .footer-wordmark,
+  .hub-live-dot,
   #process-rail-indicator,
   .faq-content,
   .faq-icon,
@@ -474,6 +795,12 @@ html.dark .custom-dropdown-trigger[aria-expanded="true"] {
   .custom-dropdown-chevron,
   .custom-dropdown-menu {
     transition: none;
+    animation: none;
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }
 

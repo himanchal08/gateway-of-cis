@@ -22,7 +22,7 @@
     <!-- 1. Light Frosted Sticky Navbar -->
     <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline">
       <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2 lg:gap-4">
-        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 rounded dark:bg-white/95 dark:px-2 dark:py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <a href="#top" class="brand-logo-link flex items-center gap-gutter-sm shrink-0 rounded px-1.5 py-1 dark:bg-white/95 dark:px-2 dark:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-8 md:h-9 lg:h-10 w-auto object-contain">
         </a>
 
@@ -88,6 +88,9 @@
             </a>
           </div>
         </nav>
+      </div>
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div id="scroll-progress-bar"></div>
       </div>
     </header>
 
@@ -162,7 +165,7 @@
       </section>
 
       <!-- 3. Section 01: Who We Are -->
-      <section id="about" class="band-surface bg-surface px-4 sm:px-5 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="about" class="band-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-section-sm items-center">
 
           <!-- Left Column: Architectural Corridor Photo + Floating Tag -->
@@ -217,7 +220,7 @@
       </section>
 
       <!-- 4. Section 02: Five Core Verticals & Product Shelf -->
-      <section id="verticals" class="band-surface-alt bg-surface-alt px-4 sm:px-5 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="verticals" class="band-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8 lg:mb-section-sm text-center md:text-left">
             <div>
@@ -445,7 +448,7 @@
       </section>
 
       <!-- 5. Section 03: Shared Operational Process -->
-      <section id="process" class="band-surface bg-surface px-4 sm:px-5 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section id="process" class="band-surface py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto">
           <div class="max-w-3xl mx-auto md:mx-0 mb-8 lg:mb-section-sm text-center md:text-left">
             <span class="inline-block font-mono text-label-md text-secondary-muted uppercase tabular-nums mb-gutter-sm">
@@ -512,7 +515,7 @@
       </section>
 
       <!-- 6. Section 04: FAQ Accordion -->
-      <section class="band-surface-alt bg-surface-alt px-4 sm:px-5 md:px-6 lg:px-8 py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
+      <section class="band-surface-alt py-12 md:py-16 lg:py-20 xl:py-section-lg border-b border-outline">
         <div class="max-w-[1400px] mx-auto">
 
           <!-- 2-Column FAQ Accordion -->
@@ -703,60 +706,76 @@
     </main>
 
     <!-- 7. Executive Corporate Footer -->
-    <footer class="bg-surface-dark text-on-surface-dark pt-12 lg:pt-section-md border-t border-outline-dark overflow-hidden">
+    <footer class="site-footer text-on-surface-dark pt-12 lg:pt-section-md border-t border-outline-dark overflow-hidden">
+      <div class="footer-top-accent" aria-hidden="true"></div>
       <div class="max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-gutter-xl pb-10 lg:pb-section-sm border-b border-outline-dark">
 
           <!-- Brand & Operational Hubs Column -->
           <div class="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-md">
-            <div class="inline-flex bg-surface rounded px-gutter-md py-gutter-sm w-fit">
+            <a href="#top" class="brand-logo-link inline-flex bg-surface rounded-md px-gutter-md py-gutter-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
               <img src="assets/images/brand/gateway-of-cis-logo.png" alt="Gateway of CIS" class="h-10 w-auto object-contain">
-            </div>
+            </a>
             <p class="font-body text-body-sm text-on-dark-muted max-w-xs">
               Cross-border business, trade, healthcare, and education bridge connecting India with Uzbekistan, Kyrgyzstan, and the wider CIS corridor.
             </p>
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-xs pt-gutter-xs">
-              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Tashkent</span>
-              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">Bishkek</span>
-              <span class="px-2.5 py-1 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">New Delhi</span>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-gutter-xs">
+              <a href="#inquiry" class="footer-hub-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">
+                <span class="hub-live-dot w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>Tashkent</span>
+              </a>
+              <a href="#inquiry" class="footer-hub-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">
+                <span class="hub-live-dot w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>Bishkek</span>
+              </a>
+              <a href="#inquiry" class="footer-hub-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-dark-elevated border border-outline-dark font-mono text-label-sm text-on-surface-dark">
+                <span class="hub-live-dot w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span>New Delhi</span>
+              </a>
             </div>
           </div>
 
           <!-- Verticals Column -->
-          <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+          <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left gap-2.5">
             <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Verticals</span>
-            <a href="#inquiry" data-select-vertical="Business & Market Entry" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Market Entry</a>
-            <a href="#inquiry" data-select-vertical="Trade & Supply Chains" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Trade &amp; Supply</a>
-            <a href="pharma-healthcare.html" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Pharma &amp; Health</a>
-            <a href="#inquiry" data-select-vertical="Education & Training" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">MBBS &amp; Travel</a>
+            <a href="#inquiry" data-select-vertical="Business & Market Entry" class="footer-link font-body text-body-sm text-on-dark-muted">Market Entry</a>
+            <a href="#inquiry" data-select-vertical="Trade & Supply Chains" class="footer-link font-body text-body-sm text-on-dark-muted">Trade &amp; Supply</a>
+            <a href="pharma-healthcare.html" class="footer-link font-body text-body-sm text-on-dark-muted">Pharma &amp; Health</a>
+            <a href="#inquiry" data-select-vertical="Education & Training" class="footer-link font-body text-body-sm text-on-dark-muted">MBBS &amp; Travel</a>
           </div>
 
           <!-- Product Shelf Column -->
-          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-2.5">
             <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Product Shelf</span>
-            <a href="product-shelf.html?category=pharma" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">WHO-GMP Generics</a>
-            <a href="product-shelf.html?category=nutra" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Nutraceuticals &amp; Protein</a>
-            <a href="product-shelf.html?category=spices" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">Spices, Tea &amp; FMCG</a>
-            <a href="#process" class="font-body text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">4-Step Execution Track</a>
+            <a href="product-shelf.html?category=pharma" class="footer-link font-body text-body-sm text-on-dark-muted">WHO-GMP Generics</a>
+            <a href="product-shelf.html?category=nutra" class="footer-link font-body text-body-sm text-on-dark-muted">Nutraceuticals &amp; Protein</a>
+            <a href="product-shelf.html?category=spices" class="footer-link font-body text-body-sm text-on-dark-muted">Spices, Tea &amp; FMCG</a>
+            <a href="#process" class="footer-link font-body text-body-sm text-on-dark-muted">4-Step Execution Track</a>
           </div>
 
           <!-- Direct Desk Column -->
-          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm">
+          <div class="lg:col-span-3 flex flex-col items-center md:items-start text-center md:text-left gap-2.5">
             <span class="w-full font-mono text-label-sm text-secondary uppercase pb-gutter-xs border-b border-outline-dark">Direct Desk</span>
-            <a href="https://wa.me/998507813955" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">chat</span>
+            <a href="https://wa.me/998507813955" class="footer-contact-item w-full md:w-auto inline-flex items-center justify-center md:justify-start gap-2.5 px-2.5 py-1.5 rounded-md border border-transparent font-mono text-body-sm text-on-surface-dark tabular-nums">
+              <span class="footer-contact-icon w-7 h-7 rounded bg-surface-dark-elevated border border-outline-dark inline-flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat</span>
+              </span>
               <span>+998 50 781 39 55</span>
             </a>
-            <a href="tel:+919311859133" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-surface-dark tabular-nums hover:text-secondary transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">call</span>
+            <a href="tel:+919311859133" class="footer-contact-item w-full md:w-auto inline-flex items-center justify-center md:justify-start gap-2.5 px-2.5 py-1.5 rounded-md border border-transparent font-mono text-body-sm text-on-surface-dark tabular-nums">
+              <span class="footer-contact-icon w-7 h-7 rounded bg-surface-dark-elevated border border-outline-dark inline-flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">call</span>
+              </span>
               <span>+91 93118 59133</span>
             </a>
-            <a href="mailto:info@gatewayofcis.com" class="inline-flex items-center gap-gutter-sm font-mono text-body-sm text-on-dark-muted hover:text-on-surface-dark transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">mail</span>
+            <a href="mailto:info@gatewayofcis.com" class="footer-contact-item w-full md:w-auto inline-flex items-center justify-center md:justify-start gap-2.5 px-2.5 py-1.5 rounded-md border border-transparent font-mono text-body-sm text-on-dark-muted hover:text-on-surface-dark">
+              <span class="footer-contact-icon w-7 h-7 rounded bg-surface-dark-elevated border border-outline-dark inline-flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">mail</span>
+              </span>
               <span>info@gatewayofcis.com</span>
             </a>
             <div class="pt-gutter-xs">
-              <a href="#inquiry" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors duration-state-change">
+              <a href="#inquiry" data-component-type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-label-md transition-colors duration-state-change">
                 <span>Submit Inquiry</span>
                 <span class="arrow-fwd-icon material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
               </a>
@@ -777,7 +796,7 @@
       <!-- Subtle Oversized Tonal Architectural Wordmark -->
       <div class="border-t border-outline-dark/80 pt-gutter-lg pb-gutter-xs select-none pointer-events-none" aria-hidden="true">
         <div class="max-w-[1440px] mx-auto px-gutter-md">
-          <div class="footer-wordmark font-headline font-extrabold uppercase text-center text-on-surface-dark/[0.14]">
+          <div class="footer-wordmark font-headline font-extrabold uppercase text-center text-on-surface-dark/[0.15]">
             GATEWAY OF CIS
           </div>
         </div>
@@ -785,6 +804,10 @@
     </footer>
 
   </div>
+
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-primary hover:bg-primary-hover text-on-primary border border-secondary/40 shadow-lg inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+  </button>
 
   <script src="assets/js/main.js"></script>
 </body>

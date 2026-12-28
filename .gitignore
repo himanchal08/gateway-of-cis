@@ -1,5 +1,6 @@
 .DS_Store
 Thumbs.db
 .playwright-mcp/
+.impeccable/
 node_modules/
 *.log

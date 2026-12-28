@@ -161,7 +161,7 @@
     }
   }
 
-  /* 3. B2B RFQ Modal Controller (Shared across Product Shelf & Modal Component) */
+  /* 3. B2B RFQ Modal Controller (Smooth Open/Close Transition) */
   function initRfqModal() {
     var modalBackdrop = document.getElementById('rfq-modal-backdrop');
     var modalClose = document.getElementById('rfq-modal-close');
@@ -176,8 +176,10 @@
     var quoteTriggers = document.querySelectorAll('.quote-trigger');
     var rfqNote = document.getElementById('rfq-selected-note');
     var filterIncoterm = document.getElementById('filter-incoterm');
+    var modalCloseTimer = null;
 
     function openModal(productName, specsText) {
+      if (modalCloseTimer) clearTimeout(modalCloseTimer);
       if (modalProductName && productName) {
         modalProductName.textContent = productName;
       }
@@ -202,6 +204,9 @@
       if (modalBackdrop) {
         modalBackdrop.hidden = false;
         document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () {
+          modalBackdrop.classList.add('is-open');
+        });
         if (modalClose) {
           modalClose.focus();
         }
@@ -209,10 +214,12 @@
     }
 
     function closeModal() {
-      if (modalBackdrop) {
+      if (!modalBackdrop || modalBackdrop.hidden) return;
+      modalBackdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+      modalCloseTimer = setTimeout(function () {
         modalBackdrop.hidden = true;
-        document.body.style.overflow = '';
-      }
+      }, 220);
     }
 
     quoteTriggers.forEach(function (btn) {
@@ -433,7 +440,6 @@
       }
     }
 
-    // Apply URL query param (?category=pharma|nutra|spices|fmcg|industrial)
     var params = new URLSearchParams(window.location.search);
     var urlCat = params.get('category');
     if (urlCat) {
@@ -532,7 +538,6 @@
       });
     });
 
-    // Initial positioning without visible jump
     if (indicator) {
       var prevTransition = indicator.style.transition;
       indicator.style.transition = 'none';
@@ -633,21 +638,27 @@
     });
   }
 
-  /* 7. Connected Hexagon Tile Backdrop & Light/Dark Flip Toggle */
+  /* 7. Small Interlocking Hexagon Honeycomb Backdrop & Subtle Light/Dark Flip */
   function initThemeAndHexBackdrop() {
     var backdrop = document.getElementById('theme-hex-backdrop');
     var toggle = document.getElementById('theme-toggle');
     var root = document.documentElement;
-    var flipTimer = null;
 
-    var hexSvg = '<svg viewBox="0 0 97 112" aria-hidden="true"><polygon points="48.5,0.5 96.5,28.5 96.5,83.5 48.5,111.5 0.5,83.5 0.5,28.5" vector-effect="non-scaling-stroke"/></svg>';
+    var templateTile = document.createElement('div');
+    templateTile.className = 'hex-tile';
+    var hexPoly = '<svg viewBox="0 0 52 60" aria-hidden="true"><polygon points="26,0.5 51.5,15.2 51.5,44.8 26,59.5 0.5,44.8 0.5,15.2" vector-effect="non-scaling-stroke"/></svg>';
+    templateTile.innerHTML =
+      '<div class="hex-tile-inner">' +
+        '<div class="hex-face hex-face-front">' + hexPoly + '</div>' +
+        '<div class="hex-face hex-face-back">' + hexPoly + '</div>' +
+      '</div>';
 
     function buildHexGrid() {
       if (!backdrop) return;
       var vw = window.innerWidth || 1440;
       var vh = window.innerHeight || 900;
-      var colStep = 97;
-      var rowStep = 84;
+      var colStep = 52;
+      var rowStep = 45;
       var cols = Math.ceil(vw / colStep) + 2;
       var rows = Math.ceil(vh / rowStep) + 2;
       var maxDiag = Math.max(1, cols + rows);
@@ -656,28 +667,15 @@
       for (var r = -1; r < rows; r++) {
         var offsetX = (Math.abs(r) % 2 === 1) ? (colStep / 2) : 0;
         for (var c = -1; c < cols; c++) {
-          var tile = document.createElement('div');
-          var isAlt = ((r + c) & 1) === 0;
-          tile.className = 'hex-tile' + (isAlt ? ' is-alt' : '');
-          tile.style.left = (c * colStep + offsetX - 48) + 'px';
-          tile.style.top = (r * rowStep - 28) + 'px';
+          var tile = templateTile.cloneNode(true);
+          if (((r + c) & 1) === 0) {
+            tile.classList.add('is-alt');
+          }
+          tile.style.left = (c * colStep + offsetX - 26) + 'px';
+          tile.style.top = (r * rowStep - 15) + 'px';
 
-          var delay = Math.round(((r + 1 + c + 1) / maxDiag) * 420);
-          var inner = document.createElement('div');
-          inner.className = 'hex-tile-inner';
-          inner.style.setProperty('--hex-delay', Math.max(0, delay) + 'ms');
-
-          var front = document.createElement('div');
-          front.className = 'hex-face hex-face-front';
-          front.innerHTML = hexSvg;
-
-          var back = document.createElement('div');
-          back.className = 'hex-face hex-face-back';
-          back.innerHTML = hexSvg;
-
-          inner.appendChild(front);
-          inner.appendChild(back);
-          tile.appendChild(inner);
+          var delay = Math.round(((r + 1 + c + 1) / maxDiag) * 220);
+          tile.firstChild.style.setProperty('--hex-delay', Math.max(0, delay) + 'ms');
           frag.appendChild(tile);
         }
       }
@@ -700,9 +698,6 @@
     if (toggle) {
       toggle.addEventListener('click', function () {
         var nextDark = !root.classList.contains('dark');
-        root.classList.add('theme-flipping');
-        if (flipTimer) clearTimeout(flipTimer);
-
         if (nextDark) {
           root.classList.add('dark');
         } else {
@@ -713,18 +708,170 @@
         try {
           localStorage.setItem('cis-theme', nextDark ? 'dark' : 'light');
         } catch (err) {}
-
-        flipTimer = setTimeout(function () {
-          root.classList.remove('theme-flipping');
-        }, 950);
       });
     }
 
     var resizeTimer = null;
     window.addEventListener('resize', function () {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(buildHexGrid, 150);
+      resizeTimer = setTimeout(buildHexGrid, 180);
     });
+  }
+
+  /* 8. Scroll Progress, Header Elevation, Scroll-Spy, Reveals & Back-to-Top */
+  function initScrollAndRevealAnimations() {
+    var root = document.documentElement;
+    var header = document.querySelector('header');
+    var progressBar = document.getElementById('scroll-progress-bar');
+    var backToTop = document.getElementById('back-to-top');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('header nav a[href^="#"]'));
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateScrollUI() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+      if (header) {
+        if (scrollTop > 10) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+      }
+
+      if (progressBar) {
+        progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+      }
+
+      if (backToTop) {
+        if (scrollTop > 420) {
+          backToTop.classList.add('is-visible');
+        } else {
+          backToTop.classList.remove('is-visible');
+        }
+      }
+
+      if (navLinks.length) {
+        var currentId = '';
+        navLinks.forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (!href || href === '#top') return;
+          var target = document.querySelector(href);
+          if (target) {
+            var rect = target.getBoundingClientRect();
+            if (rect.top <= 160 && rect.bottom > 100) {
+              currentId = href;
+            }
+          }
+        });
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('href') === currentId) {
+            link.classList.add('is-nav-active', 'text-primary');
+          } else {
+            link.classList.remove('is-nav-active', 'text-primary');
+          }
+        });
+      }
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () {
+          updateScrollUI();
+          ticking = false;
+        });
+      }
+    }, { passive: true });
+    updateScrollUI();
+
+    if (backToTop) {
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    }
+
+    // Tag below-the-fold sections & cards for subtle staggered scroll reveals
+    var revealTargets = [];
+    document.querySelectorAll('main section:not(:first-child)').forEach(function (section) {
+      var cards = section.querySelectorAll('[data-component-type="card"], .product-card, .process-card, details[data-faq-item]');
+      if (cards.length) {
+        cards.forEach(function (el, idx) {
+          el.setAttribute('data-reveal', '');
+          el.style.setProperty('--reveal-delay', Math.min(idx * 55, 220) + 'ms');
+          revealTargets.push(el);
+        });
+      } else {
+        section.setAttribute('data-reveal', '');
+        revealTargets.push(section);
+      }
+    });
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach(function (el) {
+        el.classList.add('is-revealed');
+      });
+      return;
+    }
+
+    root.classList.add('reveal-ready');
+    function revealVisibleTargets() {
+      revealTargets.forEach(function (el) {
+        if (el.classList.contains('is-revealed')) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.96) {
+          el.classList.add('is-revealed');
+        }
+      });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.96) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    window.addEventListener('scroll', revealVisibleTargets, { passive: true });
+    window.addEventListener('hashchange', function () {
+      setTimeout(revealVisibleTargets, 120);
+    });
+  }
+
+  /* 9. Mobile Touch-Hover Feedback (clean tactile feedback on touch devices without blue flash) */
+  function initTouchHoverFeedback() {
+    var selector = '.brand-logo-link, .theme-toggle-btn, [data-component-type="card"], [data-component-type="button"], .product-card, .process-card, .quick-pill, .filter-pill, .urgency-pill, .quote-trigger, .footer-hub-pill, .footer-link, .footer-contact-item, #back-to-top, .custom-dropdown-trigger';
+
+    document.addEventListener('touchstart', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (!target) return;
+      target.classList.add('is-touched');
+      if (target._touchTimer) clearTimeout(target._touchTimer);
+      target._touchTimer = setTimeout(function () {
+        target.classList.remove('is-touched');
+      }, 280);
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (!target) return;
+      setTimeout(function () {
+        target.classList.remove('is-touched');
+      }, 150);
+    }, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -735,5 +882,7 @@
     initProductCatalog();
     initProcessStepTrack();
     initSmoothAccordions();
+    initScrollAndRevealAnimations();
+    initTouchHoverFeedback();
   });
 })();
