@@ -859,12 +859,17 @@ html.reveal-ready .footer-col.is-revealed {
   transform: scale(1.06);
 }
 
-.footer-wordmark {
-  font-size: clamp(2.1rem, 9.2vw, 9.25rem);
+.footer-wordmark-row {
+  font-size: clamp(2.05rem, 9vw, 9rem);
   line-height: 0.94;
-  letter-spacing: -0.03em;
+}
+
+.footer-wordmark {
+  font-size: inherit;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
   white-space: nowrap;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
 }
 
 .footer-wordmark-primary {
@@ -878,18 +883,16 @@ html.reveal-ready .footer-col.is-revealed {
   transform: translate3d(0, 105%, 0);
 }
 
-.footer-wordmark-link:hover .footer-wordmark-primary,
-.footer-wordmark-link.is-touched .footer-wordmark-primary,
-.footer-wordmark-link:focus-visible .footer-wordmark-primary {
+.footer-word-link:hover .footer-wordmark-primary,
+.footer-word-link.is-touched .footer-wordmark-primary,
+.footer-word-link:focus-visible .footer-wordmark-primary {
   transform: translate3d(0, -105%, 0);
-  letter-spacing: -0.015em;
 }
 
-.footer-wordmark-link:hover .footer-wordmark-hover,
-.footer-wordmark-link.is-touched .footer-wordmark-hover,
-.footer-wordmark-link:focus-visible .footer-wordmark-hover {
+.footer-word-link:hover .footer-wordmark-hover,
+.footer-word-link.is-touched .footer-wordmark-hover,
+.footer-word-link:focus-visible .footer-wordmark-hover {
   transform: translate3d(0, 0, 0);
-  letter-spacing: -0.015em;
 }
 
 @keyframes pulseDot {
