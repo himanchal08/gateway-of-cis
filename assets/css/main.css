@@ -482,24 +482,6 @@ html.reveal-ready [data-reveal-side].is-revealed {
   transform: scale(1.04);
 }
 
-.dual-connector {
-  position: absolute;
-  top: 50%;
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(8, 74, 74, 0.55), rgba(200, 162, 96, 0.75));
-  pointer-events: none;
-}
-
-.dual-connector-left {
-  left: -34px;
-}
-
-.dual-connector-right {
-  right: -34px;
-  background: linear-gradient(270deg, rgba(8, 74, 74, 0.55), rgba(200, 162, 96, 0.75));
-}
-
 html.reveal-ready .dual-check-item {
   opacity: 0;
   transform: translateX(-8px);

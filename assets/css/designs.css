@@ -391,12 +391,13 @@ html[data-design="editorial"] .ed-index-row {
   position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: center;
+  flex: 1 1 0%;
   gap: 14px;
-  padding: 20px 14px;
+  padding: 18px 14px;
   border-top: 1px solid rgb(var(--c-outline));
   border-left: 3px solid transparent;
-  transition: background-color 200ms ease, border-left-color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 220ms ease, border-left-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-design="editorial"] .ed-index-row:last-child {
@@ -496,9 +497,14 @@ html[data-design="editorial"] .product-cert-badge {
 
 html[data-design="editorial"] .quote-trigger {
   border-radius: 0 !important;
+  padding: 10px 18px !important;
   background: transparent !important;
   color: rgb(var(--c-on-surface)) !important;
   border: 1px solid rgb(var(--c-on-surface)) !important;
+}
+
+html[data-design="editorial"] .spotlight-card .quote-trigger::after {
+  display: none;
 }
 
 html[data-design="editorial"] .quote-trigger:hover {
@@ -935,6 +941,27 @@ html[data-design="glass"][data-mode="dark"] #rfq-modal-backdrop > div {
   }
 }
 
+/* Light Glass SLA Benchmark Card Contrast Fix */
+html[data-design="glass"][data-mode="light"] .sla-benchmark-card .text-on-surface-dark {
+  color: rgb(var(--c-on-surface)) !important;
+}
+
+html[data-design="glass"][data-mode="light"] .sla-benchmark-card .text-on-dark-muted {
+  color: rgb(var(--c-on-surface-muted)) !important;
+}
+
+html[data-design="glass"][data-mode="light"] .sla-benchmark-card .text-secondary {
+  color: rgb(var(--c-secondary-muted)) !important;
+}
+
+html[data-design="glass"][data-mode="light"] .sla-benchmark-card .bg-surface-dark-elevated .text-on-surface-dark {
+  color: #FFFFFF !important;
+}
+
+html[data-design="glass"][data-mode="light"] .sla-benchmark-card .bg-surface-dark-elevated .text-secondary {
+  color: #CCA860 !important;
+}
+
 /* Liquid Glass: Dual-Track Halo Ring, Frosted Cards & Obsidian Glass Footer */
 html[data-design="glass"] .dual-track-centerpiece > div {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.25) 100%) !important;
@@ -1335,6 +1362,18 @@ html[data-design="tactile"] .quote-trigger {
     0 3px 6px -2px rgba(0, 0, 0, 0.16);
 }
 
+html[data-design="tactile"] .spotlight-card .quote-trigger {
+  padding: 9px 16px !important;
+  margin-top: 4px;
+  border: 1px solid rgb(var(--c-outline));
+  border-radius: 8px;
+  background: var(--tactile-panel-grad);
+}
+
+html[data-design="tactile"] .spotlight-card .quote-trigger::after {
+  display: none;
+}
+
 html[data-design="tactile"] [data-component-type="button"]:active,
 html[data-design="tactile"] button[type="submit"]:active,
 html[data-design="tactile"] .quote-trigger:active,
@@ -1625,13 +1664,18 @@ html[data-design="kinetic"] .kinetic-band-row {
   gap: 16px;
   padding: 26px 18px;
   border-bottom: 1px solid rgb(var(--c-outline));
-  transition: border-color 240ms ease;
+  transition: border-color 320ms ease;
 }
 
-html[data-design="kinetic"] .kinetic-band-row > *:not(.kinetic-band-bg) {
+html[data-design="kinetic"] .kinetic-band-row > *:not(.kinetic-band-bg),
+html[data-design="kinetic"] .kinetic-band-row h3,
+html[data-design="kinetic"] .kinetic-band-row p,
+html[data-design="kinetic"] .kinetic-band-row span,
+html[data-design="kinetic"] .kinetic-band-row .kinetic-band-title,
+html[data-design="kinetic"] .kinetic-band-row .material-symbols-outlined {
   position: relative;
   z-index: 2;
-  transition: color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-design="kinetic"] .kinetic-band-bg {
@@ -1639,8 +1683,9 @@ html[data-design="kinetic"] .kinetic-band-bg {
   inset: 0;
   z-index: 0;
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.035) translate3d(0, 0, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
   pointer-events: none;
 }
 
@@ -1987,6 +2032,16 @@ html[data-design="noir"] .quote-trigger {
   border-radius: 2px !important;
 }
 
+html[data-design="noir"] .spotlight-card .quote-trigger {
+  padding: 9px 16px !important;
+  margin-top: 4px;
+  border: 1px solid rgb(var(--c-outline));
+}
+
+html[data-design="noir"] .spotlight-card .quote-trigger::after {
+  display: none;
+}
+
 /* Left-to-Right Background Sweep (scaleX) & Corner-Bracket Highlight on Hover (Zero Glow) */
 html[data-design="noir"] .quote-trigger,
 html[data-design="noir"] .quick-pill,
@@ -2274,6 +2329,16 @@ html[data-design="brutal"] .custom-dropdown-trigger {
   border-color: rgb(var(--c-outline)) !important;
   box-shadow: 4px 4px 0 0 rgb(var(--brutal-shadow)) !important;
   transition: transform 100ms linear, box-shadow 100ms linear !important;
+}
+
+html[data-design="brutal"] .spotlight-card .quote-trigger {
+  padding: 9px 16px !important;
+  margin-top: 4px;
+  background-color: rgb(var(--c-surface));
+}
+
+html[data-design="brutal"] .spotlight-card .quote-trigger::after {
+  display: none;
 }
 
 /* Hover shifts (+2px, +2px) and compresses hard offset to (2px 2px 0) */

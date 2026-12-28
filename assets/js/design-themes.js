@@ -140,16 +140,16 @@
         bentoGrid.hidden = true;
         spreadEl = document.createElement('div');
         spreadEl.id = 'editorial-verticals-spread';
-        spreadEl.className = 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start';
+        spreadEl.className = 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch';
 
         var indexCol = document.createElement('div');
-        indexCol.className = 'lg:col-span-7 flex flex-col';
+        indexCol.className = 'lg:col-span-7 flex flex-col justify-between';
 
         var previewCol = document.createElement('div');
-        previewCol.className = 'lg:col-span-5 ed-dispatch-card border border-outline bg-surface p-5 flex flex-col gap-5';
+        previewCol.className = 'lg:col-span-5 ed-dispatch-card border border-outline bg-surface p-5 flex flex-col justify-between gap-4';
 
         var previewFrame = document.createElement('div');
-        previewFrame.className = 'relative aspect-[16/10] w-full overflow-hidden border border-outline bg-surface-dark';
+        previewFrame.className = 'relative aspect-[16/9] w-full overflow-hidden border border-outline bg-surface-dark';
 
         var previewImgEls = previewImages.map(function (item, idx) {
           var img = document.createElement('img');
@@ -545,7 +545,6 @@
           var bgImg = document.createElement('img');
           bgImg.src = item.img;
           bgImg.alt = '';
-          bgImg.loading = 'lazy';
           bgImg.decoding = 'async';
           bgWrap.appendChild(bgImg);
           row.appendChild(bgWrap);
